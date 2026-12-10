@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | default: site.title }}</title>
+  <link rel="icon" type="image/png" href="{{ '/assets/brand/d-seng-mark.png' | relative_url }}">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -57,19 +58,31 @@
       color: #666;
     }
     .nav-home:hover { color: #0366d6; }
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5em;
+    }
+    .site-header .nav-home { margin-bottom: 0; }
+    .site-logo img { height: 40px; width: auto; margin: 0; border-radius: 0; display: block; }
   </style>
 </head>
 <body>
   <div class="container">
-    {% unless page.url == '/' or page.url == '/index.html' %}
-    <a href="{{ '/' | relative_url }}" class="nav-home">← 返回首頁 / Back to Home</a>
-    {% endunless %}
+    <header class="site-header">
+      <a href="{{ '/' | relative_url }}" class="site-logo"><img src="{{ '/assets/brand/d-seng-logo-horizontal.png' | relative_url }}" alt="D-SENG 智聖科技"></a>
+      {% unless page.url == '/' or page.url == '/index.html' %}
+      <a href="{{ '/' | relative_url }}" class="nav-home">← 返回首頁 / Back to Home</a>
+      {% endunless %}
+    </header>
 
     {{ content }}
 
     <div class="site-footer">
-      <p>© 2025 {{ site.title | default: "Chiuchau Enterprise Co., Ltd." }}</p>
+      <p>© <span class="js-year">{{ site.time | date: '%Y' }}</span> D-SENG TECHNOLOGY CO., LTD. All rights reserved.</p>
     </div>
   </div>
+  <script>document.querySelectorAll(".js-year").forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
 </body>
 </html>

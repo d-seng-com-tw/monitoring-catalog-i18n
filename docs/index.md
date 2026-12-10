@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 久朝智能風機監測系統 - 多語言文件
+title: 智聖科技智能風機監測系統 - 多語言文件
 ---
 
-# 久朝智能風機監測系統
+# 智聖科技智能風機監測系統
 
 ## 產品型錄 / Product Catalog
 
@@ -18,7 +18,3 @@ title: 久朝智能風機監測系統 - 多語言文件
 - [简体中文](user-manual/zh-cn/)
 - [English](user-manual/en/)
 - [Deutsch](user-manual/de/)
-
----
-
-© 2025 Chiuchau Enterprise Co., Ltd. All rights reserved.

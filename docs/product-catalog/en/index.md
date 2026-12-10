@@ -1,14 +1,14 @@
 ---
 layout: default
-title: "Chiuchau Smart Fan Monitoring System — Product Catalog"
+title: "D-SENG Smart Fan Monitoring System — Product Catalog"
 ---
 
-# Chiuchau Smart Fan Monitoring System — Product Catalog
+# D-SENG Smart Fan Monitoring System — Product Catalog
 
 ![fan 1.jpg](../../assets/images/25c28296-80d6-46b7-8b65-5b615eaa49ab.jpg)
 
 
-Chiuchau Enterprise Co., Ltd. presents the **Chiuchau Smart Fan Monitoring System**, a comprehensive **intelligent monitoring and predictive health solution** designed for industrial fan equipment. The system integrates **high-precision sensors**, **AI anomaly prediction algorithms**, and a **real-time data visualization platform** to help enterprises monitor equipment status, prevent potential failures in advance, and simultaneously track energy consumption and carbon emissions — achieving the dual goals of **smart maintenance and energy-efficient carbon reduction**.
+D-SENG TECHNOLOGY CO., LTD. presents the **D-SENG Smart Fan Monitoring System**, a comprehensive **intelligent monitoring and predictive health solution** designed for industrial fan equipment. The system integrates **high-precision sensors**, **AI anomaly prediction algorithms**, and a **real-time data visualization platform** to help enterprises monitor equipment status, prevent potential failures in advance, and simultaneously track energy consumption and carbon emissions — achieving the dual goals of **smart maintenance and energy-efficient carbon reduction**.
 
 ### **System Features**
 
@@ -115,14 +115,18 @@ The overall architecture includes the following modules:
 
 ### **Contact Information**
 
-📞 Chiuchau Enterprise Technical Support: 03-479-0666 ext. 246
+📞 D-SENG Technical Support: 03-5550718
 
-🌐 Official Website: [chiuchau.com](https://www.chiuchau.com/)
+📠 Fax: 03-5550918
 
-📩 Email: service@chiuchau.com
+📍 Address: 3F., No. 68, Ln. 269, Sec. 1, Huanbei Rd., Zhubei City, Hsinchu County 302, Taiwan
+
+🌐 Official Website: [https://d-seng.com.tw](https://d-seng.com.tw/){:target="_blank" rel="noopener noreferrer"}
+
+📩 Email: service@d-seng.com.tw
 
 🔗 Technical Support Platform: [air.chiuchau.com/support](https://air.chiuchau.com/support)
 
 **Copyright Notice**
 
-© 2025 Chiuchau Enterprise Co., Ltd. All rights reserved. Unauthorized reproduction or redistribution is prohibited.
+© <span class="js-year">{{ site.time | date: '%Y' }}</span> D-SENG TECHNOLOGY CO., LTD. All rights reserved. Unauthorized reproduction or redistribution is prohibited.

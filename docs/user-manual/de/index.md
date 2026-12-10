@@ -1,9 +1,9 @@
 ---
 layout: default
-title: "Chiuchau Intelligentes Ventilator-Überwachungssystem — Benutzerhandbuch"
+title: "D-SENG Intelligentes Ventilator-Überwachungssystem — Benutzerhandbuch"
 ---
 
-# Chiuchau Intelligentes Ventilator-Überwachungssystem — Benutzerhandbuch
+# D-SENG Intelligentes Ventilator-Überwachungssystem — Benutzerhandbuch
 
 
 ## Titelseite
@@ -32,7 +32,7 @@ title: "Chiuchau Intelligentes Ventilator-Überwachungssystem — Benutzerhandbu
 
 ### 1. Einführung
 
-Willkommen beim **Chiuchau Intelligenten Überwachungssystem**. Dieses System wurde speziell für die Echtzeitüberwachung und vorausschauende Wartung industrieller Anlagen entwickelt und vereint modernste Sensortechnologie mit künstlicher Intelligenz, um Anwendern eine umfassende und präzise Lösung für das Anlagengesundheitsmanagement zu bieten. Unser System unterstützt Anwendungen in verschiedensten industriellen Umgebungen — von der Halbleiterfertigung bis zur klassischen Fertigungsindustrie — und steigert effektiv die Anlagenverfügbarkeit, senkt Wartungskosten, verhindert ungeplante Ausfälle und ermöglicht eine nahtlose intelligente Produktionssteuerung.
+Willkommen beim **D-SENG Intelligenten Überwachungssystem**. Dieses System wurde speziell für die Echtzeitüberwachung und vorausschauende Wartung industrieller Anlagen entwickelt und vereint modernste Sensortechnologie mit künstlicher Intelligenz, um Anwendern eine umfassende und präzise Lösung für das Anlagengesundheitsmanagement zu bieten. Unser System unterstützt Anwendungen in verschiedensten industriellen Umgebungen — von der Halbleiterfertigung bis zur klassischen Fertigungsindustrie — und steigert effektiv die Anlagenverfügbarkeit, senkt Wartungskosten, verhindert ungeplante Ausfälle und ermöglicht eine nahtlose intelligente Produktionssteuerung.
 
 Das System besteht aus zwei Hauptkomponenten: **Hardwaregeräte** und eine **Softwareplattform**. Auf der Hardwareseite bieten wir hochpräzise Drei-Achsen-Vibrationssensoren, Temperatursensormodule und Leistungsüberwachungsgeräte mit vielfältigen Kommunikationstechnologien wie Wi-Fi, LoRa und 4G LTE, um eine stabile Datenübertragung an Cloud- oder lokale Server sicherzustellen. Das integrierte USV-Schutzmodul sichert Daten bei unerwarteten Stromausfällen und gewährleistet den unterbrechungsfreien Betrieb.
 
@@ -40,11 +40,11 @@ Auf der Softwareseite unterstützt das System Echtzeit-Datenvisualisierung, Anom
 
 Das System unterstützt außerdem ein **CO₂-Emissionsüberwachungsmodul**, das den Energieverbrauch und die CO₂-Emissionsdaten der Anlagen erfasst und Unternehmen hilft, Energiespar- und CO₂-Reduktionsziele im Einklang mit Umweltvorschriften zu erreichen. Alle Daten werden automatisch in monatlichen Diagnoseberichten zusammengestellt, die Betriebstrends und Gesundheitsbewertungen der Anlagen übersichtlich darstellen und fundierte Entscheidungen ermöglichen.
 
-Das **Chiuchau Intelligente Überwachungssystem** bietet effiziente, zuverlässige und flexible Lösungen. Ob anspruchsvolle Halbleiter-Reinraumumgebungen oder standardmäßige Industrieumgebungen — wir erfüllen Ihre Anforderungen. Mit unserem System steigern Sie die Anlagenzuverlässigkeit, senken Wartungskosten und verbessern die Produktionseffizienz erheblich.
+Das **D-SENG Intelligente Überwachungssystem** bietet effiziente, zuverlässige und flexible Lösungen. Ob anspruchsvolle Halbleiter-Reinraumumgebungen oder standardmäßige Industrieumgebungen — wir erfüllen Ihre Anforderungen. Mit unserem System steigern Sie die Anlagenzuverlässigkeit, senken Wartungskosten und verbessern die Produktionseffizienz erheblich.
 
 ## 2. **Sicherheitshinweise**
 
-Um einen sicheren und effektiven Betrieb des Chiuchau Intelligenten Überwachungssystems zu gewährleisten, lesen Sie bitte die folgenden Sicherheitshinweise sorgfältig durch. Dieses System umfasst Hochspannungsgeräte und Datenübertragung. Bitte befolgen Sie alle Betriebsvorschriften, um Unfälle oder Geräteschäden zu vermeiden.
+Um einen sicheren und effektiven Betrieb des D-SENG Intelligenten Überwachungssystems zu gewährleisten, lesen Sie bitte die folgenden Sicherheitshinweise sorgfältig durch. Dieses System umfasst Hochspannungsgeräte und Datenübertragung. Bitte befolgen Sie alle Betriebsvorschriften, um Unfälle oder Geräteschäden zu vermeiden.
 
 ---
 
@@ -106,7 +106,7 @@ Um einen sicheren und effektiven Betrieb des Chiuchau Intelligenten Überwachung
 
 ---
 
-Bitte befolgen Sie diese Sicherheitshinweise strikt, um einen sicheren Betrieb und eine stabile Geräteleistung zu gewährleisten. Bei Fragen wenden Sie sich an den Chiuchau Enterprise Kundendienst oder den technischen Support.
+Bitte befolgen Sie diese Sicherheitshinweise strikt, um einen sicheren Betrieb und eine stabile Geräteleistung zu gewährleisten. Bei Fragen wenden Sie sich an den D-SENG Kundendienst oder den technischen Support.
 
 ## 3. Produktübersicht
 
