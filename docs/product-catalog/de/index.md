@@ -1,14 +1,14 @@
 ---
 layout: default
-title: "Chiuchau Intelligentes Ventilator-Überwachungssystem — Produktkatalog"
+title: "D-SENG Intelligentes Ventilator-Überwachungssystem — Produktkatalog"
 ---
 
-# Chiuchau Intelligentes Ventilator-Überwachungssystem — Produktkatalog
+# D-SENG Intelligentes Ventilator-Überwachungssystem — Produktkatalog
 
 ![fan 1.jpg](../../assets/images/25c28296-80d6-46b7-8b65-5b615eaa49ab.jpg)
 
 
-Die Chiuchau Enterprise Co., Ltd. präsentiert das **Chiuchau Intelligente Ventilator-Überwachungssystem** — eine umfassende **intelligente Überwachungs- und Gesundheitsvorhersagelösung** für industrielle Ventilatoranlagen. Das System kombiniert **hochpräzise Sensoren**, **KI-gestützte Anomalie-Vorhersagealgorithmen** und eine **Echtzeit-Datenvisualisierungsplattform**, um Unternehmen dabei zu unterstützen, den Anlagenzustand zu überwachen, potenzielle Ausfälle frühzeitig zu verhindern und gleichzeitig den Energieverbrauch sowie die CO₂-Emissionen zu erfassen — für das doppelte Ziel der **intelligenten Wartung und energieeffizienten CO₂-Reduktion**.
+Die D-SENG TECHNOLOGY CO., LTD. präsentiert das **D-SENG Intelligente Ventilator-Überwachungssystem** — eine umfassende **intelligente Überwachungs- und Gesundheitsvorhersagelösung** für industrielle Ventilatoranlagen. Das System kombiniert **hochpräzise Sensoren**, **KI-gestützte Anomalie-Vorhersagealgorithmen** und eine **Echtzeit-Datenvisualisierungsplattform**, um Unternehmen dabei zu unterstützen, den Anlagenzustand zu überwachen, potenzielle Ausfälle frühzeitig zu verhindern und gleichzeitig den Energieverbrauch sowie die CO₂-Emissionen zu erfassen — für das doppelte Ziel der **intelligenten Wartung und energieeffizienten CO₂-Reduktion**.
 
 ### **Systemmerkmale**
 
@@ -115,14 +115,18 @@ Die Gesamtarchitektur umfasst folgende Module:
 
 ### **Kontaktinformationen**
 
-📞 Chiuchau Enterprise Technischer Support: 03-479-0666 Durchwahl 246
+📞 D-SENG Technischer Support: 03-5550718
 
-🌐 Offizielle Website: [chiuchau.com](https://www.chiuchau.com/)
+📠 Fax: 03-5550918
 
-📩 E-Mail: service@chiuchau.com
+📍 Adresse: 3F., No. 68, Ln. 269, Sec. 1, Huanbei Rd., Zhubei City, Hsinchu County 302, Taiwan
+
+🌐 Offizielle Website: [https://d-seng.com.tw](https://d-seng.com.tw/){:target="_blank" rel="noopener noreferrer"}
+
+📩 E-Mail: service@d-seng.com.tw
 
 🔗 Technische Support-Plattform: [air.chiuchau.com/support](https://air.chiuchau.com/support)
 
 **Urheberrechtshinweis**
 
-© 2025 Chiuchau Enterprise Co., Ltd. Alle Rechte vorbehalten. Unerlaubte Vervielfältigung oder Weitergabe ist untersagt.
+© <span class="js-year">{{ site.time | date: '%Y' }}</span> D-SENG TECHNOLOGY CO., LTD. Alle Rechte vorbehalten. Unerlaubte Vervielfältigung oder Weitergabe ist untersagt.

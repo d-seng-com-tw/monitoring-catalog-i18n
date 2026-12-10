@@ -1,9 +1,9 @@
 ---
 layout: default
-title: "Chiuchau Smart Fan Monitoring System — User Manual"
+title: "D-SENG Smart Fan Monitoring System — User Manual"
 ---
 
-# Chiuchau Smart Fan Monitoring System — User Manual
+# D-SENG Smart Fan Monitoring System — User Manual
 
 ## Cover
 
@@ -24,7 +24,7 @@ title: "Chiuchau Smart Fan Monitoring System — User Manual"
 
 ### 1. Introduction
 
-Welcome to the **Chiuchau Smart Monitoring System**. This system is designed for real-time monitoring and predictive maintenance of industrial equipment, combining the latest sensing technologies with artificial intelligence analytics to provide users with a comprehensive and precise equipment health management solution. Our system supports applications across various industrial environments — from semiconductor manufacturing to traditional industries — effectively improving equipment uptime, reducing maintenance costs, preventing unexpected failures, and enabling seamless smart production management.
+Welcome to the **D-SENG Smart Monitoring System**. This system is designed for real-time monitoring and predictive maintenance of industrial equipment, combining the latest sensing technologies with artificial intelligence analytics to provide users with a comprehensive and precise equipment health management solution. Our system supports applications across various industrial environments — from semiconductor manufacturing to traditional industries — effectively improving equipment uptime, reducing maintenance costs, preventing unexpected failures, and enabling seamless smart production management.
 
 The system comprises two major parts: **hardware devices** and a **software platform**. On the hardware side, we provide high-precision tri-axial vibration sensors, temperature sensing modules, and power monitoring equipment, with multiple communication technologies including Wi-Fi, LoRa, and 4G LTE to ensure stable data transmission to cloud or local servers. The built-in UPS power protection module safeguards data during unexpected power outages and ensures continuous operation.
 
@@ -32,11 +32,11 @@ On the software side, the system supports real-time data visualization, anomaly 
 
 The system also supports a **carbon emission monitoring module** that tracks equipment energy consumption and carbon emission data, helping enterprises achieve energy-saving and carbon reduction goals in compliance with environmental regulations. All data is automatically compiled into monthly diagnostic reports that clearly present equipment operation trends and health assessments for more informed decision-making.
 
-The **Chiuchau Smart Monitoring System** is committed to providing efficient, reliable, and flexible solutions. Whether facing demanding semiconductor cleanroom environments or standard industrial settings, we can meet your needs. Through our system, you can effectively enhance equipment reliability, reduce maintenance costs, and significantly improve production efficiency.
+The **D-SENG Smart Monitoring System** is committed to providing efficient, reliable, and flexible solutions. Whether facing demanding semiconductor cleanroom environments or standard industrial settings, we can meet your needs. Through our system, you can effectively enhance equipment reliability, reduce maintenance costs, and significantly improve production efficiency.
 
 ## 2. **Safety Instructions**
 
-To ensure safe and effective operation of the Chiuchau Smart Monitoring System, please carefully read the following safety instructions. This system involves high-voltage electrical equipment and data transmission. Please follow all operational standards to prevent accidents or equipment damage.
+To ensure safe and effective operation of the D-SENG Smart Monitoring System, please carefully read the following safety instructions. This system involves high-voltage electrical equipment and data transmission. Please follow all operational standards to prevent accidents or equipment damage.
 
 ---
 
@@ -87,7 +87,7 @@ To ensure safe and effective operation of the Chiuchau Smart Monitoring System, 
 
 ---
 
-Please strictly follow these safety instructions to ensure operational safety and stable equipment performance. For questions, contact Chiuchau Enterprise customer service or technical support.
+Please strictly follow these safety instructions to ensure operational safety and stable equipment performance. For questions, contact D-SENG customer service or technical support.
 
 ## 3. Product Overview
 
