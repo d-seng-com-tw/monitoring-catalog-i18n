@@ -5,113 +5,314 @@ title: "D-SENG Intelligentes Ventilator-Überwachungssystem — Produktkatalog"
 
 # D-SENG Intelligentes Ventilator-Überwachungssystem — Produktkatalog
 
-![fan 1.jpg](../../assets/images/25c28296-80d6-46b7-8b65-5b615eaa49ab.jpg)
+![Digitaler Zwilling – 3D-Ventilatormodell](../../assets/images/ui/twin-3d-hero.jpg)
 
+**Jeder Ventilator soll seine Auslegungslebensdauer erreichen.**
 
-Die D-SENG TECHNOLOGY CO., LTD. präsentiert das **D-SENG Intelligente Ventilator-Überwachungssystem** — eine umfassende **intelligente Überwachungs- und Gesundheitsvorhersagelösung** für industrielle Ventilatoranlagen. Das System kombiniert **hochpräzise Sensoren**, **KI-gestützte Anomalie-Vorhersagealgorithmen** und eine **Echtzeit-Datenvisualisierungsplattform**, um Unternehmen dabei zu unterstützen, den Anlagenzustand zu überwachen, potenzielle Ausfälle frühzeitig zu verhindern und gleichzeitig den Energieverbrauch sowie die CO₂-Emissionen zu erfassen — für das doppelte Ziel der **intelligenten Wartung und energieeffizienten CO₂-Reduktion**.
+Die D-SENG TECHNOLOGY CO., LTD. präsentiert das **D-SENG Intelligente Ventilator-Überwachungssystem** — ein **KI-Frühwarnsystem**, entwickelt vom **Team eines Ventilatorherstellers**. Schwierige Ventilatorprobleme landen am Ende fast immer beim Hersteller. Erkennt das KI-System des Herstellers Probleme früh, diagnostizieren zertifizierte Techniker sie genau und wartet das Herstellerteam nach Werksstandard, entsprechen Material und Qualität dem Auslieferungszustand — die Ventilatoren halten länger und verbrauchen weniger Energie.
+
+### **Warum D-SENG**
+
+D-SENG wurde mit Investitionen eines Teams großer Unternehmen der Halbleiter-Lieferkette gegründet. Mit langjähriger Erfahrung in der Halbleiter- und Optoelektronikindustrie vereint das Unternehmen **Anlagentechnik, Anlagenvertrieb, Materialvertrieb, Instandhaltung und KI-Überwachung**. Als Ventilatorhersteller hält D-SENG ein vollständiges Ersatzteillager und bietet Halbleiterwerken umfassenden Kundendienst und Notfallreparaturen.
+
+#### Maximale Lebensdauer der Anlagen
+
+Ventilatoren in Halbleiterwerken erreichen ihre Auslegungslebensdauer (acht Jahre) häufig nicht. Selten liegt es am Lager; entscheidend ist, ob Montage, Schmierung, Reinigung und Wartung nach der Übergabe den Herstellervorgaben folgen:
+
+| **Situation** | **Lebensdauer desselben Gebläselagers** |
+|---|---|
+| Auslegungslebensdauer | 8 Jahre |
+| Vorgaben nicht eingehalten (schlechtes Fett, mangelhafte Montage) | 6 Monate bis 3 Jahre — weniger als die Hälfte |
+| Nach SKF-Vorgaben (Montage, Schmierung, Sauberkeit) | Die Hälfte der Lager erreicht ca. 23 Jahre |
+
+Bei korrekter Nutzung erreichen 90 % der Lager mindestens 40.000 Stunden (nominelle Lebensdauer L10, ca. 5 Jahre Dauerbetrieb); die Hälfte erreicht das Fünffache, ca. 23 Jahre (L50). Quelle: Aerovent.
+
+#### Jeder Schritt richtig — beginnend mit den Herstellerdaten
+
+Nach der Asset Reliability Transformation (ART) des Mobius Institute hängt die Zuverlässigkeit davon ab, dass jeder Schritt nach Standard erfolgt, damit Ausfälle vorhergesagt, verhindert und ausgewertet werden können:
+
+**Auslegung** (Auswahl passt nicht zum Betrieb) → **Beschaffung** (Teile nicht nach Herstellerspezifikation) → **Montage** (Ausrichtung, Riemenspannung) → **Betrieb** (außerhalb der Auslegung) → **Schmierung** (falsches Fett, Menge oder Intervall) → **Wartung** (nicht nach Standard) → **Reparatur** (Abnahme nicht nach Standard) → **Lernen**: Ursache jedes Ausfalls finden und in alle Schritte zurückführen.
+
+| **Teiledaten** | **Ventilatorhersteller** | **Üblicher Systemintegrator** |
+|---|---|---|
+| Motortyp | Werksdokumentation | Typenschild vor Ort ablesen |
+| Motorlager | Werksstückliste | Demontage nötig |
+| Kupplung | Werksstückliste | Stillstand nötig |
+| Ventilatorlager | Werksstückliste | Demontage nötig |
+| Schaufelzahl | Konstruktionszeichnung | Stillstand und Öffnen nötig |
+| Ventilatorakte, Ersatzteillager | Vollständiges Herstellersystem | Keine |
+
+Fehlt eine Angabe, lässt sich ein Bauteil nicht bestimmen.
+
+#### Zurück in den optimalen Betriebspunkt
+
+Verlässt der Betriebspunkt den optimalen Bereich (BEP), sinkt der Wirkungsgrad und die Schwingung steigt. Häufige Ursachen laut Wartungshandbuch des Herstellers für Zu- und Abluftventilatoren:
+
+| **Ursache** | **Was das Wartungshandbuch sagt** |
+|---|---|
+| Laufradverschmutzung (Kristallisation) | Ablagerungen erhöhen die Last und senken den Wirkungsgrad |
+| Riemen zu straff | Als Ursache für Motorüberstrom genannt |
+| Riemen zu locker | Schlupf, als Ursache für zu geringen Volumenstrom genannt |
+| Schmierstoff | Falsches Fett, zu viel oder zu wenig |
+| Last | Zu hohe oder zu niedrige Last verschwendet Energie und verkürzt die Lebensdauer |
+
+Laufrad nach Standardverfahren reinigen und Riemenspannung einstellen bringt den Ventilator zurück in den optimalen Bereich: höchster Wirkungsgrad, geringster Energieverbrauch und niedrigste Schwingung.
+
+### **Vier Schritte von der Erkennung bis zur Reparatur**
+
+1. **Herstellerdaten**: Teiledaten und Ventilatorakte
+1. **Sensoren + Systemdiagnose**: Dreiachsige WLAN-Sensoren bis 6.400 Hz, Diagnose auf dem Server anhand der Herstellerdaten
+1. **Prüfung durch zertifizierte Analysten**: Ein von Mobius Institute zertifizierter Schwingungsanalyst bestätigt vor Ort
+1. **Reparatur durch das Herstellerteam**: Nach Herstellervorgaben mit Originalteilen
+
+Reparaturprotokolle fließen in die Herstellerdaten zurück und verbessern die nächste Diagnose. Fehlt ein Schritt, kann die Anlage vorzeitig ausfallen: Ohne Herstellerakte keine Teilenummern, ohne hochfrequente Sensoren zu späte Erkennung, ohne Analystenprüfung Fehldiagnosen, ohne Reparatur nach Verfahren baldiger erneuter Ausfall.
 
 ### **Systemmerkmale**
 
-✅ **Echtzeitüberwachung**: Integration von Drei-Achsen-Beschleunigungssensoren, Temperatursensoren und Leistungsüberwachungszählern für eine lückenlose 24/7-Überwachung des Ventilatorbetriebs. Datenaktualisierung im Sekundentakt mit sofortiger Anomaliemeldung.
+✅ **Herstellerakte**: Jeder Ventilator geht mit Fertigungsdaten, Stückliste und Wartungshistorie aus dem ERP des Herstellers online; Spektren markieren Schadensfrequenzen automatisch anhand der Herstellerdaten (Lagertypen, Riemenscheiben, Schaufelzahl).
 
-✅ **KI-Gesundheitsvorhersage**: Eingebaute intelligente Analyse-Engine bewertet automatisch den Gesundheitszustand gemäß ISO 20816-Standards und erkennt frühzeitig Unwucht, Wellenbiegung, Lockerheit und andere verdeckte Risiken. Wartungsteams werden rechtzeitig benachrichtigt für geplante und präventive Instandhaltung.
+✅ **Hochfrequente Sensorik für die Früherkennung**: Der WLAN-Sensor Agen Orlando 622 überträgt bei jeder Messung volle Spektren von 10–6.400 Hz, Zeitsignale und Hüllkurve. Lagerschäden sind ab Stufe 2 sichtbar (ca. 1–2 Monate vor dem Ausfall) — genug Zeit, um Ersatzteile zu beschaffen.
 
-![AI預測.jpg](../../assets/images/b3eb2abd-626b-4121-92a1-4db8f593493d.jpg)
+✅ **KI-Vorhersage**: Gesundheitswert, Trendsteigung, Restlebensdauer (RUL), Wahrscheinlichkeiten für 16 Fehlerarten und eine 6-Monats-Ausfallmatrix für die vorausschauende Wartungsplanung.
 
+✅ **Expertendiagnose**: 16 Fehlerregeln nach ISO 10816-3 / VDI 3834; jede Anomalie ist mit der Experten-Wissensdatenbank verknüpft (Erkennung, Ursachen, Folgen, Reparatur).
 
-✅ **Sofortige Alarmbenachrichtigungen**: Anomale Ereignisse werden umgehend an **LINE-Gruppen** und per **E-Mail** gesendet, damit Verantwortliche schnell reagieren und ungeplante Stillstandsrisiken minimiert werden.
+✅ **Virtuelle Anlage (Digitaler Zwilling)**: Eine 3D-Anlage zeigt Betriebszustand, Luftströmung und Messpunkte jedes Ventilators in Echtzeit; ein Klick auf den Ventilator öffnet sein Überwachungspanel.
 
-![6._軟體操作指南-assetsimage_17 1.jpg](../../assets/images/67001199-539b-4ae6-853a-a0783a6eaf12.jpg)
-![通知.jpg](../../assets/images/edf74efd-1dcb-4211-8cfc-31d769fb48ad.jpg)
+✅ **Digitales Dashboard**: Wartungsübersicht, Zustandsstufen (Level 1–4), Schwingungs-Heatmap der Flotte und Mehrkanal-Trends — die ganze Flotte auf einer Seite.
 
+✅ **Lückenlose Wartungshistorie**: Arbeitsaufträge, Wartungsprotokolle, Service-Teams und Terminplanung. Alle Einträge fließen in die Herstellerdaten zurück und verbessern die nächste Diagnose.
 
-✅ **CO₂-Emissionsüberwachung**: In Kombination mit intelligenten Stromzählern erfasst das System präzise den Stromverbrauch der Ventilatoren und rechnet ihn in Echtzeit-CO₂-Emissionsdaten um. So können Unternehmen ihren **Geräte-CO₂-Fußabdruck** verfolgen und Umweltvorschriften sowie ESG-Anforderungen erfüllen.
+✅ **Herstellerkennlinien**: Statischer Druck und Wellenleistung ab Werk zusammen mit Auslegungs- und aktuellem Betriebspunkt zeigen, ob ein Ventilator seinen optimalen Bereich verlassen hat.
 
-✅ **Automatische Monatsbericht-Erstellung**: Monatliche automatische Zusammenfassung von Anlagengesundheitstrends, Anomalie-Ereignissen und CO₂-Emissionsaufzeichnungen in standardisierten PDF-Berichten für internes Management und Auditberichte.
+✅ **Vierstufige Alarme & Diagnoseberichte**: Alarme nach ISO 10816-3 werden an **LINE-Gruppen** und per **E-Mail** gesendet; monatliche Diagnoseberichte entstehen automatisch.
 
 ### **Systemarchitektur**
 
-![模組outline.svg](../../assets/images/35988382-579b-45ba-ae9d-77d29178d0c3.svg)
+![Systemarchitektur](../../assets/images/ui/system-architecture-de.svg)
 
+- **Sensoren**: 3 dreiachsige Schwingungs- und Temperatursensoren Agen Orlando 622 je Ventilator (Lüfter-Nichtantriebsseite, Lüfter-Antriebsseite, Motor), Messung in VAH-Ausrichtung
+- **Access Points (AP)**: WLAN 2,4 GHz, Abdeckungsradius je ca. 37 m, per Funkbrücke mit dem Root-Knoten verbunden
+- **D-SENG-Server**: Der Root-Knoten ist per Direktkabel mit dem Server verbunden und **umgeht das Werksnetz**; die Diagnose erfolgt vor Ort
+- **Schnittstellen**: Der Server liefert **OPC UA** an das Werks-SCADA und sendet Alarme an LINE und per E-Mail
 
-Die Gesamtarchitektur umfasst folgende Module:
+Die Anzahl der Access Points richtet sich nach der Werksgröße; Abdeckung und Pfade werden durch Signalmessung vor Ort bestätigt.
 
-- **Überwachungs-Host**: Leistungsstarker Einplatinencomputer (Quad-Core ARM-Prozessor, integrierter 128-GB-Speicher, USV-Schutzmodul)
-- **Sensoren**: Beidseitig angeordnete **Drei-Achsen-Beschleunigungssensoren** zur Überwachung der Vibration auf Motor- und Lüfterradseite
-- **Leistungsüberwachung**: Hochpräziser RJ45-CT-Eingangszähler zur Erfassung von Spannung, Strom, Leistung und Energieverbrauch
-- **Kommunikationsmodul**: Unterstützt Wi-Fi, LoRa und 4G LTE für flexible Anpassung an die Kommunikationsumgebung vor Ort
-- **Display** (optional): 10,1-Zoll-Industrie-Touchpanel für intuitive Vor-Ort-Bedienung
-- **Statusleuchte** (optional): Dreifarbige Statusleuchte zur Echtzeit-Anzeige des Anlagenzustands
+### **Sensorspezifikation: Agen Orlando 622**
 
-### **Hardware-Spezifikationen**
+![Agen Orlando 622](../../assets/images/proposal/sensor-agen-orlando-622.png)
 
-| **Bezeichnung** | **Spezifikation** |
-| --- | --- |
-| **Kernprozessor** | Quad-Core 64-Bit ARM Cortex-A72, 1,5 GHz |
-| **Arbeitsspeicher** | 2 GB LPDDR4 SDRAM |
-| **Speicher** | 128 GB SD-Karte |
-| **Stromversorgungsmodul** | USV-Erweiterungsmodul (B), 5 V, mit Stromausfallschutz |
-| **Sensoren** | Drei-Achsen-Beschleunigungssensor (X, Y, Z-Achse), Bandbreite 1 kHz, ±8 g, IP67 wasser- und staubdicht |
-| **Kommunikation** | Model One: USB/RJ45 kabelgebunden; Model Air: Wi-Fi, bis 80 m; Model LoRa: LoRa, bis 1 km |
-| **Schutzart** | IP65: Staubdicht, Schutz gegen Niederdruck-Wasserstrahl; IP67: Kurzzeitiges Eintauchen in Wasser |
-| **Stromzähler-Unterstützung** | Hochpräziser RJ45-CT-Eingangszähler; Spannung, Strom, Leistung & Energieüberwachung |
-| **KI-Vorhersage** | Anlagengesundheitsüberwachung; Erkennung von Unwucht, Wellenbiegung, Lockerheit |
-| **Echtzeitbenachrichtigungen** | LINE-Gruppen- & E-Mail-Alarme nach ISO 20816-Standards |
-| **Berichtsausgabe** | Automatisch erstellte Monatsberichte im PDF- und CSV-Format |
-| **Betriebstemperatur** | -20 °C bis 85 °C |
-| **Produktabmessungen** | Modul-Schaltschrank-Baugruppe: 400 mm × 300 mm × 180 mm |
-| **Optionales Zubehör** | Dreifarbige Statusleuchte, 4G-LTE-Router & Netzwerkkarte, Touch-Display |
-| **Cloud-Unterstützung** | [air.chiuchau.com](http://air.chiuchau.com/) Plattform für Fernüberwachung & Mehranlagen-Management |
+| **Merkmal** | **Spezifikation** |
+|---|---|
+| Typ | Agen Orlando 622 |
+| Messgrößen | Dreiachsige Schwingung (Beschleunigung, Geschwindigkeit) + Temperatur |
+| Sensorelement | MEMS |
+| Frequenzbereich | 10–6.400 Hz |
+| Abtastrate | 12.800 Hz |
+| Zeitsignal | 8.192 Punkte je Achse, ca. 0,63 s |
+| Spektrale Auflösung | ca. 1,6 Hz (Beschleunigungsspektrum mit 4.013 Linien) |
+| Messintervall | Alle 30 min oder 1 h, Übertragung direkt nach der Messung |
+| Datenmenge | ca. 167 KB je Sensor und Messung |
+| Funk | WLAN 2,4 GHz, 150 m Sichtlinie |
+| Übertragungsmodul | 1 : 120 |
+| Datenausgabe | OPC UA |
+| Batterielebensdauer | ca. 1–1,5 Jahre |
+| Schutzart | IP67 |
+| Betriebstemperatur | −40 bis 85 °C |
+| Zertifizierungen | CE, RCM, EMC 61326 |
 
-### **Software-Funktionen**
+Jede Übertragung enthält 3 Zeitsignale und 6 Spektren. Damit liegen dem Server das volle Spektrum und die Hüllkurve vor, um das geschädigte Lagerbauteil zu bestimmen:
 
-#### **Dashboard-Übersicht**
+| **Messgröße** | **Achse** | **Band / Punkte** |
+|---|---|---|
+| Temperatur | — | Oberflächentemperatur, ein Wert je Messung |
+| Beschleunigung RMS | Z | 10–6.400 Hz |
+| Geschwindigkeit RMS | X, Y, Z | 10–1.000 Hz |
+| Beschleunigungs-Zeitsignal | X, Y, Z | 8.192 Punkte |
+| Beschleunigungsspektrum | Z | 10–6.400 Hz, 4.013 Linien |
+| Geschwindigkeitsspektrum | X, Y, Z | 10–5.000 Hz, 3.133 Linien |
+| Geschwindigkeitsspektrum (tieffrequent) | Z | 1–600 Hz, 3.009 Linien |
+| Hüllkurvenspektrum | Z | Filter 1.000–6.400 Hz |
+| Batteriestand | — | Einmal täglich |
 
-![多平台支援.jpg](../../assets/images/828315f9-6811-4e73-b213-41e97df3579a.jpg)
-![276._軟體操作指南-assetsimage_5 1.jpg](../../assets/images/19d9808b-85d2-49a5-9189-daf2e9c78803.jpg)
-![趨勢.jpg](../../assets/images/c8c1734c-f8e4-4bf0-b562-aed856596c98.jpg)
-![碳排放.jpg](../../assets/images/c1ff8326-d5f6-4ab3-a6f7-3853c4bbdfde.jpg)
-![6._軟體操作指南-assetsimage_20 1.jpg](../../assets/images/2b9f1a42-4645-458b-8d5a-b35ff9b3f25e.jpg)
+Reichweite und Batterielebensdauer hängen von den Bedingungen vor Ort und vom Messintervall ab; maßgeblich ist die Messung vor Ort.
 
+### **Warum bis 6.400 Hz messen**
 
-- Echtzeit-Gerätevisualisierung für sofortige Ventilator-Gesundheitsübersicht
-- Rohdaten-Tabellen: Vibration, Temperatur, Spannung und Strom in Echtzeit
-- Langzeit-Trenddiagramme + FFT-Spektralanalyse
-- CO₂-Emissions-Tracking
-- Vollständige Aufzeichnung anomaler Ereignisse
+#### Lagerschäden ab Stufe 2 sichtbar
 
-#### **KI-Gesundheitsvorhersage**
+![Natürlicher Verschleiß der Außenringlaufbahn](../../assets/images/proposal/bearing-outer-race-wear.jpg)
 
-- Echtzeit-Berechnung des Anlagengesundheitswerts mit standardisierter Ventilatorzustandsbewertung
-- Automatische Einstufung in „Beobachtung", „Warnung" und „Gefahr" gemäß ISO 20816
-- Vorausschauende Wartungshinweise für geplante und transparente Instandhaltung
+| **Stufe** | **Zeit bis zum Ausfall (ca.)** | **Was sichtbar ist** |
+|---|---|---|
+| Stufe 1 | 3–6 Monate | — |
+| Stufe 2 | 1–2 Monate | Kleine Kontaktstöße erzeugen hochfrequente Energie; der 6.400-Hz-Sensor erkennt das Signal |
+| Stufe 3 | 1 Tag bis 1 Monat | Schaden breitet sich aus; Systeme mit reinen Gesamtwerten sehen erst spät in Stufe 3 einen deutlichen Anstieg |
+| Stufe 4 | 1–24 Stunden | Ausfall |
 
-#### **Alarm- und Benachrichtigungsmanagement**
+Die Zeiten sind Schätzungen von D-SENG auf Basis der Restlebensdauer-Anteile je Stufe nach Machinery Lubrication (Noria), umgerechnet mit L10 = 40.000 Stunden Dauerbetrieb. Lager haben per Luftfracht 60–90 Tage Lieferzeit; kritische Ventilatoren profitieren daher von der Erkennung in Stufe 2.
 
-- Ereignis-Push-Benachrichtigungen an **LINE-Gruppen** und per **E-Mail**
-- Benachrichtigungszentrum oben rechts zum jederzeitigen Abruf aller Alarmaufzeichnungen
-- Benutzerdefinierbare Alarmstufen und -bedingungen
+#### Fall A: 80–96 % der Schwingungsenergie über 1 kHz
 
-#### **Monatlicher Diagnosebericht**
+Testanlage OC1605-0223 mit natürlichem Verschleiß der Außenringlaufbahn am laufradseitigen Lager. Derselbe Datensatz wurde mit und ohne Anteile über 1 kHz verglichen:
 
-![6._軟體操作指南-assetsimage_23.jpg](../../assets/images/5ae77e30-157f-4182-8b0d-18b6794d542d.jpg)
-![6._軟體操作指南-assetsimage_27.jpg](../../assets/images/502df45c-5678-4f21-835a-5dca41759814.jpg)
-![6._軟體操作指南-assetsimage_26.jpg](../../assets/images/d35aa107-ed0d-45bd-a15c-b9e86423df8e.jpg)
-![6._軟體操作指南-assetsimage_25.jpg](../../assets/images/e0ff5799-67c1-42c5-9a74-da3c552838b3.jpg)
-![6._軟體操作指南-assetsimage_24.jpg](../../assets/images/c53b2249-e0a9-46b5-b7ce-6985be9371a7.jpg)
+![Beschleunigungsspektrum Fall A bis 6,4 kHz](../../assets/images/proposal/case-a-acceleration-spectrum.jpg)
 
+| **Merkmal** | **Nur bis 1 kHz** | **Bis 6,4 kHz + Hüllkurve** |
+|---|---|---|
+| Sichtbare Außenring-Ordnungen (x / y / z) | 2 / 1 / 2 (3 messbar) | 12 / 10 / 13 (15 messbar) |
+| Hüllkurvenspektrum | Keines (Hüllkurve benötigt das Band über 1 kHz) | x-Achse 1. Ordnung 5,7-fach über Grundniveau |
+| Beschleunigungsenergie über 1 kHz | Nicht sichtbar (80–96 % der Gesamtenergie) | Sichtbar |
+| Wahrscheinlichkeit, den Außenringschaden zu bestätigen | ca. 10 % | über 90 % |
 
-- Monatlich automatisch erstellte standardisierte **PDF-Berichte**
-- Integrierte Gesundheitstrends, Anomalieaufzeichnungen und CO₂-Emissionsstatistiken
-- Ein Bericht erfüllt Anforderungen an internes Management, Audit und ESG-Berichterstattung
+Ein Außenringschaden (BPFO) hinterlässt ein Signal über eine ganze Reihe von Harmonischen, wie ein Fingerabdruck. Bis 1 kHz bleiben nur die ersten 3 Ordnungen, und 2 % Drehzahlfehler können Lager (266 Hz, 8,18-fache Drehzahl) und Lose (260 Hz, 8-fache Drehzahl) verwechseln lassen. Bis 6.400 Hz sind 13 der ersten 15 Ordnungen sichtbar, Drehzahl und Lager werden gemeinsam bestätigt. Die 1. Außenring-Ordnung macht nur 0,1–0,8 % der Geschwindigkeitsenergie unter 1 kHz aus; ein Geschwindigkeits-RMS-Grenzwert würde nicht auslösen. Daten: 23.11.2026, 29 Messrunden.
 
-### **Installation & Wartungsübersicht**
+### **Referenzprojekt: TSMC Advanced Packaging Fab 3**
 
-- Unabhängige Stromversorgung (110 V/220 V) für stabilen Betrieb des Überwachungsmoduls
-- Sensoren auf Motor- und Lüfterradseite installiert, gemäß **VAH-Ausrichtungsstandard**
-- Stromzählerinstallation mit geeigneten **CT-Stromwandlern** basierend auf Motorspannung und Leistung
-- Sensoren, Zähler, Host und Display sind werkseitig vorverdrahtet — keine Vor-Ort-Konfiguration erforderlich
-- Ferngesteuerte Firmware-Updates und Anlagendiagnose unterstützt
+Das Dachventilatorsystem umfasst 7 Ventilatoren (GEX-01 bis GEX-07) mit je einem Sensor Agen Orlando 622 an Lüfter-Nichtantriebsseite, Lüfter-Antriebsseite und Motor. Die folgenden Herstellerdaten sind im System hinterlegt (Anlagenakte › Spezifikation):
+
+![Anlagenspezifikation](../../assets/images/ui/fan-panel-spec.jpg)
+
+| **Merkmal** | **Spezifikation** |
+|---|---|
+| Typ | SAF-A-49, Radialventilator, Direktkupplung |
+| Motor | 125 HP, 3φ, 6-polig, 60 Hz, 380 V |
+| Volumenstrom | 1.333 CMM (80.000 m³/h) |
+| Statischer Druck | 2.500 Pa (255 mmAq) |
+| Laufraddrehzahl | 1.190 min⁻¹ |
+| Wirkungsgrad | 80,8 % |
+| Laufrad | Profilschaufeln, 12 Schaufeln, Ø 1.345 mm, SS400 |
+| Lager | SKF 22220EK × 2, Gehäuse SN520, Fett + Luftkühlung |
+| Kupplung | Stahl-Ausgleichskupplung 1100T10 |
+| Schwingung ab Werk | ≤ 1,8 mm/s (0-Spitze), Wuchtgüte G1 |
+| Beschichtung | C5I (starke Korrosion), 300 μm |
+| Gesamtgewicht | 3.350 kg |
+
+### **Softwarefunktionen**
+
+#### **Kartenmodus**
+
+Alle Standorte erscheinen auf Google Maps, im 3D-Satellitenbild oder auf Tencent Maps; die Farbe der Markierung zeigt den Standortzustand (Anomalie / Gerät offline / alles normal). Ein Klick auf den Standort zeigt Spitzenwert und Trend jedes Ventilators.
+
+![Kartenmodus](../../assets/images/ui/map-plant.jpg)
+
+#### **Virtuelle Anlage (Digitaler Zwilling)**
+
+Ein 3D-Modell des Dachventilatorsystems: Partikelströme zeigen Richtung, Geschwindigkeit und Druck der Luft; über jedem Ventilator stehen FU-Frequenz, Gesundheitswert und Schwingung je Messpunkt. Zoomen, drehen, begehen oder zwischen Voll- und Transparentansicht wechseln.
+
+![Virtuelle Anlage](../../assets/images/ui/twin-3d-overview.jpg)
+
+![Virtuelle Anlage Nahansicht](../../assets/images/ui/twin-3d-closeup.jpg)
+
+Unten rechts stehen drei weitere Ansichten zur Verfügung:
+
+- **Begehen**: Als Techniker über das Dach gehen, wahlweise in Ego- oder Verfolgerperspektive. Die Inspektionsliste links zeigt die zu prüfenden Ventilatoren mit Entfernung; dem Lichtstrahl folgen und neben dem Ventilator stehen bleiben markiert ihn automatisch als geprüft. Ein Schallpegelmesser zeigt den dB-Wert am Standort, mit Kopfhörern ist die Schallrichtung hörbar.
+
+![Begehen](../../assets/images/ui/twin-walk.jpg)
+
+- **Akustikkarte**: Eine Schallwolke zeigt, wie weit und wie laut der Ventilatorlärm reicht – bis 60 m über das Gebäude hinaus – mit einstellbarer Grenzwertlinie (Standard 60 dB(A)). Ein Klick auf einen beliebigen Punkt zeigt dessen Pegel und den Hauptverursacher. Weitere Registerkarten: Abhören, Beschwerde-Wiedergabe und unbekannte Quellen. Die dB-Werte sind Schätzwerte (Mikrofone nicht schalldruckkalibriert).
+
+![Akustikkarte](../../assets/images/ui/twin-acoustic.jpg)
+
+- **Tour starten**: Neun Schritte führen durch die Kernfunktionen: Anlagenübersicht → Kamera fährt zu einem Ventilator → simulierter Lagerschaden wird eingespielt → Expertendiagnose lokalisiert das Bauteil → Arbeitsauftrag per Klick → Management-KPIs → Wartungshistorie → Wartungskostenkurve über 12 Monate.
+
+![Geführte Tour](../../assets/images/ui/twin-tour.jpg)
+
+Ein Klick auf einen Ventilator öffnet das Überwachungspanel. Die V/A/H-Richtungen der drei Messpunkte sind am 3D-Modell markiert; die Spektren zeigen Motorwelle, lüfter- und motorseitiges Lager, Schaufelpass- und Netzfrequenz anhand der Herstellerdaten.
+
+![Überwachungspanel](../../assets/images/ui/fan-panel-spectrum.jpg)
+
+#### **Digitales Dashboard**
+
+Die Anlagenübersicht gruppiert die Flotte nach ISO 10816-3 von Level 1 (sofort abschalten) bis Level 4, nennt die wahrscheinlichsten Fehler aus einer Abstimmung von KI-, Audio- und Expertenanalyse und erstellt per Klick einen Arbeitsauftrag.
+
+![Anlagenübersicht](../../assets/images/ui/dash-devices.jpg)
+
+Die Trendansicht bietet Flottenübersicht, Schwingungs-Heatmap und Mehrkanal-Trends je Ventilator; ein Klick wechselt den Fokus.
+
+![Trends](../../assets/images/ui/dash-trends.jpg)
+
+#### **Expertendiagnose**
+
+Das Expertensystem prüft 16 Fehlerregeln (ISO 10816-3 / VDI 3834) für jeden Ventilator, listet ausgelöste Regeln, Prüfmethoden und Empfehlungen und zeichnet die Treffer über die Zeit auf.
+
+![Expertensystem](../../assets/images/ui/expert-system.jpg)
+
+#### **Fehler-Wissensdatenbank**
+
+Zu jeder Anomalie öffnet sich die Experten-Wissensdatenbank: Erkennung, mögliche Ursachen, Folgen bei Nichtbehandlung, manuelle Prüfung, Reparatur und Wartungsempfehlung.
+
+![Fehler-Wissensdatenbank](../../assets/images/ui/knowledge-base.jpg)
+
+#### **KI-Vorhersage**
+
+Ein Linear- und Residuenmodell schätzt Gesundheitswert, Trendsteigung und Restlebensdauer (RUL); die Fusion aus Schwingung, Audio und Regeln liefert Wahrscheinlichkeiten für 16 Fehlerarten und eine 6-Monats-Ausfallmatrix.
+
+![KI-Vorhersage](../../assets/images/ui/ai-prediction.jpg)
+
+#### **Herstellerakte**
+
+Die Ventilatorakte stammt direkt aus dem ERP des Herstellers: OC-Code, Typ, Motor, Fertigungsfortschritt (Lackierung, Bearbeitung, Montage, Werksprüfung, Lager, Versand), Zustand, letzte Reparatur und Anzahl der Einträge.
+
+![Herstellerakte](../../assets/images/ui/equipment-record-detail.jpg)
+
+#### **Lückenlose Wartungshistorie**
+
+Arbeitsaufträge werden nach Priorität verwaltet (Level 1 dringend, Level 2 terminiert, Level 3 geplant) und nach Abschluss in die Wartungsprotokolle verschoben; weitere Reiter gibt es für Service-Teams und Terminplanung.
+
+![Wartung](../../assets/images/ui/maintenance-workorders.jpg)
+
+#### **Herstellerkennlinien**
+
+Statischer Druck und Wellenleistung ab Werk mit Auslegungs- und aktuellen Betriebspunkten zeigen, ob ein Ventilator seinen optimalen Bereich verlassen hat.
+
+![Herstellerkennlinie](../../assets/images/ui/performance-curve.jpg)
+
+#### **Vierstufige Alarme & Diagnoseberichte**
+
+Je schwerer die Warnung, desto häufiger werden Daten übertragen und desto höher die Benachrichtigungsebene. Beispiel einer Alarmstaffelung; die tatsächlichen Grenzwerte werden je Ventilatortyp und Schwingungsstandard festgelegt:
+
+| **Stufe** | **Schwingung RMS** | **oder Lagertemp.** | **Übertragung** | **Benachrichtigt** | **Empfohlene Maßnahme** |
+|---|---|---|---|---|---|
+| Level 1 Notfall | ≥ 8,9 mm/s | ≥ 95 °C | Alle 10 min | + Bereichsleitung | Sofort abschalten; Herstellertechniker repariert vor Ort nach Standardarbeitsanweisung |
+| Level 2 Gefahr | ≥ 7,1 mm/s | ≥ 85 °C | Alle 20 min | + Abteilungsleitung | Ersatzteile bereit, Stillstand planen, Lager nach Standardarbeitsanweisung tauschen |
+| Level 3 Warnung | ≥ 4,5 mm/s | ≥ 75 °C | Alle 30 min | + Gruppenleitung | Prüfung vor Ort, nachschmieren, Instandsetzung planen |
+| Level 4 Beobachtung | ≥ 2,3 mm/s | ≥ 65 °C | Alle 40 min | LINE-Push + diensthabender Anlageningenieur | Trend verfolgen; Schmierung beim Rundgang prüfen |
+| Normal | < 2,3 mm/s | < 65 °C | Alle 60 min | Systemprotokoll, Trendverfolgung | Weiter überwachen |
+
+Die Diagnose erfolgt in drei Ebenen: **Systemdiagnose** (Expertenregeln und maschinelles Lernen prüfen sich gegenseitig; Schwingung oder Temperatur über Grenzwert erhöht die Stufe), **Online-Prüfung durch den Hersteller** (Schwingungsanalysten prüfen die Spektren aus der Ferne) und **Präzisionsmessung vor Ort** (Bestätigung mit VibXpert II). Alarme gehen an **LINE-Gruppen** und per **E-Mail**. Monatlich fasst das System überwachte Geräte, Betriebsstunden, Alarme, Geschwindigkeits-RMS-Trends, KI-Gesundheitsprognose und Expertenempfehlungen in einem druckbaren Diagnosebericht zusammen.
+
+![LINE-Benachrichtigungsgruppe](../../assets/images/ui/line-notify.png){: width="320"}
+
+Beispiel einer LINE-Meldung: Jede Nachricht enthält Alarmstufe, Anlage, Standort, Seriennummer, Zeitpunkt, V/A/H-Schwingung und Temperatur an Lüfterseite S1 und Motorseite S2 sowie die Bewertungskriterien.
+
+![Diagnosebericht](../../assets/images/ui/report-overview.jpg)
+
+### **Herstellerservice**
+
+#### Mobius-zertifizierte Schwingungsanalysten vor Ort
+
+D-SENG hat 3 von Mobius Institute zertifizierte Techniker: 1 autorisierter Mobius-Trainer (Schwingungsanalyse I–III, ARP A/L) und 2 Schwingungsanalysten CAT II (ISO 18436-2). Nach einem Systemalarm misst ein Techniker denselben Punkt mit einem VIBXPERT II nach, bestimmt Bauteil und Ort (Außenring, Innenring, Wälzkörper …) und schließt Fehlalarme aus, bevor das Reparaturteam übernimmt.
+
+#### Präzisionsventilatoren brauchen einheitliches Herstellerfett
+
+Häufig erhält ein Lager nacheinander Fette verschiedener Marken — bei Auslieferung, beim Nachschmieren durch den Kunden, bei der Wartung durch Dienstleister. Gemischte Fette werden dünn und laufen aus oder verhärten, die Schmierung versagt. D-SENG verwendet von der Auslieferung bis zu jeder Wartung das vom Hersteller vorgeschriebene Fett. Nach Wartungshandbuch werden fettgeschmierte Lager monatlich im Betrieb nachgeschmiert und beim jährlichen Stillstand vom Altfett befreit; anschließend Prüfung und Abnahme nach den Vorgaben des Herstellers für Umgebung, Werkzeug, Verfahren und Prüfnormen. Nicht zu viel, nicht zu wenig, und niemals mischen.
+
+#### Service-Teams des Herstellers vor Ort
+
+8 Servicetechniker des Herstellers — je 4 im Norden (Taoyuan) und im Süden (Kaohsiung); der Leiter im Süden hat 30 Jahre Erfahrung. Notfalleinsatz innerhalb von 2–4 Stunden. Reparaturprotokolle fließen in die Herstellerdaten zurück und verbessern die nächste Diagnose.
+
+### **Ausblick**
+
+Dieselbe Sensorik, Diagnose und Herstellerbetreuung wird von Ventilatoren auf weitere Anlagen im Halbleiterwerk ausgeweitet: MAU (Außenluftgeräte), PCW (Prozesskühlwasser) sowie rotierende Maschinen wie Pumpen und Druckluftkompressoren.
+
+### **Installation & Wartung im Überblick**
+
+- 3 Sensoren je Ventilator an Lüfter-Nichtantriebsseite, Lüfter-Antriebsseite und Motor, Montage nach **VAH-Ausrichtung**
+- Batteriebetriebene Sensoren ohne Verkabelung; Batterielebensdauer ca. 1–1,5 Jahre
+- Positionen der Access Points (AP) werden je Werk geplant und per Funkbrücke mit dem Root-Knoten verbunden
+- Der Root-Knoten ist per Direktkabel am D-SENG-Server, ohne Werksnetz; Anbindung an SCADA über OPC UA
+- Tatsächliche Abdeckung und Pfade werden durch Signalmessung vor Ort bestätigt
 
 ### **Kontaktinformationen**
 
@@ -124,8 +325,6 @@ Die Gesamtarchitektur umfasst folgende Module:
 🌐 Offizielle Website: [https://d-seng.com.tw](https://d-seng.com.tw/){:target="_blank" rel="noopener noreferrer"}
 
 📩 E-Mail: service@d-seng.com.tw
-
-🔗 Technische Support-Plattform: [air.chiuchau.com/support](https://air.chiuchau.com/support)
 
 **Urheberrechtshinweis**
 
