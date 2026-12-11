@@ -66,6 +66,21 @@
     }
     .site-header .nav-home { margin-bottom: 0; }
     .site-logo img { height: 40px; width: auto; margin: 0; border-radius: 0; display: block; }
+    html { scroll-behavior: smooth; }
+    h2[id], h3[id] { scroll-margin-top: 16px; }
+    .back-toc {
+      float: right;
+      margin: 0.3em 0 0 0.8em;
+      padding: 1px 10px;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: #888;
+      border: 1px solid #ddd;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .back-toc:hover { color: #0366d6; border-color: #0366d6; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -84,5 +99,25 @@
     </div>
   </div>
   <script>document.querySelectorAll(".js-year").forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
+  <script>
+    (function () {
+      var toc = document.getElementById("toc");
+      if (!toc) return;
+      var list = toc.nextElementSibling;
+      while (list && !/^(OL|UL)$/.test(list.tagName)) list = list.nextElementSibling;
+      if (!list) return;
+      var path = location.pathname;
+      var label = /\/zh-cn\//.test(path) ? "↑ 回目录" : /\/en\//.test(path) ? "↑ Contents" : /\/de\//.test(path) ? "↑ Inhalt" : "↑ 回目錄";
+      list.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        var h = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+        if (!h || h.querySelector(".back-toc")) return;
+        var b = document.createElement("a");
+        b.className = "back-toc";
+        b.href = "#toc";
+        b.textContent = label;
+        h.insertBefore(b, h.firstChild);
+      });
+    })();
+  </script>
 </body>
 </html>

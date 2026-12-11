@@ -7,16 +7,14 @@ title: "D-SENG Intelligentes Ventilator-Überwachungssystem — Benutzerhandbuch
 
 ## Titelseite
 
+![Benutzerhandbuch D-SENG Ventilatorüberwachung](../../assets/images/manual-cover.jpg)
 
-![](../../assets/images/ce13f776-26b4-4cf6-8a77-1d9748c98e4e.jpg)
-
-### **Inhaltsverzeichnis**
+### **Inhaltsverzeichnis** {#toc}
 
 1. [Einführung](#intro)
 1. [Sicherheitshinweise](#safety)
 1. [Produktübersicht](#overview)
 1. [Installationsanleitung](#installation)
-1. [Hardware-Einrichtung & Inbetriebnahme](#hardware-setup)
 1. [Software-Bedienungsanleitung](#software-guide)
 1. [Software-Fehlerbehebung](#troubleshooting)
 1. [Technischer Support & Kontakt](#support)
@@ -25,7 +23,7 @@ title: "D-SENG Intelligentes Ventilator-Überwachungssystem — Benutzerhandbuch
 
 Willkommen beim **D-SENG Intelligenten Ventilator-Überwachungssystem**. Das System wurde vom Team eines Ventilatorherstellers entwickelt, mit dem Ziel, dass **jeder Ventilator seine Auslegungslebensdauer erreicht**. Grundlage sind die **Herstellerdaten** jedes Ventilators (Lagertypen, Riemenscheiben, Schaufelzahl, Kennlinien ab Werk). Dazu kommen hochfrequente dreiachsige Schwingungssensoren, Diagnose auf dem Server vor Ort, Prüfung durch Mobius-zertifizierte Schwingungsanalysten und ein Reparaturteam des Herstellers — von der Früherkennung über die genaue Diagnose bis zur Reparatur nach Werksstandard. So bleibt jeder Ventilator im optimalen Betriebspunkt.
 
-Das System besteht aus **Hardware** und einer **Softwareplattform**. Jeder Ventilator erhält 3 WLAN-Schwingungs- und Temperatursensoren **Agen Orlando 622**, die bei jeder Messung volle Spektren von 10–6.400 Hz, Zeitsignale und Hüllkurve übertragen. Die Sensoren sind über Access Points (AP) und eine Funkbrücke mit einem Root-Knoten verbunden, der per Direktkabel am **D-SENG-Server** hängt und das Werksnetz umgeht; der Server lässt sich über OPC UA an das Werks-SCADA anbinden.
+Das System besteht aus **Hardware** und einer **Softwareplattform**. Jeder Ventilator erhält 3 **D-SENG-Beschleunigungssensoren** (drahtlose WLAN-Sensoren für dreiachsige Schwingung + Temperatur), die bei jeder Messung volle Spektren von 10–6.400 Hz, Zeitsignale und Hüllkurve übertragen. Die Sensoren sind über UniFi-WLAN-Access-Points, einen PoE-Switch und ein Gateway mit einem **Mac mini als Vor-Ort-Server** verbunden; das gesamte Netz umgeht das Werksnetz, und der Server lässt sich über OPC UA an das Werks-SCADA anbinden.
 
 Die Softwareplattform bietet **Kartenmodus**, **Virtuelle Anlage (Digitaler Zwilling)**, **Digitales Dashboard**, **Expertendiagnose**, **Fehler-Wissensdatenbank**, **KI-Vorhersage**, **Herstellerakte**, **lückenlose Wartungshistorie** und **Herstellerkennlinien**. Anomalien werden in vier Stufen nach **ISO 10816-3** eingestuft und an **LINE-Gruppen** und per **E-Mail** gemeldet; monatlich entsteht ein Diagnosebericht.
 
@@ -39,7 +37,7 @@ Um einen sicheren und effektiven Betrieb des D-SENG Intelligenten Ventilator-Üb
 
 #### 2.1 Stromversorgung & Installationssicherheit
 
-- **Unabhängige Stromversorgung**: Server, Access Points und Überwachungseinheit über eine separate 110V/220V-Versorgung gemäß den örtlichen elektrischen Sicherheitsvorschriften betreiben.
+- **Unabhängige Stromversorgung**: Mac mini, Switch und Gateway über eine separate 110V/220V-Versorgung gemäß den örtlichen elektrischen Sicherheitsvorschriften betreiben; die Access Points werden über den PoE-Switch versorgt.
 - **Warnung Hochspannung**: Anschlüsse an die Hochspannungsversorgung des Motors (380V/440V) dürfen nur von einer zugelassenen Elektrofachkraft vorgenommen werden. Niemals unter Spannung verdrahten oder warten.
 - **Erdung**: Alle Geräte müssen ordnungsgemäß geerdet sein, um statische Störungen und Stromschläge zu vermeiden.
 - **Rotierende Maschinen**: Vor dem Montieren oder Entfernen von Sensoren den Ventilator stillsetzen und sichern (LOTO); Abstand zu rotierenden Kupplungen, Riemen und Laufrädern halten.
@@ -49,15 +47,17 @@ Um einen sicheren und effektiven Betrieb des D-SENG Intelligenten Ventilator-Üb
 ### 2.2 Betriebssicherheit
 
 - **Wasser- und Staubschutz**: Die Sensoren haben Schutzart IP67. Dichtungen bei der Montage nicht beschädigen.
-- **Explosionsgefährdete Bereiche**: Der Agen Orlando 622 ist nicht Ex-zertifiziert und darf nicht in explosionsgefährdeten Bereichen installiert werden.
+- **Explosionsgefährdete Bereiche**: Der D-SENG-Beschleunigungssensor ist nicht Ex-zertifiziert und darf nicht in explosionsgefährdeten Bereichen installiert werden.
 - **Betriebstemperatur**: Der Sensor arbeitet von −40 bis 85 °C; nicht auf Bauteilen montieren, die diesen Bereich überschreiten.
 
 ---
 
 ### 2.3 Kommunikations- & Datensicherheit
 
-- **Separates Netz**: Die Access Points sind per Direktkabel mit dem D-SENG-Server verbunden und umgehen das Werksnetz.
-- **Verschlüsselung**: Für WLAN mindestens WPA2 verwenden.
+- **Separates Netz**: Sensoren, Access Points, Switch, Gateway und Mac mini bilden ein eigenes Netzsegment ohne Werksnetz, zentral verwaltet über das UCG-Ultra.
+- **Versteckte SSID**: Die eigene Sensor-SSID wird nicht ausgestrahlt; das erschwert das Auffinden durch nicht autorisierte Geräte.
+- **MAC-Whitelist**: Nur vorab registrierte MAC-Adressen von Sensoren und Geräten dürfen sich verbinden.
+- **Verschlüsselung**: WLAN zwingend mit WPA2-PSK (AES) oder WPA3; schwache Verfahren wie WEP und WPA-TKIP sind nicht zulässig.
 - **Kontoverwaltung**: Konten nicht teilen. Bei Personalwechsel Konten deaktivieren und Passwörter zurücksetzen (Benutzermenü › Passwort zurücksetzen).
 - **Firmware-Updates**: Update-Dateien nur über offizielle Kanäle beziehen.
 
@@ -94,39 +94,48 @@ Bitte beachten Sie diese Sicherheitshinweise, um einen sicheren Betrieb und eine
 
 ![Systemarchitektur](../../assets/images/ui/system-architecture-de.svg)
 
-Die Daten gelangen von den Sensoren über Access Points (AP) und Funkbrücke zum Root-Knoten, der per Direktkabel am D-SENG-Server hängt. Der Server diagnostiziert vor Ort und liefert die Ergebnisse an Plattform, LINE / E-Mail und Werks-SCADA (OPC UA).
+Die Daten gelangen von den D-SENG-Beschleunigungssensoren per WLAN zu den UniFi-U7-Outdoor-Access-Points und über den PoE-Switch USW-Ultra-210W und das Gateway UCG-Ultra zum Mac mini vor Ort. Der Mac mini diagnostiziert vor Ort und liefert die Ergebnisse an Plattform, LINE / E-Mail und Werks-SCADA (OPC UA).
 
 Prüfung und Reparatur folgen vier Schritten: **Herstellerdaten** (Teiledaten, Ventilatorakte) → **Sensoren + Systemdiagnose** → **Prüfung durch zertifizierte Analysten** (Mobius Institute) → **Reparatur durch das Herstellerteam** (Herstellervorgaben, Originalteile). Reparaturprotokolle fließen in die Herstellerdaten zurück und verbessern die nächste Diagnose.
+
+![Vier Schritte](../../assets/images/ui/flow-four-steps-de.svg)
 
 ### 3.2 Hauptkomponenten
 
 | **Komponente** | **Funktion** |
 |---|---|
-| Sensor Agen Orlando 622 | Dreiachsige Schwingung + Temperatur, 10–6.400 Hz; je Messung 3 Zeitsignale, 6 Spektren und Hüllkurve |
-| Access Points (AP) | WLAN 2,4 GHz, Abdeckungsradius je ca. 37 m, per Funkbrücke mit dem Root-Knoten verbunden |
-| D-SENG-Server | Diagnose und Datenspeicherung vor Ort; Ausgabe über OPC UA an SCADA |
+| D-SENG-Beschleunigungssensor | Drahtloser WLAN-Sensor für dreiachsige Schwingung + Temperatur, 10–6.400 Hz; je Messung 3 Zeitsignale, 6 Spektren und Hüllkurve |
+| WLAN-Access-Point: [UniFi U7 Outdoor](https://tw.store.ui.com/tw/zh-tw/products/u7-outdoor){:target="_blank" rel="noopener noreferrer"} | WLAN-7-Access-Point für den Außeneinsatz (IPX6, −30 bis 60 °C), empfängt die Sensordaten; Versorgung per PoE+ |
+| PoE-Switch: [UniFi USW-Ultra-210W](https://techspecs.ui.com/unifi/switching/usw-ultra-210w){:target="_blank" rel="noopener noreferrer"} | 8 × GbE mit 7 PoE+-Ausgängen, verbindet und versorgt die Access Points |
+| Gateway und Controller: [UniFi Cloud Gateway Ultra (UCG-Ultra)](https://techspecs.ui.com/unifi/cloud-gateways/ucg-ultra){:target="_blank" rel="noopener noreferrer"} | Betreibt UniFi Network zur Verwaltung von Access Points und Switch; Firewall und MAC-Whitelist |
+| Mac mini (Vor-Ort-Server) | Empfängt und speichert die Sensordaten, führt Expertenregeln und KI-Diagnose vor Ort aus; Ausgabe über OPC UA an SCADA |
 | D-SENG-Plattform | Karte, virtuelle Anlage, Dashboard, Expertendiagnose, KI-Vorhersage, Herstellerakte, Wartung, Diagnoseberichte |
 
 ### 3.3 Produktspezifikationen
 
-![Agen Orlando 622](../../assets/images/proposal/sensor-agen-orlando-622.png)
+![D-SENG-Beschleunigungssensor](../../assets/images/proposal/sensor-dseng-accelerometer.png)
 
 | **Merkmal** | **Spezifikation** |
 |---|---|
-| Typ | Agen Orlando 622 |
-| Messgrößen | Dreiachsige Schwingung (Beschleunigung, Geschwindigkeit) + Temperatur, MEMS-Sensorelement |
-| Frequenzbereich | 10–6.400 Hz |
-| Abtastung / Zeitsignal | 12.800 Hz; 8.192 Punkte je Achse, ca. 0,63 s |
-| Spektrale Auflösung | ca. 1,6 Hz (4.013 Linien) |
-| Messintervall | Alle 30 min oder 1 h, ca. 167 KB je Messung |
-| Funk | WLAN 2,4 GHz, 150 m Sichtlinie |
-| Datenausgabe | OPC UA |
-| Batterielebensdauer | ca. 1–1,5 Jahre |
+| Produkt | D-SENG-Beschleunigungssensor, drahtloser WLAN-Sensor für dreiachsige Schwingung + Temperatur |
+| Messgrößen | Simultane dreiachsige Schwingung (Beschleunigung, Geschwindigkeit) + Temperatur |
+| Messbereich | ±32 g |
+| Frequenzbereich | Ab 0,1 Hz, Obergrenze einstellbar 50–6.400 Hz (dieses System: 10–6.400 Hz) |
+| Abtastrate | Einstellbar 100–25.600 Hz (dieses System: 12.800 Hz) |
+| Zeitsignallänge | Einstellbar 2.048–16.384 Punkte (dieses System: 8.192 Punkte je Achse, ca. 0,63 s) |
+| Spektrum | Bis 8.192 Linien (dieses System: Auflösung des Beschleunigungsspektrums ca. 1,6 Hz) |
+| Messauslösung | Zeitgesteuert (dieses System: alle 30 min oder 1 h); automatisches Aufwachen bei Überschreiten eines Schwingungs- oder Temperaturgrenzwerts |
+| Datenausgabe | Zeitsignal, Spektrum (FFT), Band-RMS, Temperatur |
+| Interner Speicher | Puffert ca. 3 Monate Daten |
+| Datenmenge | ca. 167 KB je Sensor und Messung |
+| Funk | WLAN 2,4 GHz (802.11b/g/n), ca. 150 m Sichtlinie |
+| Batterie | Vor Ort austauschbares Batteriepaket; bis ca. 5 Jahre je nach Messintervall (dieses System: ca. 1–1,5 Jahre) |
 | Schutzart | IP67 |
 | Betriebstemperatur | −40 bis 85 °C |
+| Größe / Gewicht | 43 × 72 mm, 130 g |
 | Zertifizierungen | CE, RCM, EMC 61326 |
 
-Vollständige Spezifikationen und Übertragungsinhalte siehe Produktkatalog. Reichweite und Batterielebensdauer hängen von den Bedingungen vor Ort und vom Messintervall ab; maßgeblich ist die Messung vor Ort.
+Den Inhalt jeder Übertragung zeigt der Produktkatalog. Reichweite und Batterielebensdauer hängen von den Bedingungen vor Ort und vom Messintervall ab; maßgeblich ist die Messung vor Ort.
 
 ### 3.4 Warum bis 6.400 Hz messen
 
@@ -136,18 +145,19 @@ In Stufe 2 eines Lagerschadens (ca. 1–2 Monate vor dem Ausfall) erzeugen klein
 
 ### 4.1 Hardware-Installation
 
-- **Server und Access Points**: D-SENG-Server und Access Points an den geplanten Positionen installieren; die Access Points sind per Funkbrücke mit dem Root-Knoten verbunden, der per Direktkabel am Server hängt, ohne Werksnetz.
-- **Stromversorgung**: Server und Access Points über eine separate 110V/220V-Versorgung; Verdrahtung bei Bedarf durch eine Elektrofachkraft.
+- **Mac mini, Gateway und Switch**: Mac mini, UCG-Ultra und USW-Ultra-210W im Serverraum oder Schaltschrank an einer separaten 110V/220V-Versorgung installieren; Verdrahtung bei Bedarf durch eine Elektrofachkraft.
+- **Access Points**: U7-Outdoor-Geräte wie geplant an Wand oder Mast montieren und per Kabel am USW-Ultra-210W anschließen (Versorgung per PoE+); Standorte ohne Verkabelung per Funk-Mesh anbinden. Anzahl und Positionen richten sich nach Werksgröße und Signalmessung vor Ort.
+- **Netzwerkeinrichtung**: Auf dem UCG-Ultra eine versteckte, nur für die Sensoren bestimmte SSID mit mindestens WPA2-PSK (AES) und MAC-Whitelist anlegen und die Sensoren hinzufügen.
 
 ### 4.2 Sensorinstallation (Position & Befestigung)
 
-![Sensorpositionen](../../assets/images/ui/fan-panel-spectrum.jpg)
+![Sensorpositionen](../../assets/images/ui/de/fan-panel-spectrum.jpg)
 
 Das Überwachungspanel der virtuellen Anlage markiert die 3 Messpunkte jedes Ventilators und die V/A/H-Richtungen am 3D-Modell — nutzen Sie es als Referenz bei Montage und Wartung.
 
 #### 4.2.1 Montagepositionen
 
-Jeder Ventilator erhält 3 Sensoren Agen Orlando 622:
+Jeder Ventilator erhält 3 D-SENG-Beschleunigungssensoren:
 
 1. **Lüfter-Nichtantriebsseite**: Lagergehäuse auf der kupplungsabgewandten Seite des Laufrads.
 1. **Lüfter-Antriebsseite**: Lagergehäuse auf der Kupplungsseite des Laufrads.
@@ -174,150 +184,51 @@ Für genaue Daten und langfristige Stabilität sind professionelle Befestigungen
 - Sensoren nicht auf Schweißnähten, Abdeckungen oder unebenen Flächen montieren.
 - Nach der Montage in der Plattform prüfen, ob alle 3 Messpunkte Daten liefern und die V/A/H-Richtungen mit dem 3D-Modell übereinstimmen.
 
----
+## 5. Software-Bedienungsanleitung {#software-guide}
 
-### 4.3 Netzwerk- & Kommunikationseinrichtung
-
-#### 4.3.1 Planung der Access Points
-
-- **Anzahl und Position**: Nach Werksgröße planen. Beispiel: Bei einem Dach von ca. 180 × 100 m und einem Abdeckungsradius von ca. 37 m je AP decken 4 Access Points den Anlagenbereich ab.
-- **Funkbrücke**: Access Points sind per Funkbrücke mit dem Root-Knoten verbunden; der Root-Knoten (PC-Station + AP) hängt per Kabel am Server.
-- **Datenmenge**: 3 Sensoren je Ventilator, ca. 167 KB je Sensor und Messung.
-
-#### 4.3.2 Externe Schnittstellen
-
-- **SCADA**: Der Server liefert OPC UA an das Werks-SCADA.
-- **Benachrichtigungen**: Alarme werden an LINE-Gruppen und per E-Mail gesendet.
-
-Abdeckung und Pfade sind Planungswerte; maßgeblich ist die Signalmessung vor Ort.
-
-### 4.4 Installation optionaler Zubehörteile
-
-Die folgenden Zubehörteile gelten für Ausführungen mit Überwachungseinheit (Schaltkasten).
-
-#### 4.4.1 Dreifarbige Statusleuchte
-
-![](../../assets/images/791bc0cd-3312-47e1-b05f-05213e7cfa86.png)
-
-Die dreifarbige Statusleuchte (Rot, Gelb, Grün) zeigt den Echtzeit-Betriebsstatus der Anlage an und hilft dem Vor-Ort-Personal, den Gesundheitszustand der Anlage und Anomaliealarme schnell zu erfassen. Die korrekte Installationsposition gewährleistet eine klare Sichtbarkeit der Signalleuchten und steigert die Betriebseffizienz und Sicherheit.
-
-- **Empfehlungen zur Installationsposition**
-
-- **Installationsschritte**
-
-- **Nutzung & Wartung**
-
-Die korrekte Installation und Nutzung der dreifarbigen Statusleuchte verbessert das visuelle Management des Anlagenbetriebs und hilft dem Vor-Ort-Personal, den Gerätezustand schnell einzuschätzen, Ausfallrisiken zu senken und die Sicherheit und Effizienz am Arbeitsplatz zu gewährleisten.
-
-#### 4.4.2 4G-LTE-Router & Netzwerkkarte
-
-![](../../assets/images/c105216e-8645-4302-a4bb-440832a2ab64.webp)
-
-Wo keine Verkabelung möglich ist, kann ein 4G-LTE-Router die externe Verbindung bereitstellen. Siehe „Netzwerk- & Kommunikationseinrichtung“.
-
-#### 4.4.3 Touch-Display
-
-![](../../assets/images/d2c1961b-4ee3-429a-8b15-13d2109fe8e8.png)
-
-Das Touch-Display bietet eine intuitive Bedienoberfläche, über die das Vor-Ort-Personal Echtzeit-Gerätedaten, Alarmstatus und Verlaufsaufzeichnungen einsehen sowie grundlegende Systemeinstellungen und -steuerungen vornehmen kann.
-
-- **Installationsanleitung**
-
-- **Bedienungsanleitung**
-
-- **Wartung & Hinweise**
-
-Das Touch-Display bietet eine intuitive und komfortable Bedienerfahrung und hilft dem Vor-Ort-Management, den Anlagenzustand schnell zu erfassen, die Betriebseffizienz zu steigern und die Geräteverwaltung zu vereinfachen.
-
-#### 4.4.4 Hochpräziser RJ45-CT-Eingangszähler
-
-![](../../assets/images/aebc6493-3fb1-4ef3-a6f3-40226d6d0ff8.png)
-
-- **Installationsanleitung für den hochpräzisen RJ45-CT-Eingangszähler**
-
-- **Installationsanleitung**
-
-- **Hinweise**
-
-## 5. Hardware-Einrichtung & Inbetriebnahme {#hardware-setup}
-
-Die folgenden Schritte gelten für die Überwachungseinheit (Schaltkasten).
-
-### 5.1 System-Startvorgang
-
-Nach Abschluss der 110V/220V-Strominstallation den Schalter nach oben umlegen, um einzuschalten.
-
-![](../../assets/images/7fdb32a2-1a09-4e4e-b716-fd95ca9eec17.png)
-
-- Zum Herunterfahren den Schalter einfach nach unten umlegen, um die Stromversorgung zu unterbrechen. Das interne System führt automatisch den Abschaltvorgang durch — warten Sie ca. 10–15 Sekunden. Nachdem die Relais-Anzeige unten einmal erlischt, kann der nächste Neustart durchgeführt werden.
-
-### 5.2 Hardware-Überprüfung bei Erstinstallation
-
-- Prüfen Sie nach dem Einschalten, ob die Betriebsanzeige des Netzteils grün leuchtet (DC OK).
-
-- Überprüfen Sie, ob der Router dauerhaft grün leuchtet.
-
-- Bestätigen Sie, dass der Signalempfang ordnungsgemäß funktioniert (rote und grüne Leuchten aktiv).
-
-- Melden Sie sich an der Plattform an und prüfen Sie, ob alle 3 Messpunkte jedes Ventilators Daten liefern (Seite „Datenversorgungsstatus“).
-
-### 5.3 Hardware-Fehlerbehebung
-
-- Falls die Netzteil-Anzeige nach dem Einschalten nicht leuchtet, kann die Sicherung durchgebrannt sein. Ersetzen Sie die Sicherung (2A/250V Feinsicherung, Größe 6,35×32 mm).
-
-![](../../assets/images/7a98f7b5-0c64-4a5f-a02b-a2db13b098b8.png)
-
-- Falls die dreifarbige Leuchte nicht in der Reihenfolge Grün → Orange → Rot anzeigt, starten Sie das System neu (siehe „System-Startvorgang“).
-
-- Falls das System nicht ordnungsgemäß heruntergefahren oder neu gestartet werden kann, schalten Sie die Steuerplatine des Überwachungssystems aus und wieder ein.
-
----
-
-## 6. Software-Bedienungsanleitung {#software-guide}
-
-### 6.1 Überblick über die Oberfläche
+### 5.1 Überblick über die Oberfläche
 
 Nach der Anmeldung bietet das Benutzermenü oben rechts: Alarmverwaltung, Verwaltung von Benachrichtigungsereignissen, Diagnosebericht, Schwingungsstandards, Datenversorgungsstatus, Passwort zurücksetzen, Produktkatalog, Benutzerhandbuch, LINE-Benachrichtigungsgruppe beitreten, helles / dunkles Design sowie die Sprachwahl (traditionelles Chinesisch, vereinfachtes Chinesisch, Englisch, Deutsch). Die Glocke öffnet das Benachrichtigungszentrum mit den neuesten Alarmen.
 
 Innerhalb eines Standorts wechseln Sie oben zwischen **Virtuelle Anlage (3D · LIVE)** und **Digitales Dashboard (DATA)**. Die Dashboard-Reiter sind Übersicht, Anlagenübersicht, Trends, KI-Vorhersage, Expertensystem, Audioanalyse, Ventilatorakte, Wartung, Lager und Budgetanalyse.
 
-### 6.2 Kartenmodus
+### 5.2 Kartenmodus
 
-![Kartenmodus](../../assets/images/ui/map-plant.jpg)
+![Kartenmodus](../../assets/images/ui/de/map-plant.jpg)
 
 1. Die Standortliste links zeigt alle Standorte mit Anzahl der Ventilatoren; das Suchfeld filtert.
 1. Oben rechts zwischen **Google Maps**, **3D-Satellit** und **Tencent Maps** wechseln; „Beschriftung anzeigen“ blendet die Standortnamen ein.
 1. Die Farbe der Markierung zeigt den Zustand: Rot = Anomalie, Grau = Gerät offline, Grün = alles normal; die Zahl ist die Anzahl der Ventilatoren.
 1. Einen Standort wählen, um Spitzenwert und Trend jedes Ventilators in der Karte unten zu sehen; mit ➤ den Standort öffnen.
 
-### 6.3 Virtuelle Anlage (Digitaler Zwilling)
+### 5.3 Virtuelle Anlage (Digitaler Zwilling)
 
-![Virtuelle Anlage](../../assets/images/ui/twin-3d-overview.jpg)
+![Virtuelle Anlage](../../assets/images/ui/de/twin-3d-overview.jpg)
 
 Die virtuelle Anlage zeigt das Dachventilatorsystem in 3D:
 
 - **Ventilatorleiste oben**: Gesundheitswert und FU-Frequenz jedes Ventilators, farblich nach Zustand; „Alle starten / Alle stoppen“ sowie Voll- / Transparentansicht.
 - **Strömungspartikel**: Richtung = Luftrichtung, Geschwindigkeit und Schweiflänge = Luftgeschwindigkeit, Farbe = Druck (Blau = Saugseite, Grau = Atmosphäre, Rot = Druckseite); Partikeldichte und Querschnittsangaben = Volumenstrom (CMM).
-- **Navigation**: Mausrad zum Zoomen, Ziehen zum Drehen; „Begehen“, „Akustikkarte“ und „Tour starten“ unten rechts siehe 6.3.1–6.3.3.
+- **Navigation**: Mausrad zum Zoomen, Ziehen zum Drehen; „Begehen“, „Akustikkarte“ und „Tour starten“ unten rechts siehe 5.3.1–5.3.3.
 
-![Virtuelle Anlage Nahansicht](../../assets/images/ui/twin-3d-closeup.jpg)
+![Virtuelle Anlage Nahansicht](../../assets/images/ui/de/twin-3d-closeup.jpg)
 
 In der Nahansicht zeigt jeder Ventilator sein FU-Panel: Betriebsfrequenz, Wellendrehzahl, EIN/AUS sowie V/A/H-Schwingung und Temperatur je Messpunkt.
 
-![Virtuelle Anlage Seitenansicht](../../assets/images/ui/twin-3d-side.jpg)
+![Virtuelle Anlage Seitenansicht](../../assets/images/ui/de/twin-3d-side.jpg)
 
 Ein Klick auf „Überwachungspanel“ öffnet das Einzelpanel, und die Kamera fährt zum Ventilator:
 
-![Überwachungspanel](../../assets/images/ui/fan-panel-spectrum.jpg)
+![Überwachungspanel](../../assets/images/ui/de/fan-panel-spectrum.jpg)
 
 - **Live-Diagnose**: Spektrum, Audioanalyse, KI-Vorhersage, Expertendiagnose, Abstimmung, Prognose, Trend.
 - **Anlagenakte**: Spezifikation, Herstellerkennlinie, Schwingungshistorie, Wartung, Ersatzteile, Kosten-ROI, Alarme.
 - **Spektrum**: 9 Diagramme für 3 Messpunkte × V/A/H; Band (10–500 Hz / voller Bereich) und Datentyp (VELFFT_HIGH, VELFFT_LOW, ACCFFT, DEMODACC, WAVEFORM) umschaltbar. Motorwelle, lüfter- und motorseitiges Lager, Schaufelpass- und Netzfrequenz werden anhand der Herstellerdaten markiert.
 - **Arbeitsauftrag**: Oben rechts im Panel direkt einen Arbeitsauftrag für diesen Ventilator anlegen.
 
-#### 6.3.1 Begehen
+#### 5.3.1 Begehen
 
-![Begehen](../../assets/images/ui/twin-walk.jpg)
+![Begehen](../../assets/images/ui/de/twin-walk.jpg)
 
 „Begehen“ unten rechts startet den Rundgang als Techniker über das Dach; „Begehen beenden“ oben rechts oder Esc beendet ihn.
 
@@ -328,9 +239,9 @@ Ein Klick auf „Überwachungspanel“ öffnet das Einzelpanel, und die Kamera f
 - **CFD-Bahnen / Schallwolke**: Strömungsbahnen oder Schallverteilung beim Begehen einblenden.
 - **Minikarte**: Die Draufsicht oben rechts zeigt Standort und Ventilatornummern.
 
-#### 6.3.2 Akustikkarte
+#### 5.3.2 Akustikkarte
 
-![Akustikkarte](../../assets/images/ui/twin-acoustic.jpg)
+![Akustikkarte](../../assets/images/ui/de/twin-acoustic.jpg)
 
 „Akustikkarte“ unten rechts öffnet das Panel „Das Dach hören“ mit vier Registerkarten: Schallkarte, Abhören, Beschwerde-Wiedergabe und unbekannte Quellen.
 
@@ -342,9 +253,9 @@ Ein Klick auf „Überwachungspanel“ öffnet das Einzelpanel, und die Kamera f
 
 > Die Mikrofone sind nicht schalldruckkalibriert; die dB-Werte sind Schätzwerte und im Panel als „unkalibriert / Richtwert“ gekennzeichnet.
 
-#### 6.3.3 Tour starten
+#### 5.3.3 Tour starten
 
-![Geführte Tour](../../assets/images/ui/twin-tour.jpg)
+![Geführte Tour](../../assets/images/ui/de/twin-tour.jpg)
 
 „Tour starten“ unten rechts führt in 9 Schritten automatisch durch die Kernfunktionen. „Zurück“, „Weiter“ oder „Tour überspringen“ sind jederzeit möglich:
 
@@ -362,45 +273,45 @@ Ein Klick auf „Überwachungspanel“ öffnet das Einzelpanel, und die Kamera f
 
 Der Fehler in der Tour ist simuliert; ein Schritt zurück stellt den Normalzustand wieder her.
 
-### 6.4 Digitales Dashboard
+### 5.4 Digitales Dashboard
 
-#### 6.4.1 Übersicht
+#### 5.4.1 Übersicht
 
-![Übersicht](../../assets/images/ui/dash-overview.jpg)
+![Übersicht](../../assets/images/ui/de/dash-overview.jpg)
 
 Die Wartungsübersicht zeigt offene Arbeitsaufträge, Lagerwarnungen, Wartungskosten des Monats und Ventilatoren mit niedrigem Gesundheitswert sowie die Wartungskosten der letzten 12 Monate. „ERP-Sync“ oben rechts synchronisiert die ERP-Daten des Herstellers bei Bedarf.
 
-#### 6.4.2 Anlagenübersicht
+#### 5.4.2 Anlagenübersicht
 
-![Anlagenübersicht](../../assets/images/ui/dash-devices.jpg)
+![Anlagenübersicht](../../assets/images/ui/de/dash-devices.jpg)
 
 Die Ventilatoren werden nach ISO 10816-3 in Level 1 (sofort abschalten, > 7,1 mm/s), Level 2 (Reparatur einplanen, 4,5–7,1 mm/s), Level 3 und Level 4 eingeteilt. Jede Karte zeigt Gesundheitswert, Schwingung, Frequenz und die drei wahrscheinlichsten Fehler aus der Abstimmung von KI-, Audio- und Expertenanalyse; „Arbeitsauftrag“ startet den Einsatz. Karten lassen sich per Drag & Drop manuell umstufen.
 
-#### 6.4.3 Trends
+#### 5.4.3 Trends
 
-![Trends](../../assets/images/ui/dash-trends.jpg)
+![Trends](../../assets/images/ui/de/dash-trends.jpg)
 
 1. **Hotspots finden**: In der Schwingungs-Heatmap nach orange-roten Zeilen suchen — je dunkler, desto schwerer die Stufe nach ISO 10816-3.
 1. **Ventilator wählen**: Zeile oder Karte anklicken; die Diagramme darunter werden aktualisiert.
 1. **Bewerten und beauftragen**: Mehrkanal-Trends (welcher Punkt, welche Richtung) mit der gewichteten KI-Abstimmung vergleichen und den Auftrag festlegen.
 
-![Trenddetails](../../assets/images/ui/dash-trends-detail.jpg)
+![Trenddetails](../../assets/images/ui/de/dash-trends-detail.jpg)
 
 Einzeltrends lassen sich als „Schwingung mm/s“ oder „KI-Bewertung“ anzeigen; rote gestrichelte Linien markieren Korrekturereignisse.
 
-### 6.5 Expertendiagnose
+### 5.5 Expertendiagnose
 
-![Expertensystem](../../assets/images/ui/expert-system.jpg)
+![Expertensystem](../../assets/images/ui/de/expert-system.jpg)
 
 Das Expertensystem prüft 16 Fehlerregeln (ISO 10816-3 / VDI 3834) für jeden Ventilator. Die Karten oben zeigen Zone und Anzahl ausgelöster Regeln. Nach Auswahl eines Ventilators stehen links die ausgelösten Regeln mit Kategorie, Prüfmethode, Empfehlung und Auslöseprotokoll, rechts die Treffer der letzten 16 Wochen.
 
 Auch im Überwachungspanel der virtuellen Anlage gibt es den Reiter „Expertendiagnose“ mit dem Status aller 16 Regeln:
 
-![Expertendiagnose im Überwachungspanel](../../assets/images/ui/fan-panel-expert.jpg)
+![Expertendiagnose im Überwachungspanel](../../assets/images/ui/de/fan-panel-expert.jpg)
 
-### 6.6 Fehler-Wissensdatenbank
+### 5.6 Fehler-Wissensdatenbank
 
-![Fehler-Wissensdatenbank](../../assets/images/ui/knowledge-base.jpg)
+![Fehler-Wissensdatenbank](../../assets/images/ui/de/knowledge-base.jpg)
 
 Ein Klick auf „Problem anzeigen“ bei einer Anomalie öffnet rechts die Experten-Wissensdatenbank:
 
@@ -412,15 +323,15 @@ Ein Klick auf „Problem anzeigen“ bei einer Anomalie öffnet rechts die Exper
 
 Gleichzeitig hebt das 3D-Modell das betroffene Bauteil hervor.
 
-### 6.7 KI-Vorhersage
+### 5.7 KI-Vorhersage
 
-![KI-Vorhersage](../../assets/images/ui/ai-prediction.jpg)
+![KI-Vorhersage](../../assets/images/ui/de/ai-prediction.jpg)
 
 - **Gesundheitswert**: 0–100, höher ist besser (≥ 85 gesund, 50–85 beobachten, < 50 Gefahr).
 - **Trendsteigung**: Lineare Regression über die letzten 13 Wochen.
 - **Restlebensdauer (RUL)**: Zeit, bis der Gesundheitswert hochgerechnet ≤ 50 erreicht; der schattierte Bereich ist das 80-%-Konfidenzintervall.
 
-![Fehlerwahrscheinlichkeit](../../assets/images/ui/ai-fault-probability.jpg)
+![Fehlerwahrscheinlichkeit](../../assets/images/ui/de/ai-fault-probability.jpg)
 
 - **Fehlerwahrscheinlichkeit**: Fusion aus Schwingung, Audio und Regeln für 16 Fehler (≥ 60 % hohes Risiko, 30–60 % Achtung, < 30 % normal).
 - **KI-Konfidenz über die Zeit**: Ein CNN mit Residuennetz schätzt die tägliche Konfidenz für 22 Anomalieklassen; die Top 6 werden angezeigt.
@@ -428,25 +339,25 @@ Gleichzeitig hebt das 3D-Modell das betroffene Bauteil hervor.
 
 Der Reiter „KI-Vorhersage“ im Überwachungspanel zeigt die Fehlerwahrscheinlichkeiten eines Ventilators:
 
-![KI-Vorhersage im Überwachungspanel](../../assets/images/ui/fan-panel-ai.jpg)
+![KI-Vorhersage im Überwachungspanel](../../assets/images/ui/de/fan-panel-ai.jpg)
 
-### 6.8 Herstellerakte
+### 5.8 Herstellerakte
 
-![Ventilatorakte](../../assets/images/ui/equipment-history.jpg)
+![Ventilatorakte](../../assets/images/ui/de/equipment-history.jpg)
 
 Die Ventilatorakte stammt aus dem ERP des Herstellers und listet OC-Code, Ventilator-ID, Typ, Motor, Fertigungsfortschritt, Zustand, letzte Reparatur, geplante Reparatur und Anzahl der Einträge. Ein Klick auf den OC-Code öffnet die Einzelakte:
 
-![Einzelakte](../../assets/images/ui/equipment-record-detail.jpg)
+![Einzelakte](../../assets/images/ui/de/equipment-record-detail.jpg)
 
 Die Einzelakte zeigt Gesundheitswert, dreifarbige Leuchte, Live-Mehrkanalschwingung, **Fertigungsfortschritt · Werksakte** (Lackierung, Bearbeitung, Montage, Werksprüfung, Lager, Versand), Leistung, Polzahl / Frequenz, Volumenstrom, statischen Druck, Laufraddurchmesser, Werkstoff, Antriebsart und 28 Monate Schwingungshistorie.
 
 Der Reiter „Spezifikation“ im Überwachungspanel listet die vollständigen Herstellerdaten (Motor, Leistung, Laufrad, Gehäuse, Welle, Lager, Antrieb, Grundrahmen, Beschichtung, Zubehör und Werksprüfung):
 
-![Herstellerspezifikation](../../assets/images/ui/fan-panel-spec.jpg)
+![Herstellerspezifikation](../../assets/images/ui/de/fan-panel-spec.jpg)
 
-### 6.9 Lückenlose Wartungshistorie
+### 5.9 Lückenlose Wartungshistorie
 
-![Arbeitsaufträge](../../assets/images/ui/maintenance-workorders.jpg)
+![Arbeitsaufträge](../../assets/images/ui/de/maintenance-workorders.jpg)
 
 Der Reiter „Wartung“ hat vier Unterreiter:
 
@@ -454,15 +365,15 @@ Der Reiter „Wartung“ hat vier Unterreiter:
 - **Wartungsprotokolle**: Abgeschlossene Aufträge mit Auftragsnummer, Kunde, Ventilator-ID, Art, Servicedatum, ausführender Einheit und Status.
 - **Service-Teams** und **Terminplanung**.
 
-![Wartungsprotokolle](../../assets/images/ui/maintenance-records.jpg)
+![Wartungsprotokolle](../../assets/images/ui/de/maintenance-records.jpg)
 
 Die Einzelakte zeigt außerdem geplante vorbeugende Tauschmaßnahmen mit Kosten sowie die vollständige Wartungshistorie des Ventilators:
 
-![Wartungshistorie des Ventilators](../../assets/images/ui/equipment-record-maintenance.jpg)
+![Wartungshistorie des Ventilators](../../assets/images/ui/de/equipment-record-maintenance.jpg)
 
-### 6.10 Herstellerkennlinien
+### 5.10 Herstellerkennlinien
 
-![Herstellerkennlinie](../../assets/images/ui/fan-panel-performance.jpg)
+![Herstellerkennlinie](../../assets/images/ui/de/fan-panel-performance.jpg)
 
 Unter „Herstellerkennlinie“ im Überwachungspanel stehen die Kennlinien für statischen Druck (Pa) und Wellenleistung (kW) ab Werk mit:
 
@@ -471,7 +382,7 @@ Unter „Herstellerkennlinie“ im Überwachungspanel stehen die Kennlinien für
 
 Entfernt sich der Betriebspunkt vom optimalen Bereich um den Auslegungspunkt, sinkt der Wirkungsgrad und die Schwingung steigt. Häufige Ursachen sind Staub auf dem Laufrad, zu straffe oder zu lockere Riemen, falsche Schmierung und Laständerungen. Die Kurve ist die Auslegungskennlinie des Herstellers, keine Messung vor Ort.
 
-### 6.11 Benachrichtigungs- & Alarmeinstellungen
+### 5.11 Benachrichtigungs- & Alarmeinstellungen
 
 #### Vierstufige Alarme
 
@@ -491,9 +402,11 @@ Die Diagnose erfolgt in drei Ebenen:
 1. **Online-Prüfung durch den Hersteller**: Schwingungsanalysten des Herstellers prüfen die Spektren aus der Ferne.
 1. **Präzisionsmessung vor Ort**: Nach Bestätigung online misst der Hersteller mit einem VibXpert II vor Ort, bevor das Reparaturteam übernimmt.
 
+![Drei Diagnoseebenen](../../assets/images/ui/flow-diagnosis-layers-de.svg)
+
 #### Alarmverwaltung & Benachrichtigungen
 
-![Alarmverwaltung](../../assets/images/ui/alarm-management.jpg)
+![Alarmverwaltung](../../assets/images/ui/de/alarm-management.jpg)
 
 - **Alarmverwaltung**: Für jeden Ventilator werden Schwingungsgrenzwert (ISO-10816-3-Klasse und Bereich) und Temperaturschema angezeigt. Ereignisse werden als Beobachtung, Warnung, Gefahr, Abschaltung, Temperaturanomalie, Offline und Erdbeben eingestuft; aufgeklappt zeigen sie die Werte je Messpunkt und den Statuswechsel.
 - **Verwaltung von Benachrichtigungsereignissen**: Ereignisse nach Geräte-ID, Typ, Kategorie, Status und Datum filtern, E-Mail-Versand festlegen und gesammelt löschen.
@@ -503,7 +416,7 @@ Die Diagnose erfolgt in drei Ebenen:
 
 Jede Meldung enthält Alarmstufe, Anlagenname, Kunde (Standort), Seriennummer, Zeitpunkt der Anomalie, V/A/H-Schwingung (mm/s) und Temperatur (°C) an Lüfterseite S1 und Motorseite S2 sowie die Bewertungskriterien für Schwingung und Temperatur (z. B. ISO 10816-3 Class II, ≥ 65 °C).
 
-![Schwingungsstandards](../../assets/images/ui/vibration-standards.jpg)
+![Schwingungsstandards](../../assets/images/ui/de/vibration-standards.jpg)
 
 - **Schwingungsstandards**: Grenzwerte werden als Schemata verwaltet. Änderungen gelten sofort und wirken auf Statusanzeige und Alarme aller Geräte mit diesem Schema; Schemata lassen sich neu anlegen oder über eine externe API importieren.
 
@@ -517,21 +430,21 @@ Werte in mm/s. Standard-Temperaturschema: normal < 65 °C, Beobachtung 65–75 �
 
 - **Datenversorgungsstatus**: Datenquelle und letzter Datenzeitpunkt jedes Sensors. Grün = letzter Wert innerhalb von 10 Minuten, Gelb = vor 10–60 Minuten, Rot = seit über 60 Minuten keine Daten oder innerhalb von 30 Tagen gar keine; das Backend prüft alle 5 Minuten.
 
-### 6.12 Diagnosebericht
+### 5.12 Diagnosebericht
 
-![Diagnosebericht](../../assets/images/ui/report-overview.jpg)
+![Diagnosebericht](../../assets/images/ui/de/report-overview.jpg)
 
 Im Benutzermenü „Diagnosebericht“ wählen, dann Unternehmen, Standort, Jahr und Monat festlegen: Der Monatsbericht zeigt überwachte Geräte, Gesamtbetriebsstunden, Alarme des Monats sowie Geschwindigkeits-RMS und Datenquelle je Ventilator. „Schwingungsdatenquelle“ oben rechts wechselt die Quelle, „Bericht drucken“ erzeugt ein PDF.
 
-![Trends im Diagnosebericht](../../assets/images/ui/report-trend.jpg)
+![Trends im Diagnosebericht](../../assets/images/ui/de/report-trend.jpg)
 
 Der Bericht enthält außerdem den monatlichen Geschwindigkeits-RMS-Trend, Alarmstatistik, KI-Gesundheitsprognose, Ergebnisse des Expertensystems und empfohlene Wartungsmaßnahmen.
 
 ---
 
-## 7. Software-Fehlerbehebung {#troubleshooting}
+## 6. Software-Fehlerbehebung {#troubleshooting}
 
-#### 7.1 Anmeldung nicht möglich
+#### 6.1 Anmeldung nicht möglich
 
 - **Netzwerkproblem**: Prüfen, ob Computer oder Smartphone die Plattformadresse erreichen.
 - **Falsches Konto oder Passwort**: Passwort vom Administrator zurücksetzen lassen.
@@ -539,27 +452,27 @@ Der Bericht enthält außerdem den monatlichen Geschwindigkeits-RMS-Trend, Alarm
 
 ---
 
-#### 7.2 Verzögerte oder fehlerhafte Datenaktualisierung
+#### 6.2 Verzögerte oder fehlerhafte Datenaktualisierung
 
 - **Sensor offline**: Letzte Übertragung auf der Seite „Datenversorgungsstatus“ prüfen; Batteriestand und Befestigung kontrollieren.
 - **Schlechtes Signal**: Sichtverbindung zwischen Sensor und Access Point prüfen (innerhalb von 150 m).
-- **Serverproblem**: Kabel zwischen Server und Root-Knoten prüfen.
+- **Server- oder Netzwerkproblem**: Kabel zwischen Mac mini, UCG-Ultra und Switch prüfen und in UniFi Network kontrollieren, ob die Access Points online sind.
 
 ---
 
-#### 7.3 Virtuelle Anlage lädt langsam
+#### 6.3 Virtuelle Anlage lädt langsam
 
 - Das 3D-Modell wird beim ersten Aufruf geladen; warten, bis „Anlagenmodell wird geladen“ abgeschlossen ist.
 - Aktuellen Chrome oder Edge mit aktivierter Hardwarebeschleunigung verwenden.
 
 ---
 
-#### 7.4 Keine LINE-Benachrichtigungen
+#### 6.4 Keine LINE-Benachrichtigungen
 
 - Prüfen, ob Sie der LINE-Benachrichtigungsgruppe über das Benutzermenü beigetreten sind.
 - Empfänger und Ereigniseinstellungen unter „Verwaltung von Benachrichtigungsereignissen“ prüfen.
 
-## 8. Technischer Support & Kontakt {#support}
+## 7. Technischer Support & Kontakt {#support}
 
 📞 D-SENG Technischer Support: 03-5550718
 

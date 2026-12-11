@@ -7,16 +7,14 @@ title: "D-SENG Smart Fan Monitoring System — User Manual"
 
 ## Cover
 
+![D-SENG Smart Fan Monitoring System User Manual](../../assets/images/manual-cover.jpg)
 
-![](../../assets/images/ce13f776-26b4-4cf6-8a77-1d9748c98e4e.jpg)
-
-### **Table of Contents**
+### **Table of Contents** {#toc}
 
 1. [Introduction](#intro)
 1. [Safety Instructions](#safety)
 1. [Product Overview](#overview)
 1. [Installation Guide](#installation)
-1. [Hardware Setup & Startup](#hardware-setup)
 1. [Software Operation Guide](#software-guide)
 1. [Software Troubleshooting](#troubleshooting)
 1. [Technical Support & Contact Information](#support)
@@ -25,7 +23,7 @@ title: "D-SENG Smart Fan Monitoring System — User Manual"
 
 Welcome to the **D-SENG Smart Fan Monitoring System**. Built by a fan manufacturer's own team, its goal is that **every fan reaches its design life**. It starts from the **OEM design data** of every fan (bearing models, pulleys, blade count, factory performance curves) and combines high-frequency tri-axial vibration sensors, on-site server diagnostics, verification by Mobius-certified vibration analysts and an OEM repair team — from early detection and accurate diagnosis to repairs done to factory standards — so that every fan keeps running at its best operating point.
 
-The system consists of **hardware** and a **software platform**. On the hardware side, each fan carries 3 **Agen Orlando 622** Wi-Fi tri-axial vibration + temperature sensors that upload full 10–6,400 Hz spectra, waveforms and envelope each time. The sensors connect through access points (AP) and a wireless bridge to a root node that is cabled directly to the **D-SENG server**, bypassing the plant network; the server can connect to the plant SCADA via OPC UA.
+The system consists of **hardware** and a **software platform**. On the hardware side, each fan carries 3 **D-SENG accelerometers** (wireless Wi-Fi tri-axial vibration + temperature sensors) that upload full 10–6,400 Hz spectra, waveforms and envelope each time. The sensors connect through UniFi Wi-Fi access points, a PoE switch and a gateway to an on-site **Mac mini server**; the whole network bypasses the plant network, and the server can connect to the plant SCADA via OPC UA.
 
 The software platform provides **Map Mode**, **Virtual Plant (Digital Twin)**, **Digital Dashboard**, **Expert Diagnosis**, **Fault Knowledge Base**, **AI Prediction**, **OEM Equipment Records**, **Complete Maintenance Records** and **OEM Performance Curves**. Anomalies are graded in four levels per **ISO 10816-3** and pushed to **LINE groups** and **Email**, and a diagnosis report is generated every month.
 
@@ -39,7 +37,7 @@ To ensure safe and effective operation of the D-SENG Smart Fan Monitoring System
 
 #### 2.1 Power Supply & Installation Safety
 
-- **Independent power supply**: Supply the server, access points and monitoring host from an independent 110V/220V source that complies with local electrical safety regulations.
+- **Independent power supply**: Supply the Mac mini, switch and gateway from an independent 110V/220V source that complies with local electrical safety regulations; the access points are powered by the PoE switch.
 - **High-voltage wiring warning**: Connections to motor high-voltage supplies (380V/440V) must be made by a licensed electrician. Never wire or service live equipment.
 - **Grounding**: All equipment must be properly grounded to prevent static interference and electric shock.
 - **Rotating machinery**: Before installing or removing sensors, make sure the fan is stopped and locked out / tagged out (LOTO); keep clear of rotating couplings, belts and impellers.
@@ -49,15 +47,17 @@ To ensure safe and effective operation of the D-SENG Smart Fan Monitoring System
 ### 2.2 Equipment Operation Safety
 
 - **Water and dust protection**: Sensors are rated IP67. Do not damage the seals during installation to keep moisture and dust out.
-- **Hazardous areas**: The Agen Orlando 622 is not Ex-certified and must not be installed in hazardous areas.
+- **Hazardous areas**: The D-SENG accelerometer is not Ex-certified and must not be installed in hazardous areas.
 - **Operating temperature**: The sensor operates from −40 to 85 °C; do not mount it on parts that exceed this range.
 
 ---
 
 ### 2.3 Communication & Data Security
 
-- **Separate network**: Access points are cabled directly to the D-SENG server and bypass the plant network.
-- **Encryption**: Use WPA2 or higher for Wi-Fi.
+- **Separate network**: Sensors, access points, switch, gateway and Mac mini form a separate network segment that bypasses the plant network, managed centrally by the UCG-Ultra.
+- **Hidden SSID**: The dedicated sensor SSID does not broadcast, reducing discovery by unauthorized devices.
+- **MAC whitelist**: Only pre-registered sensor and device MAC addresses may connect.
+- **Encryption**: Wi-Fi must use WPA2-PSK (AES) or WPA3; weak protocols such as WEP and WPA-TKIP are not allowed.
 - **Account management**: Do not share accounts. When staff change, disable their accounts and reset passwords (User menu › Reset password).
 - **Firmware updates**: Obtain update files only through official channels.
 
@@ -94,39 +94,48 @@ Please observe these safety instructions to ensure safe operation and stable equ
 
 ![System architecture](../../assets/images/ui/system-architecture-en.svg)
 
-Data travels from the sensors via access points (AP) and a wireless bridge to the root node, which is cabled directly to the D-SENG server. The server diagnoses on site and sends results to the platform, LINE / Email and the plant SCADA (OPC UA).
+Data travels from the D-SENG accelerometers over Wi-Fi to the UniFi U7 Outdoor access points, then through the USW-Ultra-210W PoE switch and the UCG-Ultra gateway to the on-site Mac mini. The Mac mini diagnoses on site and sends results to the platform, LINE / Email and the plant SCADA (OPC UA).
 
 Inspection and repair follow four steps: **OEM data** (parts data, fan records) → **sensors + system diagnosis** → **certified analyst verification** (Mobius Institute) → **OEM team repair** (OEM standards, OEM parts). Repair records flow back into the OEM data, so the next diagnosis is more accurate.
+
+![Four-step flow](../../assets/images/ui/flow-four-steps-en.svg)
 
 ### 3.2 Main Components
 
 | **Component** | **Function** |
 |---|---|
-| Agen Orlando 622 sensor | Tri-axial vibration + temperature, 10–6,400 Hz; uploads 3 waveforms, 6 spectra and envelope each time |
-| Access points (AP) | Wi-Fi 2.4 GHz, coverage radius about 37 m each, linked to the root node by wireless bridge |
-| D-SENG server | On-site diagnosis and data storage; OPC UA output to SCADA |
+| D-SENG accelerometer | Wireless Wi-Fi tri-axial vibration + temperature sensor, 10–6,400 Hz; uploads 3 waveforms, 6 spectra and envelope each time |
+| Wi-Fi access point: [UniFi U7 Outdoor](https://tw.store.ui.com/tw/zh-tw/products/u7-outdoor){:target="_blank" rel="noopener noreferrer"} | Outdoor Wi-Fi 7 access point (IPX6, −30 to 60 °C) receiving sensor data; PoE+ powered |
+| PoE switch: [UniFi USW-Ultra-210W](https://techspecs.ui.com/unifi/switching/usw-ultra-210w){:target="_blank" rel="noopener noreferrer"} | 8-port GbE with 7 PoE+ outputs, connecting and powering the access points |
+| Gateway and controller: [UniFi Cloud Gateway Ultra (UCG-Ultra)](https://techspecs.ui.com/unifi/cloud-gateways/ucg-ultra){:target="_blank" rel="noopener noreferrer"} | Runs UniFi Network to manage access points and switch; firewall and MAC whitelist |
+| Mac mini (on-site server) | Receives and stores sensor data, runs expert rules and AI diagnosis on site; OPC UA output to SCADA |
 | D-SENG platform | Map, virtual plant, digital dashboard, expert diagnosis, AI prediction, OEM records, maintenance, diagnosis reports |
 
 ### 3.3 Product Specifications
 
-![Agen Orlando 622](../../assets/images/proposal/sensor-agen-orlando-622.png)
+![D-SENG accelerometer](../../assets/images/proposal/sensor-dseng-accelerometer.png)
 
 | **Item** | **Specification** |
 |---|---|
-| Model | Agen Orlando 622 |
-| Measurement | Tri-axial vibration (acceleration, velocity) + temperature, MEMS sensing element |
-| Frequency range | 10–6,400 Hz |
-| Sampling / waveform | 12,800 Hz; 8,192 points per axis, approx. 0.63 s |
-| Spectral resolution | Approx. 1.6 Hz (4,013 lines acceleration spectrum) |
-| Update interval | Every 30 min or 1 h, approx. 167 KB per upload |
-| Wireless | Wi-Fi 2.4 GHz, 150 m line of sight |
-| Data output | OPC UA |
-| Battery life | Approx. 1–1.5 years |
+| Product | D-SENG accelerometer, wireless Wi-Fi tri-axial vibration + temperature sensor |
+| Measurement | Simultaneous tri-axial vibration (acceleration, velocity) + temperature |
+| Measuring range | ±32 g |
+| Frequency range | From 0.1 Hz, upper limit configurable 50–6,400 Hz (this system: 10–6,400 Hz) |
+| Sampling rate | Configurable 100–25,600 Hz (this system: 12,800 Hz) |
+| Waveform length | Configurable 2,048–16,384 points (this system: 8,192 points per axis, approx. 0.63 s) |
+| Spectrum | Up to 8,192 lines (this system: approx. 1.6 Hz acceleration spectrum resolution) |
+| Measurement trigger | Scheduled (this system: every 30 min or 1 h); automatic wake-up when vibration or temperature exceeds a threshold |
+| Data output | Time waveform, spectrum (FFT), band RMS, temperature |
+| Internal storage | Buffers approx. 3 months of data |
+| Data per upload | Approx. 167 KB per sensor |
+| Wireless | Wi-Fi 2.4 GHz (802.11b/g/n), approx. 150 m line of sight |
+| Battery | Field-replaceable battery pack; up to approx. 5 years depending on upload interval (this system: approx. 1–1.5 years) |
 | Ingress protection | IP67 |
 | Operating temperature | −40 to 85 °C |
+| Size / weight | 43 × 72 mm, 130 g |
 | Certifications | CE, RCM, EMC 61326 |
 
-See the product catalog for full specifications and upload contents. Transmission range and battery life vary with site conditions and upload frequency; actual values are confirmed on site.
+See the product catalog for the content of each upload. Transmission range and battery life vary with site conditions and upload interval; on-site measurement prevails.
 
 ### 3.4 Why Measure up to 6,400 Hz
 
@@ -136,18 +145,19 @@ At stage 2 of bearing damage (about 1–2 months before failure), small contact 
 
 ### 4.1 Hardware Installation
 
-- **Server and access points**: Install the D-SENG server and access points at the planned positions; access points link to the root node by wireless bridge, and the root node is cabled directly to the server, bypassing the plant network.
-- **Power wiring**: Supply the server and access points from an independent 110V/220V source; wiring by a licensed electrician where required.
+- **Mac mini, gateway and switch**: Install the Mac mini, UCG-Ultra and USW-Ultra-210W in a server room or rack on an independent 110V/220V supply; wiring by a licensed electrician where required.
+- **Access points**: Mount the U7 Outdoor units on walls or poles as planned and cable them to the USW-Ultra-210W (PoE+ powered); locations without cabling can use wireless mesh uplink. Number and positions depend on the site size and on-site signal measurement.
+- **Network setup**: On the UCG-Ultra, create a hidden SSID dedicated to the sensors with WPA2-PSK (AES) or higher and a MAC whitelist, then add the sensors to the network.
 
 ### 4.2 Sensor Installation (Position & Mounting)
 
-![Sensor positions](../../assets/images/ui/fan-panel-spectrum.jpg)
+![Sensor positions](../../assets/images/ui/en/fan-panel-spectrum.jpg)
 
 The monitoring panel in the virtual plant marks each fan's 3 measuring points and V/A/H directions on the 3D model — use it as a reference during installation and maintenance.
 
 #### 4.2.1 Installation Positions
 
-Each fan carries 3 Agen Orlando 622 sensors:
+Each fan carries 3 D-SENG accelerometers:
 
 1. **Fan non-drive end**: Bearing housing on the impeller side away from the coupling.
 1. **Fan drive end**: Bearing housing on the impeller side next to the coupling.
@@ -174,139 +184,51 @@ Use professional mounting methods to ensure accurate data and long-term stabilit
 - Do not mount sensors on weld seams, covers or uneven surfaces.
 - After installation, confirm on the platform that all 3 measuring points deliver data and that the V/A/H directions match the 3D model.
 
----
+## 5. Software Operation Guide {#software-guide}
 
-### 4.3 Network & Communication Setup
-
-#### 4.3.1 Access Point Planning
-
-- **Number and position**: Plan access points to the site size. For example, for a rooftop of about 180 × 100 m with a coverage radius of about 37 m per AP, 4 access points cover the equipment area.
-- **Wireless bridge**: Access points link to the root node by wireless bridge; the root node (PC station + AP) is cabled to the server.
-- **Data volume**: 3 sensors per fan, approx. 167 KB per sensor per upload.
-
-#### 4.3.2 External Interfaces
-
-- **SCADA**: The server outputs OPC UA to the plant SCADA.
-- **Notifications**: Alerts are pushed to LINE groups and Email.
-
-Coverage and paths are planning references only; actual values are confirmed by on-site signal measurement.
-
-### 4.4 Optional Accessory Installation
-
-The following accessories apply to models with a monitoring host (control box).
-
-#### 4.4.1 Tri-Color Status Light
-
-![](../../assets/images/791bc0cd-3312-47e1-b05f-05213e7cfa86.png)
-
-
-The tri-color status light (red, yellow, green) provides real-time equipment operation status display, helping on-site personnel quickly assess equipment health and anomaly alerts. Proper installation positioning ensures clear light visibility for improved operational efficiency and safety.
-
-- **Installation Position Recommendations**
-- **Installation Steps**
-- **Use & Maintenance**
-
-#### 4.4.2 4G LTE Router + Network Card
-
-![](../../assets/images/c105216e-8645-4302-a4bb-440832a2ab64.webp)
-
-Where cabling is not possible, a 4G LTE router can provide the external connection. See "Network & Communication Setup".
-
-#### 4.4.3 Touch Display
-
-![](../../assets/images/d2c1961b-4ee3-429a-8b15-13d2109fe8e8.png)
-
-
-The touch display provides an intuitive operation interface for on-site personnel to view real-time equipment data, alert status, and historical records, as well as perform basic system settings and controls.
-
-- **Installation Instructions**
-- **Operation Instructions**
-- **Maintenance & Precautions**
-
-#### 4.4.4 High-Precision RJ45 CT Input Power Meter
-
-![](../../assets/images/aebc6493-3fb1-4ef3-a6f3-40226d6d0ff8.png)
-
-
-- **Installation Instructions**
-- **Precautions**
-
-## 5. Hardware Setup & Startup {#hardware-setup}
-
-The following steps apply to the monitoring host (control box).
-
-### 5.1 System Startup Procedure
-
-![](../../assets/images/7fdb32a2-1a09-4e4e-b716-fd95ca9eec17.png)
-
-
-After 110V/220V power installation is complete, flip the switch upward to power on.
-
-- To shut down, simply flip the switch downward to cut power. The internal system will automatically execute the shutdown procedure — wait approximately 10–15 seconds. After the relay indicator below turns off once, you may proceed with the next restart.
-
-### 5.2 Initial Installation Hardware Inspection
-
-- After powering on, check that the power supply indicator light is green (DC OK).
-- Verify the router shows a steady green light.
-- Confirm signal reception is functioning normally (red and green lights illuminated).
-- Log in to the platform and confirm that all 3 measuring points of each fan deliver data (Data supply status page).
-
-### 5.3 Hardware Troubleshooting Guide
-
-- If the power supply indicator does not light up after powering on, the fuse may be blown. Replace the fuse (2A/250V fast-blow fuse, size 6.35×32mm).
-
-![](../../assets/images/7a98f7b5-0c64-4a5f-a02b-a2db13b098b8.png)
-
-- If the tri-color light does not display in sequence from green → orange → red, restart the system (see "System Startup Procedure").
-- If the system cannot shut down or restart normally, turn off the monitoring system control board and then turn it back on.
-
----
-
-## 6. Software Operation Guide {#software-guide}
-
-### 6.1 Interface Overview
+### 5.1 Interface Overview
 
 After logging in, the user menu at the top right offers: Alarm management, Notification event management, Diagnosis report, Vibration standards, Data supply status, Reset password, Product catalog, User manual, Join LINE notification group, light / dark theme, and the language switch (Traditional Chinese, Simplified Chinese, English, German). The bell icon opens the notification center with the latest alerts.
 
 Inside a site, switch between **Virtual Plant (3D · LIVE)** and **Digital Dashboard (DATA)** at the top. The dashboard tabs are Overview, Equipment board, Trends, AI prediction, Expert system, Audio analysis, Fan records, Maintenance, Inventory and Budget analysis.
 
-### 6.2 Map Mode
+### 5.2 Map Mode
 
-![Map mode](../../assets/images/ui/map-plant.jpg)
+![Map mode](../../assets/images/ui/en/map-plant.jpg)
 
 1. The site list on the left shows all sites and their fan count; use the search box to filter.
 1. Switch between **Google Maps**, **3D satellite** and **Tencent Maps** at the top right; "Show labels" displays site names.
 1. Pin colors indicate site status: red = anomaly, grey = offline device, green = all normal; the number is the fan count.
 1. Select a site to see each fan's peak vibration and trend in the card below; click ➤ to enter the site.
 
-### 6.3 Virtual Plant (Digital Twin)
+### 5.3 Virtual Plant (Digital Twin)
 
-![Virtual plant](../../assets/images/ui/twin-3d-overview.jpg)
+![Virtual plant](../../assets/images/ui/en/twin-3d-overview.jpg)
 
 The virtual plant shows the rooftop fan system in 3D:
 
 - **Fan bar at the top**: Health score and VFD frequency of each fan, color-coded by status; "Start all / Stop all" and solid / transparent view.
 - **Airflow particles**: Direction = air direction, speed and tail length = air speed, color = pressure (blue = suction, grey = atmospheric, red = pressure); particle density and cross-section labels = flow (CMM).
-- **Navigation**: Mouse wheel to zoom, drag to rotate; for "Walk", "Acoustic map" and "Start tour" at the bottom right, see 6.3.1–6.3.3.
+- **Navigation**: Mouse wheel to zoom, drag to rotate; for "Walk", "Acoustic map" and "Start tour" at the bottom right, see 5.3.1–5.3.3.
 
-![Virtual plant close-up](../../assets/images/ui/twin-3d-closeup.jpg)
+![Virtual plant close-up](../../assets/images/ui/en/twin-3d-closeup.jpg)
 
 When zoomed in, each fan shows its VFD panel: running frequency, shaft speed, ON/OFF and V/A/H vibration and temperature per measuring point.
 
-![Virtual plant side view](../../assets/images/ui/twin-3d-side.jpg)
+![Virtual plant side view](../../assets/images/ui/en/twin-3d-side.jpg)
 
 Click "Monitoring panel" to open the single-fan panel; the camera moves to that fan:
 
-![Monitoring panel](../../assets/images/ui/fan-panel-spectrum.jpg)
+![Monitoring panel](../../assets/images/ui/en/fan-panel-spectrum.jpg)
 
 - **Live diagnosis**: Spectrum, audio analysis, AI prediction, expert diagnosis, vote, forecast, trend.
 - **Equipment records**: Specifications, OEM performance, vibration history, maintenance, spare parts, cost ROI, alarms.
 - **Spectrum**: 9 charts for 3 measuring points × V/A/H; switch the band (10–500 Hz / full range) and data type (VELFFT_HIGH, VELFFT_LOW, ACCFFT, DEMODACC, WAVEFORM). Motor shaft, fan-side bearing, motor-side bearing, blade-pass and line frequencies are marked from the OEM parts data.
 - **Work order**: Open a work order for this fan from the top right of the panel.
 
-#### 6.3.1 Walk
+#### 5.3.1 Walk
 
-![Walk mode](../../assets/images/ui/twin-walk.jpg)
+![Walk mode](../../assets/images/ui/en/twin-walk.jpg)
 
 Click "Walk" at the bottom right to patrol the roof as an engineer; click "Exit walk" at the top right or press Esc to finish.
 
@@ -317,9 +239,9 @@ Click "Walk" at the bottom right to patrol the roof as an engineer; click "Exit 
 - **CFD trails / sound cloud**: Overlay airflow trails or the sound distribution while walking.
 - **Mini map**: The top view at the top right shows your position and the fan numbers.
 
-#### 6.3.2 Acoustic Map
+#### 5.3.2 Acoustic Map
 
-![Acoustic map](../../assets/images/ui/twin-acoustic.jpg)
+![Acoustic map](../../assets/images/ui/en/twin-acoustic.jpg)
 
 Click "Acoustic map" at the bottom right to open the "Hear the roof" panel with four tabs: sound map, auscultation, complaint playback and unknown sources.
 
@@ -331,9 +253,9 @@ Click "Acoustic map" at the bottom right to open the "Hear the roof" panel with 
 
 > The microphones are not sound-pressure calibrated; dB values are estimates and the panel marks them "uncalibrated / indicative".
 
-#### 6.3.3 Start Tour
+#### 5.3.3 Start Tour
 
-![Guided tour](../../assets/images/ui/twin-tour.jpg)
+![Guided tour](../../assets/images/ui/en/twin-tour.jpg)
 
 Click "Start tour" at the bottom right for a 9-step automatic demonstration of the core functions. Use "Back", "Next" or "Skip tour" at any time:
 
@@ -351,45 +273,45 @@ Click "Start tour" at the bottom right for a 9-step automatic demonstration of t
 
 The fault in the tour is simulated; going back a step restores normal status.
 
-### 6.4 Digital Dashboard
+### 5.4 Digital Dashboard
 
-#### 6.4.1 Overview
+#### 5.4.1 Overview
 
-![Overview](../../assets/images/ui/dash-overview.jpg)
+![Overview](../../assets/images/ui/en/dash-overview.jpg)
 
 The maintenance overview shows pending work orders, inventory alerts, maintenance cost this month and fans with low health, plus the maintenance cost curve of the past 12 months. "ERP sync" at the top right synchronizes the manufacturer's ERP data on demand.
 
-#### 6.4.2 Equipment Board
+#### 5.4.2 Equipment Board
 
-![Equipment board](../../assets/images/ui/dash-devices.jpg)
+![Equipment board](../../assets/images/ui/en/dash-devices.jpg)
 
 Fans are grouped by ISO 10816-3 into Level 1 (stop immediately, > 7.1 mm/s), Level 2 (schedule repair, 4.5–7.1 mm/s), Level 3 and Level 4. Each card shows health score, vibration, frequency and the top three faults from a vote of AI, audio and expert analysis; click "Work order" to dispatch. Drag a card to another level to reclassify it manually.
 
-#### 6.4.3 Trends
+#### 5.4.3 Trends
 
-![Trends](../../assets/images/ui/dash-trends.jpg)
+![Trends](../../assets/images/ui/en/dash-trends.jpg)
 
 1. **Find hot spots**: Look for orange-red rows in the fleet vibration heat map — the darker, the more severe the ISO 10816-3 level.
 1. **Select a fan**: Click a row or a fleet card to change focus; the charts below update.
 1. **Interpret and dispatch**: Compare multi-channel trends (which point, which direction) with the AI weighted vote to decide on the work order.
 
-![Trend details](../../assets/images/ui/dash-trends-detail.jpg)
+![Trend details](../../assets/images/ui/en/dash-trends-detail.jpg)
 
 Single-fan trends can be viewed as "Vibration mm/s" or "AI interpretation"; red dashed lines mark corrective events.
 
-### 6.5 Expert Diagnosis
+### 5.5 Expert Diagnosis
 
-![Expert system](../../assets/images/ui/expert-system.jpg)
+![Expert system](../../assets/images/ui/en/expert-system.jpg)
 
 The expert system evaluates 16 fault rules (ISO 10816-3 / VDI 3834) for every fan. The cards at the top show each fan's zone and number of triggered rules. Select a fan to see triggered rules with category, inspection method, recommendation and trigger log on the left, and rule hits over the past 16 weeks on the right.
 
 The monitoring panel in the virtual plant also has an "Expert diagnosis" tab listing the status of all 16 rules:
 
-![Expert diagnosis in the monitoring panel](../../assets/images/ui/fan-panel-expert.jpg)
+![Expert diagnosis in the monitoring panel](../../assets/images/ui/en/fan-panel-expert.jpg)
 
-### 6.6 Fault Knowledge Base
+### 5.6 Fault Knowledge Base
 
-![Fault knowledge base](../../assets/images/ui/knowledge-base.jpg)
+![Fault knowledge base](../../assets/images/ui/en/knowledge-base.jpg)
 
 Click "View issue" on an anomaly in the expert diagnosis to open the expert knowledge base on the right:
 
@@ -401,15 +323,15 @@ Click "View issue" on an anomaly in the expert diagnosis to open the expert know
 
 The 3D model highlights the relevant component at the same time.
 
-### 6.7 AI Prediction
+### 5.7 AI Prediction
 
-![AI prediction](../../assets/images/ui/ai-prediction.jpg)
+![AI prediction](../../assets/images/ui/en/ai-prediction.jpg)
 
 - **Health score**: 0–100, higher is healthier (≥ 85 healthy, 50–85 watch, < 50 danger).
 - **Trend slope**: Linear regression over the last 13 weeks.
 - **Remaining useful life (RUL)**: Time until the health score is extrapolated to reach ≤ 50; the shaded band is the 80% confidence interval.
 
-![Fault probability analysis](../../assets/images/ui/ai-fault-probability.jpg)
+![Fault probability analysis](../../assets/images/ui/en/ai-fault-probability.jpg)
 
 - **Fault probability analysis**: Vibration, audio and rule fusion give probabilities for 16 faults (≥ 60% high risk, 30–60% attention, < 30% normal).
 - **AI model confidence over time**: A CNN + residual network estimates daily confidence for 22 anomaly classes; the top 6 are shown.
@@ -417,25 +339,25 @@ The 3D model highlights the relevant component at the same time.
 
 The "AI prediction" tab of the monitoring panel shows fault probabilities for a single fan:
 
-![AI prediction in the monitoring panel](../../assets/images/ui/fan-panel-ai.jpg)
+![AI prediction in the monitoring panel](../../assets/images/ui/en/fan-panel-ai.jpg)
 
-### 6.8 OEM Equipment Records
+### 5.8 OEM Equipment Records
 
-![Fan records](../../assets/images/ui/equipment-history.jpg)
+![Fan records](../../assets/images/ui/en/equipment-history.jpg)
 
 Fan records come from the manufacturer's ERP and list OC code, fan ID, model, motor, production progress, health status, latest repair, scheduled repair and record count. Click an OC code to open the fan record:
 
-![Fan record](../../assets/images/ui/equipment-record-detail.jpg)
+![Fan record](../../assets/images/ui/en/equipment-record-detail.jpg)
 
 The fan record shows health score, tri-color light, live multi-channel vibration, **production progress · factory record** (painting, machining, assembly, factory test, stock, shipment), power, poles / frequency, flow, static pressure, impeller diameter, material, drive type and 28 months of vibration history.
 
 The "Specifications" tab of the monitoring panel lists the full OEM specification (motor, performance, impeller, casing, shaft, bearings, drive, base, coating, accessories and factory test):
 
-![OEM specifications](../../assets/images/ui/fan-panel-spec.jpg)
+![OEM specifications](../../assets/images/ui/en/fan-panel-spec.jpg)
 
-### 6.9 Complete Maintenance Records
+### 5.9 Complete Maintenance Records
 
-![Work orders](../../assets/images/ui/maintenance-workorders.jpg)
+![Work orders](../../assets/images/ui/en/maintenance-workorders.jpg)
 
 The "Maintenance" tab has four sub-tabs:
 
@@ -443,15 +365,15 @@ The "Maintenance" tab has four sub-tabs:
 - **Maintenance records**: Completed work orders with order number, customer, fan ID, type, service date, service unit and status.
 - **Service teams** and **Work schedule**.
 
-![Maintenance records](../../assets/images/ui/maintenance-records.jpg)
+![Maintenance records](../../assets/images/ui/en/maintenance-records.jpg)
 
 The fan record also shows scheduled preventive replacements with planned cost and the complete maintenance history of the fan:
 
-![Fan maintenance history](../../assets/images/ui/equipment-record-maintenance.jpg)
+![Fan maintenance history](../../assets/images/ui/en/equipment-record-maintenance.jpg)
 
-### 6.10 OEM Performance Curves
+### 5.10 OEM Performance Curves
 
-![OEM performance curve](../../assets/images/ui/fan-panel-performance.jpg)
+![OEM performance curve](../../assets/images/ui/en/fan-panel-performance.jpg)
 
 Click "OEM performance" in the monitoring panel to see the factory static-pressure (Pa) and shaft-power (kW) curves with:
 
@@ -460,7 +382,7 @@ Click "OEM performance" in the monitoring panel to see the factory static-pressu
 
 When the operating point moves away from the sweet spot around the design point, efficiency drops and vibration rises. Common causes include dust on the impeller, belts too tight or too loose, improper lubrication and load changes. The curve is the OEM selection curve, not a field measurement.
 
-### 6.11 Notification & Alert Settings
+### 5.11 Notification & Alert Settings
 
 #### Four-Level Alerts
 
@@ -480,9 +402,11 @@ Diagnosis works in three layers:
 1. **OEM online review**: OEM vibration analysts review the spectra remotely.
 1. **On-site precision measurement**: After an anomaly is confirmed online, OEM staff measure on site with a VibXpert II before handing over to the repair team.
 
+![Three diagnosis layers](../../assets/images/ui/flow-diagnosis-layers-en.svg)
+
 #### Alarm Management & Notification Settings
 
-![Alarm management](../../assets/images/ui/alarm-management.jpg)
+![Alarm management](../../assets/images/ui/en/alarm-management.jpg)
 
 - **Alarm management**: Each fan shows its vibration limit (ISO 10816-3 class and range) and temperature scheme. Events are classified as watch, warning, danger, shutdown, temperature anomaly, offline and earthquake; expand an event to see vibration values per measuring point and the status change.
 - **Notification event management**: Filter notification events by device ID, type, category, status and date, set whether email is sent, and delete in batches.
@@ -492,7 +416,7 @@ Diagnosis works in three layers:
 
 Each alert contains the alert level, equipment name, customer (site), serial number, time of the anomaly, V/A/H vibration (mm/s) and temperature (°C) at the fan side S1 and motor side S2, and the vibration and temperature criteria (e.g. ISO 10816-3 Class II, ≥ 65 °C).
 
-![Vibration standards](../../assets/images/ui/vibration-standards.jpg)
+![Vibration standards](../../assets/images/ui/en/vibration-standards.jpg)
 
 - **Vibration standards**: Thresholds are managed as schemes. Changes take effect immediately and affect the status display and alerts of all devices using the scheme; add schemes or import them from an external API.
 
@@ -506,21 +430,21 @@ Values in mm/s. Default temperature scheme: normal < 65 °C, watch 65–75 °C, 
 
 - **Data supply status**: Lists the data source and last data time of every sensor. Green = last value within 10 minutes, yellow = 10–60 minutes ago, red = no data for more than 60 minutes or none within 30 days; the backend checks every 5 minutes.
 
-### 6.12 Diagnosis Report
+### 5.12 Diagnosis Report
 
-![Diagnosis report](../../assets/images/ui/report-overview.jpg)
+![Diagnosis report](../../assets/images/ui/en/report-overview.jpg)
 
 Select "Diagnosis report" in the user menu, choose company, site, year and month to generate the monthly report: monitored devices, total operating hours, alarms this month, and velocity RMS and data source per fan. "Vibration data source" at the top right switches the source; "Print report" exports a PDF.
 
-![Diagnosis report trends](../../assets/images/ui/report-trend.jpg)
+![Diagnosis report trends](../../assets/images/ui/en/report-trend.jpg)
 
 The report also contains the monthly velocity RMS trend, alarm statistics, AI health prediction, expert system results and recommended maintenance actions.
 
 ---
 
-## 7. Software Troubleshooting {#troubleshooting}
+## 6. Software Troubleshooting {#troubleshooting}
 
-#### 7.1 Unable to Log In
+#### 6.1 Unable to Log In
 
 - **Network problem**: Make sure the computer or phone can reach the platform address.
 - **Wrong account or password**: Ask your administrator to reset the password.
@@ -528,27 +452,27 @@ The report also contains the monthly velocity RMS trend, alarm statistics, AI he
 
 ---
 
-#### 7.2 Data Update Delays or Anomalies
+#### 6.2 Data Update Delays or Anomalies
 
 - **Sensor offline**: Check the sensor's last upload on the "Data supply status" page; check battery level and mounting.
 - **Poor signal**: Make sure nothing blocks the path between sensor and access point (line of sight within 150 m).
-- **Server problem**: Check the cable between the server and the root node.
+- **Server or network problem**: Check the cables between the Mac mini, UCG-Ultra and switch, and confirm in UniFi Network that the access points are online.
 
 ---
 
-#### 7.3 Virtual Plant Loads Slowly
+#### 6.3 Virtual Plant Loads Slowly
 
 - The 3D model is downloaded on first use; wait until "Loading plant model" finishes.
 - Use the latest Chrome or Edge with hardware acceleration enabled.
 
 ---
 
-#### 7.4 No LINE Notifications
+#### 6.4 No LINE Notifications
 
 - Make sure you have joined the LINE notification group from the user menu.
 - Check recipients and event settings in "Notification event management".
 
-## 8. Technical Support & Contact Information {#support}
+## 7. Technical Support & Contact Information {#support}
 
 📞 D-SENG Technical Support: 03-5550718
 

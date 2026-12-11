@@ -11,7 +11,22 @@ title: "D-SENG Smart Fan Monitoring System — Product Catalog"
 
 D-SENG TECHNOLOGY CO., LTD. presents the **D-SENG Smart Fan Monitoring System**, an **AI early-warning system** built by a **fan manufacturer's own team**. Difficult fan problems almost always end up back at the manufacturer. When the manufacturer's AI system detects problems early, certified OEM technicians diagnose them accurately and the OEM team maintains the fan to factory standards, materials and quality match the factory condition — and fans last longer and use less energy.
 
-### **Why D-SENG**
+### **Contents** {#toc}
+
+1. [Why D-SENG](#why)
+1. [Four Steps from Detection to Repair](#four-steps)
+1. [System Features](#features)
+1. [System Architecture](#architecture)
+1. [Sensor Specifications: D-SENG Accelerometer](#sensor-spec)
+1. [Why Measure up to 6,400 Hz](#why-6400hz)
+1. [Reference Project: Semiconductor Fab](#reference)
+1. [Software Features](#software)
+1. [OEM Service](#oem-service)
+1. [Future Extensions](#future)
+1. [Installation & Maintenance Overview](#installation)
+1. [Contact Information](#contact)
+
+### **Why D-SENG** {#why}
 
 D-SENG was founded with investment from a team of major semiconductor supply-chain companies. With many years in the semiconductor and optoelectronics industries, it combines **facility engineering, equipment sales, materials sales, maintenance and AI monitoring**. As a fan manufacturer, D-SENG keeps a complete stock of spare parts and provides semiconductor fabs with full after-sales service and emergency repair.
 
@@ -31,7 +46,7 @@ Used correctly, 90% of bearings last at least 40,000 hours (rated life L10, abou
 
 According to Mobius Institute's Asset Reliability Transformation (ART), reliability depends on completing every step to standard, so that failures can be predicted, prevented and learned from:
 
-**Design** (selection does not match operating conditions) → **Purchasing** (parts not to OEM spec) → **Installation** (alignment, belt tension) → **Operation** (outside design conditions) → **Lubrication** (wrong grease, quantity or interval) → **Maintenance** (not to standard) → **Repair** (not accepted to standard) → **Learning**: find the cause of every failure and feed it back into every step.
+![Every link of reliability](../../assets/images/ui/flow-art-chain-en.svg)
 
 | **Parts data** | **Fan manufacturer** | **Typical system integrator** |
 |---|---|---|
@@ -58,20 +73,17 @@ When the operating point leaves the sweet spot (BEP), efficiency drops and vibra
 
 Cleaning the impeller and adjusting belt tension by the standard procedure brings the fan back to its sweet spot: highest efficiency, lowest energy use and lowest vibration.
 
-### **Four Steps from Detection to Repair**
+### **Four Steps from Detection to Repair** {#four-steps}
 
-1. **OEM data**: Parts data and fan records
-1. **Sensors + system diagnosis**: 6,400 Hz tri-axial Wi-Fi sensors, diagnosed on the server against OEM data
-1. **Certified analyst verification**: A Mobius Institute certified vibration analyst confirms on site
-1. **OEM team repair**: To OEM standards with OEM parts
+![Four-step flow](../../assets/images/ui/flow-four-steps-en.svg)
 
 Repair records flow back into the OEM data, so the next diagnosis is more accurate. Skip a step and equipment may fail early: without OEM records the part numbers cannot be found, without high-frequency sensors problems are found too late, without analyst verification misdiagnosis is likely, and fans not repaired to procedure soon fail again.
 
-### **System Features**
+### **System Features** {#features}
 
 ✅ **OEM Equipment Records**: Every fan goes online with its factory production record, parts list and maintenance history from the manufacturer's ERP; spectra automatically mark defect frequencies from the OEM parts data (bearing models, pulleys, blade count).
 
-✅ **High-Frequency Sensing for Early Detection**: The Agen Orlando 622 Wi-Fi sensor uploads full 10–6,400 Hz spectra, waveforms and envelope every time. Bearing damage becomes visible at stage 2 (about 1–2 months before failure) — enough time to order parts.
+✅ **High-Frequency Sensing for Early Detection**: The D-SENG accelerometer (wireless Wi-Fi, tri-axial vibration + temperature) uploads full 10–6,400 Hz spectra, waveforms and envelope every time. Bearing damage becomes visible at stage 2 (about 1–2 months before failure) — enough time to order parts.
 
 ✅ **AI Prediction**: Health score, trend slope, remaining useful life (RUL), probabilities for 16 fault types and a 6-month failure probability matrix help schedule maintenance in advance.
 
@@ -87,38 +99,40 @@ Repair records flow back into the OEM data, so the next diagnosis is more accura
 
 ✅ **Four-Level Alerts & Diagnosis Reports**: Alerts graded per ISO 10816-3 are pushed to **LINE groups** and **Email**, and monthly diagnosis reports are generated automatically.
 
-### **System Architecture**
+### **System Architecture** {#architecture}
 
 ![System architecture](../../assets/images/ui/system-architecture-en.svg)
 
-- **Sensors**: 3 Agen Orlando 622 tri-axial vibration + temperature sensors per fan (fan non-drive end, fan drive end, motor), measured in VAH orientation
-- **Access points (AP)**: Wi-Fi 2.4 GHz, coverage radius about 37 m each, linked to the root node by wireless bridge
-- **D-SENG server**: The root node is cabled directly to the server and **bypasses the plant network**; data is diagnosed on site
-- **Interfaces**: The server outputs **OPC UA** to the plant SCADA and pushes alerts to LINE and Email
+- **D-SENG accelerometers**: 3 tri-axial vibration + temperature sensors per fan (fan non-drive end, fan drive end, motor), measured in VAH orientation; battery-powered, uploading over Wi-Fi 2.4 GHz
+- **Wi-Fi access points**: [UniFi U7 Outdoor](https://tw.store.ui.com/tw/zh-tw/products/u7-outdoor){:target="_blank" rel="noopener noreferrer"}, outdoor-rated (IPX6, −30 to 60 °C), cabled to the switch; locations without cabling can use wireless mesh uplink
+- **PoE switch**: [UniFi USW-Ultra-210W](https://techspecs.ui.com/unifi/switching/usw-ultra-210w){:target="_blank" rel="noopener noreferrer"}, 8-port GbE, powering the access points via PoE+
+- **Gateway and controller**: [UniFi Cloud Gateway Ultra (UCG-Ultra)](https://techspecs.ui.com/unifi/cloud-gateways/ucg-ultra){:target="_blank" rel="noopener noreferrer"} runs UniFi Network to manage all access points and switches; the whole network is a separate segment that **bypasses the plant network**
+- **Mac mini (on-site server)**: Receives sensor data, stores waveforms and spectra, and runs expert rules and AI diagnosis on site; results go to the D-SENG platform and LINE/Email, with optional **OPC UA** output to the plant SCADA
 
-The number of access points is planned to the site size; coverage and paths are confirmed by on-site signal measurement.
+The number of access points is planned to the site size; coverage is confirmed by on-site signal measurement.
 
-### **Sensor Specifications: Agen Orlando 622**
+### **Sensor Specifications: D-SENG Accelerometer** {#sensor-spec}
 
-![Agen Orlando 622](../../assets/images/proposal/sensor-agen-orlando-622.png)
+![D-SENG accelerometer](../../assets/images/proposal/sensor-dseng-accelerometer.png)
 
 | **Item** | **Specification** |
 |---|---|
-| Model | Agen Orlando 622 |
-| Measurement | Tri-axial vibration (acceleration, velocity) + temperature |
-| Sensing element | MEMS |
-| Frequency range | 10–6,400 Hz |
-| Sampling rate | 12,800 Hz |
-| Waveform | 8,192 points per axis, approx. 0.63 s |
-| Spectral resolution | Approx. 1.6 Hz (4,013 lines acceleration spectrum) |
-| Update interval | Every 30 min or 1 h, uploaded right after measurement |
+| Product | D-SENG accelerometer, wireless Wi-Fi tri-axial vibration + temperature sensor |
+| Measurement | Simultaneous tri-axial vibration (acceleration, velocity) + temperature |
+| Measuring range | ±32 g |
+| Frequency range | From 0.1 Hz, upper limit configurable 50–6,400 Hz (this system: 10–6,400 Hz) |
+| Sampling rate | Configurable 100–25,600 Hz (this system: 12,800 Hz) |
+| Waveform length | Configurable 2,048–16,384 points (this system: 8,192 points per axis, approx. 0.63 s) |
+| Spectrum | Up to 8,192 lines (this system: approx. 1.6 Hz acceleration spectrum resolution) |
+| Measurement trigger | Scheduled (this system: every 30 min or 1 h); automatic wake-up when vibration or temperature exceeds a threshold |
+| Data output | Time waveform, spectrum (FFT), band RMS, temperature |
+| Internal storage | Buffers approx. 3 months of data |
 | Data per upload | Approx. 167 KB per sensor |
-| Wireless | Wi-Fi 2.4 GHz, 150 m line of sight |
-| Transmission module | 1 : 120 |
-| Data output | OPC UA |
-| Battery life | Approx. 1–1.5 years |
+| Wireless | Wi-Fi 2.4 GHz (802.11b/g/n), approx. 150 m line of sight |
+| Battery | Field-replaceable battery pack; up to approx. 5 years depending on upload interval (this system: approx. 1–1.5 years) |
 | Ingress protection | IP67 |
 | Operating temperature | −40 to 85 °C |
+| Size / weight | 43 × 72 mm, 130 g |
 | Certifications | CE, RCM, EMC 61326 |
 
 Each upload contains 3 waveforms and 6 spectra, giving the server the full spectrum and envelope needed to identify which bearing component is damaged:
@@ -137,7 +151,7 @@ Each upload contains 3 waveforms and 6 spectra, giving the server the full spect
 
 Transmission range and battery life vary with site conditions and upload frequency; actual values are confirmed on site.
 
-### **Why Measure up to 6,400 Hz**
+### **Why Measure up to 6,400 Hz** {#why-6400hz}
 
 #### Bearing Damage Is Visible at Stage 2
 
@@ -167,11 +181,11 @@ Test unit OC1605-0223 has natural wear on the outer race of the impeller-side be
 
 Outer-race damage (BPFO) leaves a signal across a whole series of harmonics, like a fingerprint. Up to 1 kHz only the first 3 orders remain, and a 2% speed error can confuse the bearing (266 Hz, 8.18× speed) with looseness (260 Hz, 8× speed). Up to 6,400 Hz, 13 of the first 15 orders are visible and speed and bearing are confirmed together. The 1st outer-race order is only 0.1–0.8% of the velocity energy below 1 kHz, so a velocity-RMS threshold would not trigger. Data: 2026-11-23, 29 measurement rounds.
 
-### **Reference Project: TSMC Advanced Packaging Fab 3**
+### **Reference Project: Semiconductor Fab** {#reference}
 
-The rooftop fan system has 7 fans (GEX-01 to GEX-07), each with one Agen Orlando 622 sensor at the fan non-drive end, fan drive end and motor. Below are the OEM specifications stored in the system (Equipment Records › Specifications):
+The rooftop fan system has 7 fans (GEX-01 to GEX-07), each with one D-SENG accelerometer at the fan non-drive end, fan drive end and motor. Below are the OEM specifications stored in the system (Equipment Records › Specifications):
 
-![Equipment specifications](../../assets/images/ui/fan-panel-spec.jpg)
+![Equipment specifications](../../assets/images/ui/en/fan-panel-spec.jpg)
 
 | **Item** | **Specification** |
 |---|---|
@@ -188,85 +202,82 @@ The rooftop fan system has 7 fans (GEX-01 to GEX-07), each with one Agen Orlando
 | Coating | C5I heavy-corrosion specification, 300 μm |
 | Total weight | 3,350 kg |
 
-### **Software Features**
+### **Software Features** {#software}
 
 #### **Map Mode**
 
 All sites are shown on Google Maps, 3D satellite or Tencent Maps; pin colors indicate site status (anomaly / offline device / all normal). Select a site to see each fan's peak vibration and trend.
 
-![Map mode](../../assets/images/ui/map-plant.jpg)
+![Map mode](../../assets/images/ui/en/map-plant.jpg)
 
 #### **Virtual Plant (Digital Twin)**
 
 A 3D model of the rooftop fan system: particle flow shows air direction, speed and pressure, and each fan shows its VFD frequency, health score and vibration per measuring point. Zoom, rotate, walk through, or switch between solid and transparent views.
 
-![Virtual plant](../../assets/images/ui/twin-3d-overview.jpg)
+![Virtual plant](../../assets/images/ui/en/twin-3d-overview.jpg)
 
-![Virtual plant close-up](../../assets/images/ui/twin-3d-closeup.jpg)
+![Virtual plant close-up](../../assets/images/ui/en/twin-3d-closeup.jpg)
 
-Three more views are available at the bottom right:
+Two more views are available at the bottom right:
 
 - **Walk**: Patrol the roof as an engineer, in first or third person. The inspection list on the left shows the fans due for inspection and their distance; follow the light beam and stand next to a fan to mark it inspected automatically. A sound level meter shows the dB value at your position, and with headphones you can hear where a sound comes from.
 
-![Walk mode](../../assets/images/ui/twin-walk.jpg)
+![Walk mode](../../assets/images/ui/en/twin-walk.jpg)
 
 - **Acoustic map**: A sound cloud shows how far and how loud fan noise travels, up to 60 m beyond the building, with an adjustable boundary limit line (60 dB(A) by default). Click any point to see its noise level and the main contributing fan. Further tabs cover auscultation, complaint playback and unknown sources. dB values are estimates (microphones are not sound-pressure calibrated).
 
-![Acoustic map](../../assets/images/ui/twin-acoustic.jpg)
+![Acoustic map](../../assets/images/ui/en/twin-acoustic.jpg)
 
-- **Start tour**: Nine steps walk through the core functions: plant overview → camera flies to one fan → a simulated bearing fault is injected → expert diagnosis pinpoints the part → one-click work order → management KPIs → maintenance history → 12-month maintenance cost curve.
-
-![Guided tour](../../assets/images/ui/twin-tour.jpg)
 
 Click a fan to open its monitoring panel. The V/A/H directions of the three measuring points are marked on the 3D model, and spectra mark motor shaft, fan-side bearing, motor-side bearing, blade-pass and line frequencies from the OEM parts data.
 
-![Monitoring panel](../../assets/images/ui/fan-panel-spectrum.jpg)
+![Monitoring panel](../../assets/images/ui/en/fan-panel-spectrum.jpg)
 
 #### **Digital Dashboard**
 
 The equipment board groups the fleet by ISO 10816-3 from Level 1 (stop immediately) to Level 4, lists the most likely faults by a vote of AI, audio and expert analysis, and opens a work order in one click.
 
-![Equipment board](../../assets/images/ui/dash-devices.jpg)
+![Equipment board](../../assets/images/ui/en/dash-devices.jpg)
 
 Trends show a fleet overview, a fleet vibration heat map and multi-channel trends per fan; click a fan to change focus.
 
-![Trends](../../assets/images/ui/dash-trends.jpg)
+![Trends](../../assets/images/ui/en/dash-trends.jpg)
 
 #### **Expert Diagnosis**
 
 The expert system evaluates 16 fault rules (ISO 10816-3 / VDI 3834) for every fan, listing triggered rules, inspection methods and recommendations, and recording rule hits over time.
 
-![Expert system](../../assets/images/ui/expert-system.jpg)
+![Expert system](../../assets/images/ui/en/expert-system.jpg)
 
 #### **Fault Knowledge Base**
 
 Every anomaly opens the expert knowledge base: how to identify it, possible causes, consequences if left untreated, manual inspection, repair method and maintenance advice.
 
-![Fault knowledge base](../../assets/images/ui/knowledge-base.jpg)
+![Fault knowledge base](../../assets/images/ui/en/knowledge-base.jpg)
 
 #### **AI Prediction**
 
 A linear + residual model estimates health score, trend slope and remaining useful life (RUL); vibration, audio and rule fusion produce probabilities for 16 fault types and a 6-month failure probability matrix.
 
-![AI prediction](../../assets/images/ui/ai-prediction.jpg)
+![AI prediction](../../assets/images/ui/en/ai-prediction.jpg)
 
 #### **OEM Equipment Records**
 
 Fan records come straight from the manufacturer's ERP: OC code, model, motor, production progress (painting, machining, assembly, factory test, stock, shipment), health status, latest repair and record count.
 
-![OEM equipment records](../../assets/images/ui/equipment-record-detail.jpg)
+![OEM equipment records](../../assets/images/ui/en/equipment-record-detail.jpg)
 
 #### **Complete Maintenance Records**
 
 Work orders are managed by priority (Level 1 urgent, Level 2 scheduled, Level 3 planned) and move to maintenance records when completed; separate tabs cover service teams and work schedules.
 
-![Maintenance](../../assets/images/ui/maintenance-workorders.jpg)
+![Maintenance](../../assets/images/ui/en/maintenance-workorders.jpg)
 
 #### **OEM Performance Curves**
 
 The factory static-pressure and shaft-power curves with the design point and current operating points show whether a fan has drifted from its designed sweet spot.
 
-![OEM performance curve](../../assets/images/ui/performance-curve.jpg)
+![OEM performance curve](../../assets/images/ui/en/performance-curve.jpg)
 
 #### **Four-Level Alerts & Diagnosis Reports**
 
@@ -280,15 +291,17 @@ The more severe the warning, the more often data is reported and the higher the 
 | Level 4 Watch | ≥ 2.3 mm/s | ≥ 65 °C | Every 40 min | LINE push + facility duty engineer | Track trend; check lubricator and lubrication on rounds |
 | Normal | < 2.3 mm/s | < 65 °C | Every 60 min | System log, trend tracking | Continue monitoring |
 
+![Three diagnosis layers](../../assets/images/ui/flow-diagnosis-layers-en.svg)
+
 Diagnosis works in three layers: **system diagnosis** (expert rules and machine learning cross-check each other; either vibration or temperature reaching a limit escalates the level), **OEM online review** (OEM vibration analysts review spectra remotely) and **on-site precision measurement** (OEM staff confirm with a VibXpert II on site). Alerts go to **LINE groups** and **Email**. Each month the system compiles monitored devices, operating hours, alarms, velocity RMS trends, AI health prediction and expert recommendations into a printable diagnosis report.
 
 ![LINE notification group](../../assets/images/ui/line-notify.png){: width="320"}
 
 Example LINE alert: each message lists the alert level, equipment, site, serial number, time, V/A/H vibration and temperature at the fan side S1 and motor side S2, and the evaluation criteria.
 
-![Diagnosis report](../../assets/images/ui/report-overview.jpg)
+![Diagnosis report](../../assets/images/ui/en/report-overview.jpg)
 
-### **OEM Service**
+### **OEM Service** {#oem-service}
 
 #### Mobius-Certified Vibration Analysts On Site
 
@@ -298,23 +311,27 @@ D-SENG has 3 Mobius Institute certified technicians: 1 Mobius authorized instruc
 
 It is common for one bearing to receive several brands of grease — at delivery, customer top-ups, contractor maintenance and later top-ups. Mixed greases thin out and leak or harden and cake, and lubrication fails. D-SENG uses OEM-specified grease from delivery through every service. Per the OEM maintenance manual, grease-lubricated bearings are topped up monthly during operation, and old grease is removed during the annual shutdown, followed by re-testing and acceptance to the OEM's environment, tool, procedure and inspection requirements. Not too much, not too little, and never mixed.
 
+![Bearing with mixed, degraded grease (illustrative photo)](../../assets/images/proposal/bearing-mixed-grease.jpg)
+
+What mixed grease does: it thins and runs out or hardens into lumps, and lubrication fails (illustrative photo).
+
 #### OEM Repair Teams On Site
 
 8 OEM service technicians — 4 in the north (Taoyuan) and 4 in the south (Kaohsiung); the southern team lead has 30 years of experience. Emergency response within 2–4 hours. Repair records flow back into the OEM data, so the next diagnosis is more accurate.
 
-### **Future Extensions**
+### **Future Extensions** {#future}
 
 The same sensing, diagnosis and OEM service will extend from fans to other fab facility systems: MAU (make-up air units), PCW (process cooling water), and rotating equipment such as pumps and air compressors.
 
-### **Installation & Maintenance Overview**
+### **Installation & Maintenance Overview** {#installation}
 
 - 3 sensors per fan at the fan non-drive end, fan drive end and motor, installed per the **VAH orientation** standard
-- Battery-powered sensors, no wiring; battery life about 1–1.5 years
-- Access point (AP) positions planned per site, linked to the root node by wireless bridge
-- The root node is cabled directly to the D-SENG server, bypassing the plant network; the server connects to SCADA via OPC UA
-- Actual coverage and paths are confirmed by on-site signal measurement
+- Battery-powered sensors, no wiring; battery life about 1–1.5 years (depending on upload interval)
+- UniFi U7 Outdoor access point positions planned per site, cabled to the USW-Ultra-210W PoE switch
+- The UCG-Ultra manages the whole Wi-Fi network and the Mac mini collects and diagnoses data on site, bypassing the plant network; SCADA connection via OPC UA
+- Actual coverage is confirmed by on-site signal measurement
 
-### **Contact Information**
+### **Contact Information** {#contact}
 
 📞 D-SENG Technical Support: 03-5550718
 
