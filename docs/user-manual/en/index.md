@@ -23,7 +23,7 @@ title: "D-SENG Smart Fan Monitoring System — User Manual"
 
 Welcome to the **D-SENG Smart Fan Monitoring System**. Built by a fan manufacturer's own team, its goal is that **every fan reaches its design life**. It starts from the **OEM design data** of every fan (bearing models, pulleys, blade count, factory performance curves) and combines high-frequency tri-axial vibration sensors, on-site server diagnostics, verification by Mobius-certified vibration analysts and an OEM repair team — from early detection and accurate diagnosis to repairs done to factory standards — so that every fan keeps running at its best operating point.
 
-The system consists of **hardware** and a **software platform**. On the hardware side, each fan carries 3 **D-SENG accelerometers** (wireless Wi-Fi tri-axial vibration + temperature sensors) that upload full 10–6,400 Hz spectra, waveforms and envelope each time. The sensors connect through UniFi Wi-Fi access points, a PoE switch and a gateway to an on-site **Mac mini server**; the whole network bypasses the plant network, and the server can connect to the plant SCADA via OPC UA.
+The system consists of **hardware** and a **software platform**. On the hardware side, each fan carries 3 **D-SENG accelerometers** (wireless Wi-Fi tri-axial vibration + temperature sensors) that upload full 10–6,400 Hz spectra, waveforms and envelope each time. The sensors connect through UniFi Wi-Fi access points, a PoE switch and a gateway to an on-site **PC Station server**; the whole network bypasses the plant network, and the server can connect to the plant SCADA via OPC UA.
 
 The software platform provides **Map Mode**, **Virtual Plant (Digital Twin)**, **Digital Dashboard**, **Expert Diagnosis**, **Fault Knowledge Base**, **AI Prediction**, **OEM Equipment Records**, **Complete Maintenance Records** and **OEM Performance Curves**. Anomalies are graded in four levels per **ISO 10816-3** and pushed to **LINE groups** and **Email**, and a diagnosis report is generated every month.
 
@@ -37,7 +37,7 @@ To ensure safe and effective operation of the D-SENG Smart Fan Monitoring System
 
 #### 2.1 Power Supply & Installation Safety
 
-- **Independent power supply**: Supply the Mac mini, switch and gateway from an independent 110V/220V source that complies with local electrical safety regulations; the access points are powered by the PoE switch.
+- **Independent power supply**: Supply the PC Station, switch and gateway from an independent 110V/220V source that complies with local electrical safety regulations; the access points are powered by the PoE switch.
 - **High-voltage wiring warning**: Connections to motor high-voltage supplies (380V/440V) must be made by a licensed electrician. Never wire or service live equipment.
 - **Grounding**: All equipment must be properly grounded to prevent static interference and electric shock.
 - **Rotating machinery**: Before installing or removing sensors, make sure the fan is stopped and locked out / tagged out (LOTO); keep clear of rotating couplings, belts and impellers.
@@ -54,7 +54,7 @@ To ensure safe and effective operation of the D-SENG Smart Fan Monitoring System
 
 ### 2.3 Communication & Data Security
 
-- **Separate network**: Sensors, access points, switch, gateway and Mac mini form a separate network segment that bypasses the plant network, managed centrally by the UCG-Ultra.
+- **Separate network**: Sensors, access points, switch, gateway and PC Station form a separate network segment that bypasses the plant network, managed centrally by the UCG-Ultra.
 - **Hidden SSID**: The dedicated sensor SSID does not broadcast, reducing discovery by unauthorized devices.
 - **MAC whitelist**: Only pre-registered sensor and device MAC addresses may connect.
 - **Encryption**: Wi-Fi must use WPA2-PSK (AES) or WPA3; weak protocols such as WEP and WPA-TKIP are not allowed.
@@ -94,7 +94,7 @@ Please observe these safety instructions to ensure safe operation and stable equ
 
 ![System architecture](../../assets/images/ui/system-architecture-en.svg)
 
-Data travels from the D-SENG accelerometers over Wi-Fi to the UniFi U7 Outdoor access points, then through the USW-Ultra-210W PoE switch and the UCG-Ultra gateway to the on-site Mac mini. The Mac mini diagnoses on site and sends results to the platform, LINE / Email and the plant SCADA (OPC UA).
+Data travels from the D-SENG accelerometers over Wi-Fi to the UniFi U7 Outdoor access points, then through the USW-Ultra-210W PoE switch and the UCG-Ultra gateway to the on-site PC Station. The PC Station diagnoses on site and sends results to the platform, LINE / Email and the plant SCADA (OPC UA).
 
 Inspection and repair follow four steps: **OEM data** (parts data, fan records) → **sensors + system diagnosis** → **certified analyst verification** (Mobius Institute) → **OEM team repair** (OEM standards, OEM parts). Repair records flow back into the OEM data, so the next diagnosis is more accurate.
 
@@ -108,7 +108,7 @@ Inspection and repair follow four steps: **OEM data** (parts data, fan records) 
 | Wi-Fi access point: [UniFi U7 Outdoor](https://tw.store.ui.com/tw/zh-tw/products/u7-outdoor){:target="_blank" rel="noopener noreferrer"} | Outdoor Wi-Fi 7 access point (IPX6, −30 to 60 °C) receiving sensor data; PoE+ powered |
 | PoE switch: [UniFi USW-Ultra-210W](https://techspecs.ui.com/unifi/switching/usw-ultra-210w){:target="_blank" rel="noopener noreferrer"} | 8-port GbE with 7 PoE+ outputs, connecting and powering the access points |
 | Gateway and controller: [UniFi Cloud Gateway Ultra (UCG-Ultra)](https://techspecs.ui.com/unifi/cloud-gateways/ucg-ultra){:target="_blank" rel="noopener noreferrer"} | Runs UniFi Network to manage access points and switch; firewall and MAC whitelist |
-| Mac mini (on-site server) | Receives and stores sensor data, runs expert rules and AI diagnosis on site; OPC UA output to SCADA |
+| PC Station (on-site server) | Receives and stores sensor data, runs expert rules and AI diagnosis on site; OPC UA output to SCADA |
 | D-SENG platform | Map, virtual plant, digital dashboard, expert diagnosis, AI prediction, OEM records, maintenance, diagnosis reports |
 
 ### 3.3 Product Specifications
@@ -145,7 +145,7 @@ At stage 2 of bearing damage (about 1–2 months before failure), small contact 
 
 ### 4.1 Hardware Installation
 
-- **Mac mini, gateway and switch**: Install the Mac mini, UCG-Ultra and USW-Ultra-210W in a server room or rack on an independent 110V/220V supply; wiring by a licensed electrician where required.
+- **PC Station, gateway and switch**: Install the PC Station, UCG-Ultra and USW-Ultra-210W in a server room or rack on an independent 110V/220V supply; wiring by a licensed electrician where required.
 - **Access points**: Mount the U7 Outdoor units on walls or poles as planned and cable them to the USW-Ultra-210W (PoE+ powered); locations without cabling can use wireless mesh uplink. Number and positions depend on the site size and on-site signal measurement.
 - **Network setup**: On the UCG-Ultra, create a hidden SSID dedicated to the sensors with WPA2-PSK (AES) or higher and a MAC whitelist, then add the sensors to the network.
 
@@ -456,7 +456,7 @@ The report also contains the monthly velocity RMS trend, alarm statistics, AI he
 
 - **Sensor offline**: Check the sensor's last upload on the "Data supply status" page; check battery level and mounting.
 - **Poor signal**: Make sure nothing blocks the path between sensor and access point (line of sight within 150 m).
-- **Server or network problem**: Check the cables between the Mac mini, UCG-Ultra and switch, and confirm in UniFi Network that the access points are online.
+- **Server or network problem**: Check the cables between the PC Station, UCG-Ultra and switch, and confirm in UniFi Network that the access points are online.
 
 ---
 

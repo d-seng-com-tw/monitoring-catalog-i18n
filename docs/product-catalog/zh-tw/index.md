@@ -108,7 +108,7 @@ title: "智聖科技智能風機監測系統型錄-繁中"
 - **Wi-Fi 基地台**：[UniFi U7 Outdoor](https://tw.store.ui.com/tw/zh-tw/products/u7-outdoor){:target="_blank" rel="noopener noreferrer"}，戶外型（IPX6、−30～60 °C），以網路線接到交換器；佈線不到的位置可用無線 mesh 回連
 - **PoE 交換器**：[UniFi USW-Ultra-210W](https://techspecs.ui.com/unifi/switching/usw-ultra-210w){:target="_blank" rel="noopener noreferrer"}，8 埠 GbE，以 PoE+ 供電給基地台
 - **閘道與控制器**：[UniFi Cloud Gateway Ultra（UCG-Ultra）](https://techspecs.ui.com/unifi/cloud-gateways/ucg-ultra){:target="_blank" rel="noopener noreferrer"}，執行 UniFi Network 統一管理基地台與交換器，整套網路自成獨立網段，**不經廠內網路**
-- **Mac mini（地端伺服器）**：接收感測器資料、儲存波形與頻譜，在廠內執行專家規則與 AI 判讀；結果送到智聖平台與 LINE／Email，並可以 **OPC UA** 輸出到廠內 SCADA
+- **PC Station（地端伺服器）**：接收感測器資料、儲存波形與頻譜，在廠內執行專家規則與 AI 判讀；結果送到智聖平台與 LINE／Email，並可以 **OPC UA** 輸出到廠內 SCADA
 
 基地台數量依廠區大小規劃，覆蓋範圍以現場訊號量測為準。
 
@@ -329,7 +329,7 @@ LINE 推播範例：每則訊息列出警戒等級、設備名稱、廠區、序
 - 每台風機 3 顆感測器，安裝於風機非驅動端、風機驅動端與馬達，並參考 **VAH 方位**標準化安裝
 - 感測器電池供電、免配線，電池壽命約 1 年～1 年半（依上傳頻率）
 - 依廠區大小規劃 UniFi U7 Outdoor 基地台位置，以網路線接到 USW-Ultra-210W PoE 交換器
-- UCG-Ultra 管理整套 Wi-Fi 網路，Mac mini 在廠內完成資料收集與判讀，不經廠內網路；可以 OPC UA 介接 SCADA
+- UCG-Ultra 管理整套 Wi-Fi 網路，PC Station 在廠內完成資料收集與判讀，不經廠內網路；可以 OPC UA 介接 SCADA
 - 實際覆蓋範圍以現場訊號量測為準
 
 ### **聯絡資訊** {#contact}

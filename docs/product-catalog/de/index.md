@@ -107,7 +107,7 @@ Reparaturprotokolle fließen in die Herstellerdaten zurück und verbessern die n
 - **WLAN-Access-Points**: [UniFi U7 Outdoor](https://tw.store.ui.com/tw/zh-tw/products/u7-outdoor){:target="_blank" rel="noopener noreferrer"}, für den Außeneinsatz (IPX6, −30 bis 60 °C), per Kabel am Switch; Standorte ohne Verkabelung per Funk-Mesh angebunden
 - **PoE-Switch**: [UniFi USW-Ultra-210W](https://techspecs.ui.com/unifi/switching/usw-ultra-210w){:target="_blank" rel="noopener noreferrer"}, 8 × GbE, versorgt die Access Points per PoE+
 - **Gateway und Controller**: [UniFi Cloud Gateway Ultra (UCG-Ultra)](https://techspecs.ui.com/unifi/cloud-gateways/ucg-ultra){:target="_blank" rel="noopener noreferrer"} betreibt UniFi Network zur Verwaltung aller Access Points und Switches; das gesamte Netz ist ein eigenes Segment und **umgeht das Werksnetz**
-- **Mac mini (Vor-Ort-Server)**: Empfängt die Sensordaten, speichert Zeitsignale und Spektren und führt Expertenregeln und KI-Diagnose vor Ort aus; Ergebnisse gehen an die D-SENG-Plattform sowie LINE/E-Mail, optional per **OPC UA** an das Werks-SCADA
+- **PC Station (Vor-Ort-Server)**: Empfängt die Sensordaten, speichert Zeitsignale und Spektren und führt Expertenregeln und KI-Diagnose vor Ort aus; Ergebnisse gehen an die D-SENG-Plattform sowie LINE/E-Mail, optional per **OPC UA** an das Werks-SCADA
 
 Die Anzahl der Access Points richtet sich nach der Werksgröße; die Abdeckung wird durch Signalmessung vor Ort bestätigt.
 
@@ -328,7 +328,7 @@ Dieselbe Sensorik, Diagnose und Herstellerbetreuung wird von Ventilatoren auf we
 - 3 Sensoren je Ventilator an Lüfter-Nichtantriebsseite, Lüfter-Antriebsseite und Motor, Montage nach **VAH-Ausrichtung**
 - Batteriebetriebene Sensoren ohne Verkabelung; Batterielebensdauer ca. 1–1,5 Jahre (je nach Messintervall)
 - Positionen der UniFi-U7-Outdoor-Access-Points werden je Werk geplant und per Kabel am PoE-Switch USW-Ultra-210W angeschlossen
-- Das UCG-Ultra verwaltet das gesamte WLAN, der Mac mini erfasst und diagnostiziert die Daten vor Ort, ohne Werksnetz; Anbindung an SCADA über OPC UA
+- Das UCG-Ultra verwaltet das gesamte WLAN, der PC Station erfasst und diagnostiziert die Daten vor Ort, ohne Werksnetz; Anbindung an SCADA über OPC UA
 - Die tatsächliche Abdeckung wird durch Signalmessung vor Ort bestätigt
 
 ### **Kontaktinformationen** {#contact}

@@ -107,7 +107,7 @@ Repair records flow back into the OEM data, so the next diagnosis is more accura
 - **Wi-Fi access points**: [UniFi U7 Outdoor](https://tw.store.ui.com/tw/zh-tw/products/u7-outdoor){:target="_blank" rel="noopener noreferrer"}, outdoor-rated (IPX6, −30 to 60 °C), cabled to the switch; locations without cabling can use wireless mesh uplink
 - **PoE switch**: [UniFi USW-Ultra-210W](https://techspecs.ui.com/unifi/switching/usw-ultra-210w){:target="_blank" rel="noopener noreferrer"}, 8-port GbE, powering the access points via PoE+
 - **Gateway and controller**: [UniFi Cloud Gateway Ultra (UCG-Ultra)](https://techspecs.ui.com/unifi/cloud-gateways/ucg-ultra){:target="_blank" rel="noopener noreferrer"} runs UniFi Network to manage all access points and switches; the whole network is a separate segment that **bypasses the plant network**
-- **Mac mini (on-site server)**: Receives sensor data, stores waveforms and spectra, and runs expert rules and AI diagnosis on site; results go to the D-SENG platform and LINE/Email, with optional **OPC UA** output to the plant SCADA
+- **PC Station (on-site server)**: Receives sensor data, stores waveforms and spectra, and runs expert rules and AI diagnosis on site; results go to the D-SENG platform and LINE/Email, with optional **OPC UA** output to the plant SCADA
 
 The number of access points is planned to the site size; coverage is confirmed by on-site signal measurement.
 
@@ -328,7 +328,7 @@ The same sensing, diagnosis and OEM service will extend from fans to other fab f
 - 3 sensors per fan at the fan non-drive end, fan drive end and motor, installed per the **VAH orientation** standard
 - Battery-powered sensors, no wiring; battery life about 1–1.5 years (depending on upload interval)
 - UniFi U7 Outdoor access point positions planned per site, cabled to the USW-Ultra-210W PoE switch
-- The UCG-Ultra manages the whole Wi-Fi network and the Mac mini collects and diagnoses data on site, bypassing the plant network; SCADA connection via OPC UA
+- The UCG-Ultra manages the whole Wi-Fi network and the PC Station collects and diagnoses data on site, bypassing the plant network; SCADA connection via OPC UA
 - Actual coverage is confirmed by on-site signal measurement
 
 ### **Contact Information** {#contact}

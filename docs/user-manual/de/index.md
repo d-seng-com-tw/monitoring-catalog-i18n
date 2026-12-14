@@ -23,7 +23,7 @@ title: "D-SENG Intelligentes Ventilator-Überwachungssystem — Benutzerhandbuch
 
 Willkommen beim **D-SENG Intelligenten Ventilator-Überwachungssystem**. Das System wurde vom Team eines Ventilatorherstellers entwickelt, mit dem Ziel, dass **jeder Ventilator seine Auslegungslebensdauer erreicht**. Grundlage sind die **Herstellerdaten** jedes Ventilators (Lagertypen, Riemenscheiben, Schaufelzahl, Kennlinien ab Werk). Dazu kommen hochfrequente dreiachsige Schwingungssensoren, Diagnose auf dem Server vor Ort, Prüfung durch Mobius-zertifizierte Schwingungsanalysten und ein Reparaturteam des Herstellers — von der Früherkennung über die genaue Diagnose bis zur Reparatur nach Werksstandard. So bleibt jeder Ventilator im optimalen Betriebspunkt.
 
-Das System besteht aus **Hardware** und einer **Softwareplattform**. Jeder Ventilator erhält 3 **D-SENG-Beschleunigungssensoren** (drahtlose WLAN-Sensoren für dreiachsige Schwingung + Temperatur), die bei jeder Messung volle Spektren von 10–6.400 Hz, Zeitsignale und Hüllkurve übertragen. Die Sensoren sind über UniFi-WLAN-Access-Points, einen PoE-Switch und ein Gateway mit einem **Mac mini als Vor-Ort-Server** verbunden; das gesamte Netz umgeht das Werksnetz, und der Server lässt sich über OPC UA an das Werks-SCADA anbinden.
+Das System besteht aus **Hardware** und einer **Softwareplattform**. Jeder Ventilator erhält 3 **D-SENG-Beschleunigungssensoren** (drahtlose WLAN-Sensoren für dreiachsige Schwingung + Temperatur), die bei jeder Messung volle Spektren von 10–6.400 Hz, Zeitsignale und Hüllkurve übertragen. Die Sensoren sind über UniFi-WLAN-Access-Points, einen PoE-Switch und ein Gateway mit einem **PC Station als Vor-Ort-Server** verbunden; das gesamte Netz umgeht das Werksnetz, und der Server lässt sich über OPC UA an das Werks-SCADA anbinden.
 
 Die Softwareplattform bietet **Kartenmodus**, **Virtuelle Anlage (Digitaler Zwilling)**, **Digitales Dashboard**, **Expertendiagnose**, **Fehler-Wissensdatenbank**, **KI-Vorhersage**, **Herstellerakte**, **lückenlose Wartungshistorie** und **Herstellerkennlinien**. Anomalien werden in vier Stufen nach **ISO 10816-3** eingestuft und an **LINE-Gruppen** und per **E-Mail** gemeldet; monatlich entsteht ein Diagnosebericht.
 
@@ -37,7 +37,7 @@ Um einen sicheren und effektiven Betrieb des D-SENG Intelligenten Ventilator-Üb
 
 #### 2.1 Stromversorgung & Installationssicherheit
 
-- **Unabhängige Stromversorgung**: Mac mini, Switch und Gateway über eine separate 110V/220V-Versorgung gemäß den örtlichen elektrischen Sicherheitsvorschriften betreiben; die Access Points werden über den PoE-Switch versorgt.
+- **Unabhängige Stromversorgung**: PC Station, Switch und Gateway über eine separate 110V/220V-Versorgung gemäß den örtlichen elektrischen Sicherheitsvorschriften betreiben; die Access Points werden über den PoE-Switch versorgt.
 - **Warnung Hochspannung**: Anschlüsse an die Hochspannungsversorgung des Motors (380V/440V) dürfen nur von einer zugelassenen Elektrofachkraft vorgenommen werden. Niemals unter Spannung verdrahten oder warten.
 - **Erdung**: Alle Geräte müssen ordnungsgemäß geerdet sein, um statische Störungen und Stromschläge zu vermeiden.
 - **Rotierende Maschinen**: Vor dem Montieren oder Entfernen von Sensoren den Ventilator stillsetzen und sichern (LOTO); Abstand zu rotierenden Kupplungen, Riemen und Laufrädern halten.
@@ -54,7 +54,7 @@ Um einen sicheren und effektiven Betrieb des D-SENG Intelligenten Ventilator-Üb
 
 ### 2.3 Kommunikations- & Datensicherheit
 
-- **Separates Netz**: Sensoren, Access Points, Switch, Gateway und Mac mini bilden ein eigenes Netzsegment ohne Werksnetz, zentral verwaltet über das UCG-Ultra.
+- **Separates Netz**: Sensoren, Access Points, Switch, Gateway und PC Station bilden ein eigenes Netzsegment ohne Werksnetz, zentral verwaltet über das UCG-Ultra.
 - **Versteckte SSID**: Die eigene Sensor-SSID wird nicht ausgestrahlt; das erschwert das Auffinden durch nicht autorisierte Geräte.
 - **MAC-Whitelist**: Nur vorab registrierte MAC-Adressen von Sensoren und Geräten dürfen sich verbinden.
 - **Verschlüsselung**: WLAN zwingend mit WPA2-PSK (AES) oder WPA3; schwache Verfahren wie WEP und WPA-TKIP sind nicht zulässig.
@@ -94,7 +94,7 @@ Bitte beachten Sie diese Sicherheitshinweise, um einen sicheren Betrieb und eine
 
 ![Systemarchitektur](../../assets/images/ui/system-architecture-de.svg)
 
-Die Daten gelangen von den D-SENG-Beschleunigungssensoren per WLAN zu den UniFi-U7-Outdoor-Access-Points und über den PoE-Switch USW-Ultra-210W und das Gateway UCG-Ultra zum Mac mini vor Ort. Der Mac mini diagnostiziert vor Ort und liefert die Ergebnisse an Plattform, LINE / E-Mail und Werks-SCADA (OPC UA).
+Die Daten gelangen von den D-SENG-Beschleunigungssensoren per WLAN zu den UniFi-U7-Outdoor-Access-Points und über den PoE-Switch USW-Ultra-210W und das Gateway UCG-Ultra zum PC Station vor Ort. Der PC Station diagnostiziert vor Ort und liefert die Ergebnisse an Plattform, LINE / E-Mail und Werks-SCADA (OPC UA).
 
 Prüfung und Reparatur folgen vier Schritten: **Herstellerdaten** (Teiledaten, Ventilatorakte) → **Sensoren + Systemdiagnose** → **Prüfung durch zertifizierte Analysten** (Mobius Institute) → **Reparatur durch das Herstellerteam** (Herstellervorgaben, Originalteile). Reparaturprotokolle fließen in die Herstellerdaten zurück und verbessern die nächste Diagnose.
 
@@ -108,7 +108,7 @@ Prüfung und Reparatur folgen vier Schritten: **Herstellerdaten** (Teiledaten, V
 | WLAN-Access-Point: [UniFi U7 Outdoor](https://tw.store.ui.com/tw/zh-tw/products/u7-outdoor){:target="_blank" rel="noopener noreferrer"} | WLAN-7-Access-Point für den Außeneinsatz (IPX6, −30 bis 60 °C), empfängt die Sensordaten; Versorgung per PoE+ |
 | PoE-Switch: [UniFi USW-Ultra-210W](https://techspecs.ui.com/unifi/switching/usw-ultra-210w){:target="_blank" rel="noopener noreferrer"} | 8 × GbE mit 7 PoE+-Ausgängen, verbindet und versorgt die Access Points |
 | Gateway und Controller: [UniFi Cloud Gateway Ultra (UCG-Ultra)](https://techspecs.ui.com/unifi/cloud-gateways/ucg-ultra){:target="_blank" rel="noopener noreferrer"} | Betreibt UniFi Network zur Verwaltung von Access Points und Switch; Firewall und MAC-Whitelist |
-| Mac mini (Vor-Ort-Server) | Empfängt und speichert die Sensordaten, führt Expertenregeln und KI-Diagnose vor Ort aus; Ausgabe über OPC UA an SCADA |
+| PC Station (Vor-Ort-Server) | Empfängt und speichert die Sensordaten, führt Expertenregeln und KI-Diagnose vor Ort aus; Ausgabe über OPC UA an SCADA |
 | D-SENG-Plattform | Karte, virtuelle Anlage, Dashboard, Expertendiagnose, KI-Vorhersage, Herstellerakte, Wartung, Diagnoseberichte |
 
 ### 3.3 Produktspezifikationen
@@ -145,7 +145,7 @@ In Stufe 2 eines Lagerschadens (ca. 1–2 Monate vor dem Ausfall) erzeugen klein
 
 ### 4.1 Hardware-Installation
 
-- **Mac mini, Gateway und Switch**: Mac mini, UCG-Ultra und USW-Ultra-210W im Serverraum oder Schaltschrank an einer separaten 110V/220V-Versorgung installieren; Verdrahtung bei Bedarf durch eine Elektrofachkraft.
+- **PC Station, Gateway und Switch**: PC Station, UCG-Ultra und USW-Ultra-210W im Serverraum oder Schaltschrank an einer separaten 110V/220V-Versorgung installieren; Verdrahtung bei Bedarf durch eine Elektrofachkraft.
 - **Access Points**: U7-Outdoor-Geräte wie geplant an Wand oder Mast montieren und per Kabel am USW-Ultra-210W anschließen (Versorgung per PoE+); Standorte ohne Verkabelung per Funk-Mesh anbinden. Anzahl und Positionen richten sich nach Werksgröße und Signalmessung vor Ort.
 - **Netzwerkeinrichtung**: Auf dem UCG-Ultra eine versteckte, nur für die Sensoren bestimmte SSID mit mindestens WPA2-PSK (AES) und MAC-Whitelist anlegen und die Sensoren hinzufügen.
 
@@ -456,7 +456,7 @@ Der Bericht enthält außerdem den monatlichen Geschwindigkeits-RMS-Trend, Alarm
 
 - **Sensor offline**: Letzte Übertragung auf der Seite „Datenversorgungsstatus“ prüfen; Batteriestand und Befestigung kontrollieren.
 - **Schlechtes Signal**: Sichtverbindung zwischen Sensor und Access Point prüfen (innerhalb von 150 m).
-- **Server- oder Netzwerkproblem**: Kabel zwischen Mac mini, UCG-Ultra und Switch prüfen und in UniFi Network kontrollieren, ob die Access Points online sind.
+- **Server- oder Netzwerkproblem**: Kabel zwischen PC Station, UCG-Ultra und Switch prüfen und in UniFi Network kontrollieren, ob die Access Points online sind.
 
 ---
 

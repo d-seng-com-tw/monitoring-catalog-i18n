@@ -108,7 +108,7 @@ title: "智圣科技智能风机监测系统型录"
 - **Wi-Fi 基站**：[UniFi U7 Outdoor](https://tw.store.ui.com/tw/zh-tw/products/u7-outdoor){:target="_blank" rel="noopener noreferrer"}，户外型（IPX6、−30～60 °C），以网线接到交换机；布线不到的位置可用无线 mesh 回连
 - **PoE 交换机**：[UniFi USW-Ultra-210W](https://techspecs.ui.com/unifi/switching/usw-ultra-210w){:target="_blank" rel="noopener noreferrer"}，8 端口 GbE，以 PoE+ 供电给基站
 - **网关与控制器**：[UniFi Cloud Gateway Ultra（UCG-Ultra）](https://techspecs.ui.com/unifi/cloud-gateways/ucg-ultra){:target="_blank" rel="noopener noreferrer"}，运行 UniFi Network 统一管理基站与交换机，整套网络自成独立网段，**不经厂内网络**
-- **Mac mini（本地服务器）**：接收传感器数据、保存波形与频谱，在厂内运行专家规则与 AI 判读；结果送到智圣平台与 LINE／Email，并可以 **OPC UA** 输出到厂内 SCADA
+- **PC Station（本地服务器）**：接收传感器数据、保存波形与频谱，在厂内运行专家规则与 AI 判读；结果送到智圣平台与 LINE／Email，并可以 **OPC UA** 输出到厂内 SCADA
 
 基站数量依厂区大小规划，覆盖范围以现场信号量测为准。
 
@@ -329,7 +329,7 @@ LINE 推送范例：每则消息列出警戒等级、设备名称、厂区、序
 - 每台风机 3 颗传感器，安装于风机非驱动端、风机驱动端与马达，并参考 **VAH 方位**标准化安装
 - 传感器电池供电、免配线，电池寿命约 1 年～1 年半（依上传频率）
 - 依厂区大小规划 UniFi U7 Outdoor 基站位置，以网线接到 USW-Ultra-210W PoE 交换机
-- UCG-Ultra 管理整套 Wi-Fi 网络，Mac mini 在厂内完成数据收集与判读，不经厂内网络；可以 OPC UA 介接 SCADA
+- UCG-Ultra 管理整套 Wi-Fi 网络，PC Station 在厂内完成数据收集与判读，不经厂内网络；可以 OPC UA 介接 SCADA
 - 实际覆盖范围以现场信号量测为准
 
 ### **联系信息** {#contact}
