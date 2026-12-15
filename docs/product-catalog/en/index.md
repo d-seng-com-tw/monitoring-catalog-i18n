@@ -87,7 +87,7 @@ Repair records flow back into the OEM data, so the next diagnosis is more accura
 
 ✅ **AI Prediction**: Health score, trend slope, remaining useful life (RUL), probabilities for 16 fault types and a 6-month failure probability matrix help schedule maintenance in advance.
 
-✅ **Expert Diagnosis**: 16 fault rules evaluated per ISO 10816-3 / VDI 3834; every anomaly links to the expert knowledge base with identification, causes, consequences and repair methods.
+✅ **Expert Diagnosis**: 16 fault rules evaluated for every fan; every anomaly links to the expert knowledge base with identification, causes, consequences and repair methods.
 
 ✅ **Virtual Plant (Digital Twin)**: A 3D plant shows each fan's operating state, airflow and measuring points in real time; click a fan to open its monitoring panel.
 
@@ -97,7 +97,7 @@ Repair records flow back into the OEM data, so the next diagnosis is more accura
 
 ✅ **OEM Performance Curves**: Factory static-pressure and shaft-power curves alongside the design point and current operating point show whether a fan has drifted from its sweet spot.
 
-✅ **Four-Level Alerts & Diagnosis Reports**: Alerts graded per ISO 10816-3 are pushed to **LINE groups** and **Email**, and monthly diagnosis reports are generated automatically.
+✅ **Four-Level Alerts & Diagnosis Reports**: Alerts graded in four levels are pushed to **LINE groups** and **Email**, and monthly diagnosis reports are generated automatically.
 
 ### **System Architecture** {#architecture}
 
@@ -235,7 +235,7 @@ Click a fan to open its monitoring panel. The V/A/H directions of the three meas
 
 #### **Digital Dashboard**
 
-The equipment board groups the fleet by ISO 10816-3 from Level 1 (stop immediately) to Level 4, lists the most likely faults by a vote of AI, audio and expert analysis, and opens a work order in one click.
+The equipment board groups the fleet by vibration level from Level 1 (stop immediately) to Level 4, lists the most likely faults by a vote of AI, audio and expert analysis, and opens a work order in one click.
 
 ![Equipment board](../../assets/images/ui/en/dash-devices.jpg)
 
@@ -245,7 +245,7 @@ Trends show a fleet overview, a fleet vibration heat map and multi-channel trend
 
 #### **Expert Diagnosis**
 
-The expert system evaluates 16 fault rules (ISO 10816-3 / VDI 3834) for every fan, listing triggered rules, inspection methods and recommendations, and recording rule hits over time.
+The expert system evaluates 16 fault rules for every fan, listing triggered rules, inspection methods and recommendations, and recording rule hits over time.
 
 ![Expert system](../../assets/images/ui/en/expert-system.jpg)
 

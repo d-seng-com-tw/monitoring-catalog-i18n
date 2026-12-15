@@ -25,7 +25,7 @@ Welcome to the **D-SENG Smart Fan Monitoring System**. Built by a fan manufactur
 
 The system consists of **hardware** and a **software platform**. On the hardware side, each fan carries 3 **D-SENG accelerometers** (wireless Wi-Fi tri-axial vibration + temperature sensors) that upload full 10–6,400 Hz spectra, waveforms and envelope each time. The sensors connect through UniFi Wi-Fi access points, a PoE switch and a gateway to an on-site **PC Station server**; the whole network bypasses the plant network, and the server can connect to the plant SCADA via OPC UA.
 
-The software platform provides **Map Mode**, **Virtual Plant (Digital Twin)**, **Digital Dashboard**, **Expert Diagnosis**, **Fault Knowledge Base**, **AI Prediction**, **OEM Equipment Records**, **Complete Maintenance Records** and **OEM Performance Curves**. Anomalies are graded in four levels per **ISO 10816-3** and pushed to **LINE groups** and **Email**, and a diagnosis report is generated every month.
+The software platform provides **Map Mode**, **Virtual Plant (Digital Twin)**, **Digital Dashboard**, **Expert Diagnosis**, **Fault Knowledge Base**, **AI Prediction**, **OEM Equipment Records**, **Complete Maintenance Records** and **OEM Performance Curves**. Anomalies are graded in **four levels** and pushed to **LINE groups** and **Email**, and a diagnosis report is generated every month.
 
 The interface is available in Traditional Chinese, Simplified Chinese, English and German and runs in the browser on computers, tablets and phones.
 
@@ -285,13 +285,13 @@ The maintenance overview shows pending work orders, inventory alerts, maintenanc
 
 ![Equipment board](../../assets/images/ui/en/dash-devices.jpg)
 
-Fans are grouped by ISO 10816-3 into Level 1 (stop immediately, > 7.1 mm/s), Level 2 (schedule repair, 4.5–7.1 mm/s), Level 3 and Level 4. Each card shows health score, vibration, frequency and the top three faults from a vote of AI, audio and expert analysis; click "Work order" to dispatch. Drag a card to another level to reclassify it manually.
+Fans are grouped by vibration level into Level 1 (stop immediately, > 7.1 mm/s), Level 2 (schedule repair, 4.5–7.1 mm/s), Level 3 and Level 4. Each card shows health score, vibration, frequency and the top three faults from a vote of AI, audio and expert analysis; click "Work order" to dispatch. Drag a card to another level to reclassify it manually.
 
 #### 5.4.3 Trends
 
 ![Trends](../../assets/images/ui/en/dash-trends.jpg)
 
-1. **Find hot spots**: Look for orange-red rows in the fleet vibration heat map — the darker, the more severe the ISO 10816-3 level.
+1. **Find hot spots**: Look for orange-red rows in the fleet vibration heat map — the darker, the more severe the vibration level.
 1. **Select a fan**: Click a row or a fleet card to change focus; the charts below update.
 1. **Interpret and dispatch**: Compare multi-channel trends (which point, which direction) with the AI weighted vote to decide on the work order.
 
@@ -303,7 +303,7 @@ Single-fan trends can be viewed as "Vibration mm/s" or "AI interpretation"; red 
 
 ![Expert system](../../assets/images/ui/en/expert-system.jpg)
 
-The expert system evaluates 16 fault rules (ISO 10816-3 / VDI 3834) for every fan. The cards at the top show each fan's zone and number of triggered rules. Select a fan to see triggered rules with category, inspection method, recommendation and trigger log on the left, and rule hits over the past 16 weeks on the right.
+The expert system evaluates 16 fault rules for every fan. The cards at the top show each fan's zone and number of triggered rules. Select a fan to see triggered rules with category, inspection method, recommendation and trigger log on the left, and rule hits over the past 16 weeks on the right.
 
 The monitoring panel in the virtual plant also has an "Expert diagnosis" tab listing the status of all 16 rules:
 
@@ -408,13 +408,13 @@ Diagnosis works in three layers:
 
 ![Alarm management](../../assets/images/ui/en/alarm-management.jpg)
 
-- **Alarm management**: Each fan shows its vibration limit (ISO 10816-3 class and range) and temperature scheme. Events are classified as watch, warning, danger, shutdown, temperature anomaly, offline and earthquake; expand an event to see vibration values per measuring point and the status change.
+- **Alarm management**: Each fan shows its vibration limit (level and range) and temperature scheme. Events are classified as watch, warning, danger, shutdown, temperature anomaly, offline and earthquake; expand an event to see vibration values per measuring point and the status change.
 - **Notification event management**: Filter notification events by device ID, type, category, status and date, set whether email is sent, and delete in batches.
 - **Join LINE notification group**: Select "Join Line notification group" in the user menu and follow the on-screen instructions to receive tiered alerts.
 
 ![LINE notification group](../../assets/images/ui/line-notify.png){: width="320"}
 
-Each alert contains the alert level, equipment name, customer (site), serial number, time of the anomaly, V/A/H vibration (mm/s) and temperature (°C) at the fan side S1 and motor side S2, and the vibration and temperature criteria (e.g. ISO 10816-3 Class II, ≥ 65 °C).
+Each alert contains the alert level, equipment name, customer (site), serial number, time of the anomaly, V/A/H vibration (mm/s) and temperature (°C) at the fan side S1 and motor side S2, and the vibration and temperature criteria (e.g. temperature ≥ 65 °C).
 
 ![Vibration standards](../../assets/images/ui/en/vibration-standards.jpg)
 
@@ -422,9 +422,9 @@ Each alert contains the alert level, equipment name, customer (site), serial num
 
 | **Scheme** | **Normal** | **Watch** | **Warning** | **Danger** |
 |---|---|---|---|---|
-| ISO_10816_3_I | 0–1.4 | 1.4–2.8 | 2.8–4.5 | ≥ 4.5 |
-| ISO_10816_3_II | 0–2.3 | 2.3–4.5 | 4.5–7.1 | ≥ 7.1 |
-| ISO_10816_3_III | 0–3.5 | 3.5–7.1 | 7.1–11 | ≥ 11 |
+| Scheme I | 0–1.4 | 1.4–2.8 | 2.8–4.5 | ≥ 4.5 |
+| Scheme II | 0–2.3 | 2.3–4.5 | 4.5–7.1 | ≥ 7.1 |
+| Scheme III | 0–3.5 | 3.5–7.1 | 7.1–11 | ≥ 11 |
 
 Values in mm/s. Default temperature scheme: normal < 65 °C, watch 65–75 °C, warning 75–85 °C, danger 85–95 °C, emergency ≥ 95 °C.
 

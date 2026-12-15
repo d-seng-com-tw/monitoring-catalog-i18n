@@ -25,7 +25,7 @@ Willkommen beim **D-SENG Intelligenten Ventilator-Überwachungssystem**. Das Sys
 
 Das System besteht aus **Hardware** und einer **Softwareplattform**. Jeder Ventilator erhält 3 **D-SENG-Beschleunigungssensoren** (drahtlose WLAN-Sensoren für dreiachsige Schwingung + Temperatur), die bei jeder Messung volle Spektren von 10–6.400 Hz, Zeitsignale und Hüllkurve übertragen. Die Sensoren sind über UniFi-WLAN-Access-Points, einen PoE-Switch und ein Gateway mit einem **PC Station als Vor-Ort-Server** verbunden; das gesamte Netz umgeht das Werksnetz, und der Server lässt sich über OPC UA an das Werks-SCADA anbinden.
 
-Die Softwareplattform bietet **Kartenmodus**, **Virtuelle Anlage (Digitaler Zwilling)**, **Digitales Dashboard**, **Expertendiagnose**, **Fehler-Wissensdatenbank**, **KI-Vorhersage**, **Herstellerakte**, **lückenlose Wartungshistorie** und **Herstellerkennlinien**. Anomalien werden in vier Stufen nach **ISO 10816-3** eingestuft und an **LINE-Gruppen** und per **E-Mail** gemeldet; monatlich entsteht ein Diagnosebericht.
+Die Softwareplattform bietet **Kartenmodus**, **Virtuelle Anlage (Digitaler Zwilling)**, **Digitales Dashboard**, **Expertendiagnose**, **Fehler-Wissensdatenbank**, **KI-Vorhersage**, **Herstellerakte**, **lückenlose Wartungshistorie** und **Herstellerkennlinien**. Anomalien werden in **vier Stufen** eingestuft und an **LINE-Gruppen** und per **E-Mail** gemeldet; monatlich entsteht ein Diagnosebericht.
 
 Die Oberfläche ist in traditionellem Chinesisch, vereinfachtem Chinesisch, Englisch und Deutsch verfügbar und läuft im Browser auf Computer, Tablet und Smartphone.
 
@@ -285,13 +285,13 @@ Die Wartungsübersicht zeigt offene Arbeitsaufträge, Lagerwarnungen, Wartungsko
 
 ![Anlagenübersicht](../../assets/images/ui/de/dash-devices.jpg)
 
-Die Ventilatoren werden nach ISO 10816-3 in Level 1 (sofort abschalten, > 7,1 mm/s), Level 2 (Reparatur einplanen, 4,5–7,1 mm/s), Level 3 und Level 4 eingeteilt. Jede Karte zeigt Gesundheitswert, Schwingung, Frequenz und die drei wahrscheinlichsten Fehler aus der Abstimmung von KI-, Audio- und Expertenanalyse; „Arbeitsauftrag“ startet den Einsatz. Karten lassen sich per Drag & Drop manuell umstufen.
+Die Ventilatoren werden nach Schwingungsstufe in Level 1 (sofort abschalten, > 7,1 mm/s), Level 2 (Reparatur einplanen, 4,5–7,1 mm/s), Level 3 und Level 4 eingeteilt. Jede Karte zeigt Gesundheitswert, Schwingung, Frequenz und die drei wahrscheinlichsten Fehler aus der Abstimmung von KI-, Audio- und Expertenanalyse; „Arbeitsauftrag“ startet den Einsatz. Karten lassen sich per Drag & Drop manuell umstufen.
 
 #### 5.4.3 Trends
 
 ![Trends](../../assets/images/ui/de/dash-trends.jpg)
 
-1. **Hotspots finden**: In der Schwingungs-Heatmap nach orange-roten Zeilen suchen — je dunkler, desto schwerer die Stufe nach ISO 10816-3.
+1. **Hotspots finden**: In der Schwingungs-Heatmap nach orange-roten Zeilen suchen — je dunkler, desto schwerer die Schwingungsstufe.
 1. **Ventilator wählen**: Zeile oder Karte anklicken; die Diagramme darunter werden aktualisiert.
 1. **Bewerten und beauftragen**: Mehrkanal-Trends (welcher Punkt, welche Richtung) mit der gewichteten KI-Abstimmung vergleichen und den Auftrag festlegen.
 
@@ -303,7 +303,7 @@ Einzeltrends lassen sich als „Schwingung mm/s“ oder „KI-Bewertung“ anzei
 
 ![Expertensystem](../../assets/images/ui/de/expert-system.jpg)
 
-Das Expertensystem prüft 16 Fehlerregeln (ISO 10816-3 / VDI 3834) für jeden Ventilator. Die Karten oben zeigen Zone und Anzahl ausgelöster Regeln. Nach Auswahl eines Ventilators stehen links die ausgelösten Regeln mit Kategorie, Prüfmethode, Empfehlung und Auslöseprotokoll, rechts die Treffer der letzten 16 Wochen.
+Das Expertensystem prüft 16 Fehlerregeln für jeden Ventilator. Die Karten oben zeigen Zone und Anzahl ausgelöster Regeln. Nach Auswahl eines Ventilators stehen links die ausgelösten Regeln mit Kategorie, Prüfmethode, Empfehlung und Auslöseprotokoll, rechts die Treffer der letzten 16 Wochen.
 
 Auch im Überwachungspanel der virtuellen Anlage gibt es den Reiter „Expertendiagnose“ mit dem Status aller 16 Regeln:
 
@@ -408,13 +408,13 @@ Die Diagnose erfolgt in drei Ebenen:
 
 ![Alarmverwaltung](../../assets/images/ui/de/alarm-management.jpg)
 
-- **Alarmverwaltung**: Für jeden Ventilator werden Schwingungsgrenzwert (ISO-10816-3-Klasse und Bereich) und Temperaturschema angezeigt. Ereignisse werden als Beobachtung, Warnung, Gefahr, Abschaltung, Temperaturanomalie, Offline und Erdbeben eingestuft; aufgeklappt zeigen sie die Werte je Messpunkt und den Statuswechsel.
+- **Alarmverwaltung**: Für jeden Ventilator werden Schwingungsgrenzwert (Stufe und Bereich) und Temperaturschema angezeigt. Ereignisse werden als Beobachtung, Warnung, Gefahr, Abschaltung, Temperaturanomalie, Offline und Erdbeben eingestuft; aufgeklappt zeigen sie die Werte je Messpunkt und den Statuswechsel.
 - **Verwaltung von Benachrichtigungsereignissen**: Ereignisse nach Geräte-ID, Typ, Kategorie, Status und Datum filtern, E-Mail-Versand festlegen und gesammelt löschen.
 - **LINE-Benachrichtigungsgruppe beitreten**: Im Benutzermenü „Line-Benachrichtigungsgruppe beitreten“ wählen und den Anweisungen folgen, um Stufenalarme zu erhalten.
 
 ![LINE-Benachrichtigungsgruppe](../../assets/images/ui/line-notify.png){: width="320"}
 
-Jede Meldung enthält Alarmstufe, Anlagenname, Kunde (Standort), Seriennummer, Zeitpunkt der Anomalie, V/A/H-Schwingung (mm/s) und Temperatur (°C) an Lüfterseite S1 und Motorseite S2 sowie die Bewertungskriterien für Schwingung und Temperatur (z. B. ISO 10816-3 Class II, ≥ 65 °C).
+Jede Meldung enthält Alarmstufe, Anlagenname, Kunde (Standort), Seriennummer, Zeitpunkt der Anomalie, V/A/H-Schwingung (mm/s) und Temperatur (°C) an Lüfterseite S1 und Motorseite S2 sowie die Bewertungskriterien für Schwingung und Temperatur (z. B. Temperatur ≥ 65 °C).
 
 ![Schwingungsstandards](../../assets/images/ui/de/vibration-standards.jpg)
 
@@ -422,9 +422,9 @@ Jede Meldung enthält Alarmstufe, Anlagenname, Kunde (Standort), Seriennummer, Z
 
 | **Schema** | **Normal** | **Beobachtung** | **Warnung** | **Gefahr** |
 |---|---|---|---|---|
-| ISO_10816_3_I | 0–1,4 | 1,4–2,8 | 2,8–4,5 | ≥ 4,5 |
-| ISO_10816_3_II | 0–2,3 | 2,3–4,5 | 4,5–7,1 | ≥ 7,1 |
-| ISO_10816_3_III | 0–3,5 | 3,5–7,1 | 7,1–11 | ≥ 11 |
+| Schema I | 0–1,4 | 1,4–2,8 | 2,8–4,5 | ≥ 4,5 |
+| Schema II | 0–2,3 | 2,3–4,5 | 4,5–7,1 | ≥ 7,1 |
+| Schema III | 0–3,5 | 3,5–7,1 | 7,1–11 | ≥ 11 |
 
 Werte in mm/s. Standard-Temperaturschema: normal < 65 °C, Beobachtung 65–75 °C, Warnung 75–85 °C, Gefahr 85–95 °C, Notfall ≥ 95 °C.
 

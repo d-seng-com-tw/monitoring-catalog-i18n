@@ -87,7 +87,7 @@ Reparaturprotokolle fließen in die Herstellerdaten zurück und verbessern die n
 
 ✅ **KI-Vorhersage**: Gesundheitswert, Trendsteigung, Restlebensdauer (RUL), Wahrscheinlichkeiten für 16 Fehlerarten und eine 6-Monats-Ausfallmatrix für die vorausschauende Wartungsplanung.
 
-✅ **Expertendiagnose**: 16 Fehlerregeln nach ISO 10816-3 / VDI 3834; jede Anomalie ist mit der Experten-Wissensdatenbank verknüpft (Erkennung, Ursachen, Folgen, Reparatur).
+✅ **Expertendiagnose**: 16 Fehlerregeln für jeden Ventilator; jede Anomalie ist mit der Experten-Wissensdatenbank verknüpft (Erkennung, Ursachen, Folgen, Reparatur).
 
 ✅ **Virtuelle Anlage (Digitaler Zwilling)**: Eine 3D-Anlage zeigt Betriebszustand, Luftströmung und Messpunkte jedes Ventilators in Echtzeit; ein Klick auf den Ventilator öffnet sein Überwachungspanel.
 
@@ -97,7 +97,7 @@ Reparaturprotokolle fließen in die Herstellerdaten zurück und verbessern die n
 
 ✅ **Herstellerkennlinien**: Statischer Druck und Wellenleistung ab Werk zusammen mit Auslegungs- und aktuellem Betriebspunkt zeigen, ob ein Ventilator seinen optimalen Bereich verlassen hat.
 
-✅ **Vierstufige Alarme & Diagnoseberichte**: Alarme nach ISO 10816-3 werden an **LINE-Gruppen** und per **E-Mail** gesendet; monatliche Diagnoseberichte entstehen automatisch.
+✅ **Vierstufige Alarme & Diagnoseberichte**: Alarme in vier Stufen werden an **LINE-Gruppen** und per **E-Mail** gesendet; monatliche Diagnoseberichte entstehen automatisch.
 
 ### **Systemarchitektur** {#architecture}
 
@@ -235,7 +235,7 @@ Ein Klick auf einen Ventilator öffnet das Überwachungspanel. Die V/A/H-Richtun
 
 #### **Digitales Dashboard**
 
-Die Anlagenübersicht gruppiert die Flotte nach ISO 10816-3 von Level 1 (sofort abschalten) bis Level 4, nennt die wahrscheinlichsten Fehler aus einer Abstimmung von KI-, Audio- und Expertenanalyse und erstellt per Klick einen Arbeitsauftrag.
+Die Anlagenübersicht gruppiert die Flotte nach Schwingungsstufe von Level 1 (sofort abschalten) bis Level 4, nennt die wahrscheinlichsten Fehler aus einer Abstimmung von KI-, Audio- und Expertenanalyse und erstellt per Klick einen Arbeitsauftrag.
 
 ![Anlagenübersicht](../../assets/images/ui/de/dash-devices.jpg)
 
@@ -245,7 +245,7 @@ Die Trendansicht bietet Flottenübersicht, Schwingungs-Heatmap und Mehrkanal-Tre
 
 #### **Expertendiagnose**
 
-Das Expertensystem prüft 16 Fehlerregeln (ISO 10816-3 / VDI 3834) für jeden Ventilator, listet ausgelöste Regeln, Prüfmethoden und Empfehlungen und zeichnet die Treffer über die Zeit auf.
+Das Expertensystem prüft 16 Fehlerregeln für jeden Ventilator, listet ausgelöste Regeln, Prüfmethoden und Empfehlungen und zeichnet die Treffer über die Zeit auf.
 
 ![Expertensystem](../../assets/images/ui/de/expert-system.jpg)
 
