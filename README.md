@@ -27,6 +27,7 @@ docker run -d --name mc-i18n-jekyll -p 4000:4000 -p 35729:35729 \
 - dev-air 的品牌與翻譯修正後，`ui/`、`ui/zh-cn/`、`ui/en/`、`ui/de/` 各 30 張（共 120 張）重拍；logo 與 Copyright 為系統實際畫面，不再於拍攝時替換
 - 半導體廠名稱與地址、感測器原廠按鈕、振動標準名稱仍以模糊遮罩處理
 - 專家診斷與知識庫改拍 GEX-02（軸承異常）
+- 型錄與手冊用詞對齊新畫面：AI 預測的「健康分數」改「振動趨勢分數」；「Level 1–4」繁中改「等級」、簡中改「等级」、德文改「Stufe」（英文維持 Level）；德文健康分數改「Zustandswert」
 
 決策見 `devlog/2026-12-29-retake-screenshots.md`
 

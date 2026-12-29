@@ -74,7 +74,7 @@ Um einen sicheren und effektiven Betrieb des D-SENG Intelligenten Ventilator-Üb
 ### 2.5 Verhalten im Notfall
 
 - **Anlagenstörung**: Erkennt das System eine Anomalie (z. B. Schwingung über Grenzwert, Temperaturanomalie, Sensor offline), sendet es einen Alarm an die festgelegte LINE-Gruppe oder E-Mail-Adresse. Prüfen bzw. abschalten wie empfohlen.
-- **Level 1 — sofort abschalten**: Ventilatoren mit Level 1 in der Anlagenübersicht dürfen nicht betrieben werden; sofort abschalten und durch einen Herstellertechniker nach Standardarbeitsanweisung reparieren lassen.
+- **Stufe 1 — sofort abschalten**: Ventilatoren mit Stufe 1 in der Anlagenübersicht dürfen nicht betrieben werden; sofort abschalten und durch einen Herstellertechniker nach Standardarbeitsanweisung reparieren lassen.
 - **Brand- oder Stromschlaggefahr**: Bei Rauch, Überhitzung oder Brandgeruch sofort die Stromversorgung trennen und den Bereich verlassen. Keine eigenen Reparaturversuche; Fachpersonal verständigen.
 
 ---
@@ -207,7 +207,7 @@ Innerhalb eines Standorts wechseln Sie oben zwischen **Virtuelle Anlage (3D · L
 
 Die virtuelle Anlage zeigt das Dachventilatorsystem in 3D:
 
-- **Ventilatorleiste oben**: Gesundheitswert und FU-Frequenz jedes Ventilators, farblich nach Zustand; „Alle starten / Alle stoppen“ sowie Voll- / Transparentansicht.
+- **Ventilatorleiste oben**: Zustandswert und FU-Frequenz jedes Ventilators, farblich nach Zustand; „Alle starten / Alle stoppen“ sowie Voll- / Transparentansicht.
 - **Strömungspartikel**: Richtung = Luftrichtung, Geschwindigkeit und Schweiflänge = Luftgeschwindigkeit, Farbe = Druck (Blau = Saugseite, Grau = Atmosphäre, Rot = Druckseite); Partikeldichte und Querschnittsangaben = Volumenstrom (CMM).
 - **Navigation**: Mausrad zum Zoomen, Ziehen zum Drehen; „Begehen“, „Akustikkarte“ und „Tour starten“ unten rechts siehe 5.3.1–5.3.3.
 
@@ -234,7 +234,7 @@ Ein Klick auf „Überwachungspanel“ öffnet das Einzelpanel, und die Kamera f
 
 - **Bewegung**: W/S oder ↑/↓ vor und zurück, A/D oder ←/→ drehen, Q/E seitwärts, Umschalt gedrückt halten zum Laufen; FU-Panels und Schaltflächen direkt mit der Maus anklicken.
 - **Ansicht**: Mit V oder den Schaltflächen oben rechts zwischen Ego- und Verfolgerperspektive wechseln; Schall und Messwerte beziehen sich auf den Standort des Technikers.
-- **Inspektionsliste**: Links stehen die zu prüfenden Ventilatoren mit Gesundheitswert, Frequenz und Entfernung. Einen als Ziel wählen und dem Lichtstrahl folgen; 3 Sekunden neben dem Ventilator stehen markiert ihn als geprüft.
+- **Inspektionsliste**: Links stehen die zu prüfenden Ventilatoren mit Zustandswert, Frequenz und Entfernung. Einen als Ziel wählen und dem Lichtstrahl folgen; 3 Sekunden neben dem Ventilator stehen markiert ihn als geprüft.
 - **Schallpegelmesser**: Zeigt den Pegel (dB) am aktuellen Standort; mit Kopfhörern ist die Schallrichtung hörbar.
 - **CFD-Bahnen / Schallwolke**: Strömungsbahnen oder Schallverteilung beim Begehen einblenden.
 - **Minikarte**: Die Draufsicht oben rechts zeigt Standort und Ventilatornummern.
@@ -263,7 +263,7 @@ Ein Klick auf „Überwachungspanel“ öffnet das Einzelpanel, und die Kamera f
 | --- | --- |
 | 1 | Anlagenübersicht: alle 7 Ventilatoren auf einem Bildschirm |
 | 2 | Ventilator wählen; die Kamera fährt hin und öffnet das Überwachungspanel |
-| 3 | Ein simulierter Lagerschaden wird eingespielt; die KI-Vorhersage zeigt sinkenden Gesundheitswert und Anomaliesignal |
+| 3 | Ein simulierter Lagerschaden wird eingespielt; die KI-Vorhersage zeigt sinkenden Zustandswert und Anomaliesignal |
 | 4 | Die Expertendiagnose lokalisiert das Lager; die Kamera fährt zum Bauteil und gibt eine Empfehlung |
 | 5 | Arbeitsauftrag per Klick, Anlage, Fehlerart und empfohlene Maßnahme werden übernommen |
 | 6 | Digitales Dashboard: Verfügbarkeit, Wartungskosten im Monat, offene Arbeitsaufträge, mittlere Reparaturzeit |
@@ -285,7 +285,7 @@ Die Wartungsübersicht zeigt offene Arbeitsaufträge, Lagerwarnungen, Wartungsko
 
 ![Anlagenübersicht](../../assets/images/ui/de/dash-devices.jpg)
 
-Die Ventilatoren werden nach Schwingungsstufe in Level 1 (sofort abschalten, > 7,1 mm/s), Level 2 (Reparatur einplanen, 4,5–7,1 mm/s), Level 3 und Level 4 eingeteilt. Jede Karte zeigt Gesundheitswert, Schwingung, Frequenz und die drei wahrscheinlichsten Fehler aus der Abstimmung von KI-, Audio- und Expertenanalyse; „Arbeitsauftrag“ startet den Einsatz. Karten lassen sich per Drag & Drop manuell umstufen.
+Die Ventilatoren werden nach Schwingungswert in Stufe 1 (sofort abschalten, > 7,1 mm/s), Stufe 2 (Reparatur einplanen, 4,5–7,1 mm/s), Stufe 3 und Stufe 4 eingeteilt. Jede Karte zeigt Zustandswert, Schwingung, Frequenz und die drei wahrscheinlichsten Fehler aus der Abstimmung von KI-, Audio- und Expertenanalyse; „Arbeitsauftrag“ startet den Einsatz. Karten lassen sich per Drag & Drop manuell umstufen.
 
 #### 5.4.3 Trends
 
@@ -327,15 +327,15 @@ Gleichzeitig hebt das 3D-Modell das betroffene Bauteil hervor.
 
 ![KI-Vorhersage](../../assets/images/ui/de/ai-prediction.jpg)
 
-- **Gesundheitswert**: 0–100, höher ist besser (≥ 85 gesund, 50–85 beobachten, < 50 Gefahr).
+- **Schwingungstrendwert**: 0–100, höher ist besser (≥ 85 gesund, 50–85 beobachten, < 50 Gefahr).
 - **Trendsteigung**: Lineare Regression über die letzten 13 Wochen.
-- **Restlebensdauer (RUL)**: Zeit, bis der Gesundheitswert hochgerechnet ≤ 50 erreicht; der schattierte Bereich ist das 80-%-Konfidenzintervall.
+- **Restlebensdauer (RUL)**: Zeit, bis der Schwingungstrendwert hochgerechnet ≤ 50 erreicht; der schattierte Bereich ist das 80-%-Konfidenzintervall.
 
 ![Fehlerwahrscheinlichkeit](../../assets/images/ui/de/ai-fault-probability.jpg)
 
 - **Fehlerwahrscheinlichkeit**: Fusion aus Schwingung, Audio und Regeln für 16 Fehler (≥ 60 % hohes Risiko, 30–60 % Achtung, < 30 % normal).
 - **KI-Konfidenz über die Zeit**: Ein CNN mit Residuennetz schätzt die tägliche Konfidenz für 22 Anomalieklassen; die Top 6 werden angezeigt.
-- **6-Monats-Ausfallmatrix**: Wahrscheinlichkeit, dass der Gesundheitswert jedes Ventilators in den nächsten 6 Monaten unter 50 fällt.
+- **6-Monats-Ausfallmatrix**: Wahrscheinlichkeit, dass der Schwingungstrendwert jedes Ventilators in den nächsten 6 Monaten unter 50 fällt.
 
 Der Reiter „KI-Vorhersage“ im Überwachungspanel zeigt die Fehlerwahrscheinlichkeiten eines Ventilators:
 
@@ -349,7 +349,7 @@ Die Ventilatorakte stammt aus dem ERP des Herstellers und listet OC-Code, Ventil
 
 ![Einzelakte](../../assets/images/ui/de/equipment-record-detail.jpg)
 
-Die Einzelakte zeigt Gesundheitswert, dreifarbige Leuchte, Live-Mehrkanalschwingung, **Fertigungsfortschritt · Werksakte** (Lackierung, Bearbeitung, Montage, Werksprüfung, Lager, Versand), Leistung, Polzahl / Frequenz, Volumenstrom, statischen Druck, Laufraddurchmesser, Werkstoff, Antriebsart und 28 Monate Schwingungshistorie.
+Die Einzelakte zeigt Zustandswert, dreifarbige Leuchte, Live-Mehrkanalschwingung, **Fertigungsfortschritt · Werksakte** (Lackierung, Bearbeitung, Montage, Werksprüfung, Lager, Versand), Leistung, Polzahl / Frequenz, Volumenstrom, statischen Druck, Laufraddurchmesser, Werkstoff, Antriebsart und 28 Monate Schwingungshistorie.
 
 Der Reiter „Spezifikation“ im Überwachungspanel listet die vollständigen Herstellerdaten (Motor, Leistung, Laufrad, Gehäuse, Welle, Lager, Antrieb, Grundrahmen, Beschichtung, Zubehör und Werksprüfung):
 
@@ -361,7 +361,7 @@ Der Reiter „Spezifikation“ im Überwachungspanel listet die vollständigen H
 
 Der Reiter „Wartung“ hat vier Unterreiter:
 
-- **Arbeitsaufträge**: Spalten für Level 1 dringend (innerhalb 24 h), Level 2 terminiert (innerhalb 7 Tagen) und Level 3 geplant; anlegen, bearbeiten, löschen und drucken; Karten per Drag & Drop umpriorisieren; der Status folgt automatisch dem Auftragsablauf.
+- **Arbeitsaufträge**: Spalten für Stufe 1 dringend (innerhalb 24 h), Stufe 2 geplant (innerhalb 7 Tagen) und Stufe 3 planmäßig; anlegen, bearbeiten, löschen und drucken; Karten per Drag & Drop umpriorisieren; der Status folgt automatisch dem Auftragsablauf.
 - **Wartungsprotokolle**: Abgeschlossene Aufträge mit Auftragsnummer, Kunde, Ventilator-ID, Art, Servicedatum, ausführender Einheit und Status.
 - **Service-Teams** und **Terminplanung**.
 
@@ -390,10 +390,10 @@ Je schwerer die Warnung, desto häufiger werden Daten übertragen und desto höh
 
 | **Stufe** | **Schwingung RMS** | **oder Lagertemp.** | **Übertragung** | **Benachrichtigt** | **Empfohlene Maßnahme** |
 |---|---|---|---|---|---|
-| Level 1 Notfall | ≥ 8,9 mm/s | ≥ 95 °C | Alle 10 min | + Bereichsleitung | Sofort abschalten; Herstellertechniker repariert vor Ort nach Standardarbeitsanweisung |
-| Level 2 Gefahr | ≥ 7,1 mm/s | ≥ 85 °C | Alle 20 min | + Abteilungsleitung | Ersatzteile bereit, Stillstand planen, Lager nach Standardarbeitsanweisung tauschen |
-| Level 3 Warnung | ≥ 4,5 mm/s | ≥ 75 °C | Alle 30 min | + Gruppenleitung | Prüfung vor Ort, nachschmieren, Instandsetzung planen |
-| Level 4 Beobachtung | ≥ 2,3 mm/s | ≥ 65 °C | Alle 40 min | LINE-Push + diensthabender Anlageningenieur | Trend verfolgen; Schmierung beim Rundgang prüfen |
+| Stufe 1 Notfall | ≥ 8,9 mm/s | ≥ 95 °C | Alle 10 min | + Bereichsleitung | Sofort abschalten; Herstellertechniker repariert vor Ort nach Standardarbeitsanweisung |
+| Stufe 2 Gefahr | ≥ 7,1 mm/s | ≥ 85 °C | Alle 20 min | + Abteilungsleitung | Ersatzteile bereit, Stillstand planen, Lager nach Standardarbeitsanweisung tauschen |
+| Stufe 3 Warnung | ≥ 4,5 mm/s | ≥ 75 °C | Alle 30 min | + Gruppenleitung | Prüfung vor Ort, nachschmieren, Instandsetzung planen |
+| Stufe 4 Beobachtung | ≥ 2,3 mm/s | ≥ 65 °C | Alle 40 min | LINE-Push + diensthabender Anlageningenieur | Trend verfolgen; Schmierung beim Rundgang prüfen |
 | Normal | < 2,3 mm/s | < 65 °C | Alle 60 min | Systemprotokoll, Trendverfolgung | Weiter überwachen |
 
 Die Diagnose erfolgt in drei Ebenen:

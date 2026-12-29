@@ -85,7 +85,7 @@ Repair records flow back into the OEM data, so the next diagnosis is more accura
 
 ✅ **High-Frequency Sensing for Early Detection**: The D-SENG accelerometer (wireless Wi-Fi, tri-axial vibration + temperature) uploads full 10–6,400 Hz spectra, waveforms and envelope every time. Bearing damage becomes visible at stage 2 (about 1–2 months before failure) — enough time to order parts.
 
-✅ **AI Prediction**: Health score, trend slope, remaining useful life (RUL), probabilities for 16 fault types and a 6-month failure probability matrix help schedule maintenance in advance.
+✅ **AI Prediction**: Vibration trend score, trend slope, remaining useful life (RUL), probabilities for 16 fault types and a 6-month failure probability matrix help schedule maintenance in advance.
 
 ✅ **Expert Diagnosis**: 16 fault rules evaluated for every fan; every anomaly links to the expert knowledge base with identification, causes, consequences and repair methods.
 
@@ -257,7 +257,7 @@ Every anomaly opens the expert knowledge base: how to identify it, possible caus
 
 #### **AI Prediction**
 
-A linear + residual model estimates health score, trend slope and remaining useful life (RUL); vibration, audio and rule fusion produce probabilities for 16 fault types and a 6-month failure probability matrix.
+A linear + residual model estimates vibration trend score, trend slope and remaining useful life (RUL); vibration, audio and rule fusion produce probabilities for 16 fault types and a 6-month failure probability matrix.
 
 ![AI prediction](../../assets/images/ui/en/ai-prediction.jpg)
 

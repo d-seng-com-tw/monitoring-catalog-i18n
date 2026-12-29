@@ -85,13 +85,13 @@ Reparaturprotokolle fließen in die Herstellerdaten zurück und verbessern die n
 
 ✅ **Hochfrequente Sensorik für die Früherkennung**: Der D-SENG-Beschleunigungssensor (WLAN, dreiachsige Schwingung + Temperatur) überträgt bei jeder Messung volle Spektren von 10–6.400 Hz, Zeitsignale und Hüllkurve. Lagerschäden sind ab Stufe 2 sichtbar (ca. 1–2 Monate vor dem Ausfall) — genug Zeit, um Ersatzteile zu beschaffen.
 
-✅ **KI-Vorhersage**: Gesundheitswert, Trendsteigung, Restlebensdauer (RUL), Wahrscheinlichkeiten für 16 Fehlerarten und eine 6-Monats-Ausfallmatrix für die vorausschauende Wartungsplanung.
+✅ **KI-Vorhersage**: Schwingungstrendwert, Trendsteigung, Restlebensdauer (RUL), Wahrscheinlichkeiten für 16 Fehlerarten und eine 6-Monats-Ausfallmatrix für die vorausschauende Wartungsplanung.
 
 ✅ **Expertendiagnose**: 16 Fehlerregeln für jeden Ventilator; jede Anomalie ist mit der Experten-Wissensdatenbank verknüpft (Erkennung, Ursachen, Folgen, Reparatur).
 
 ✅ **Virtuelle Anlage (Digitaler Zwilling)**: Eine 3D-Anlage zeigt Betriebszustand, Luftströmung und Messpunkte jedes Ventilators in Echtzeit; ein Klick auf den Ventilator öffnet sein Überwachungspanel.
 
-✅ **Digitales Dashboard**: Wartungsübersicht, Zustandsstufen (Level 1–4), Schwingungs-Heatmap der Flotte und Mehrkanal-Trends — die ganze Flotte auf einer Seite.
+✅ **Digitales Dashboard**: Wartungsübersicht, Zustandsstufen (Stufe 1–4), Schwingungs-Heatmap der Flotte und Mehrkanal-Trends — die ganze Flotte auf einer Seite.
 
 ✅ **Lückenlose Wartungshistorie**: Arbeitsaufträge, Wartungsprotokolle, Service-Teams und Terminplanung. Alle Einträge fließen in die Herstellerdaten zurück und verbessern die nächste Diagnose.
 
@@ -212,7 +212,7 @@ Alle Standorte erscheinen auf Google Maps, im 3D-Satellitenbild oder auf Tencent
 
 #### **Virtuelle Anlage (Digitaler Zwilling)**
 
-Ein 3D-Modell des Dachventilatorsystems: Partikelströme zeigen Richtung, Geschwindigkeit und Druck der Luft; über jedem Ventilator stehen FU-Frequenz, Gesundheitswert und Schwingung je Messpunkt. Zoomen, drehen, begehen oder zwischen Voll- und Transparentansicht wechseln.
+Ein 3D-Modell des Dachventilatorsystems: Partikelströme zeigen Richtung, Geschwindigkeit und Druck der Luft; über jedem Ventilator stehen FU-Frequenz, Zustandswert und Schwingung je Messpunkt. Zoomen, drehen, begehen oder zwischen Voll- und Transparentansicht wechseln.
 
 ![Virtuelle Anlage](../../assets/images/ui/de/twin-3d-overview.jpg)
 
@@ -235,7 +235,7 @@ Ein Klick auf einen Ventilator öffnet das Überwachungspanel. Die V/A/H-Richtun
 
 #### **Digitales Dashboard**
 
-Die Anlagenübersicht gruppiert die Flotte nach Schwingungsstufe von Level 1 (sofort abschalten) bis Level 4, nennt die wahrscheinlichsten Fehler aus einer Abstimmung von KI-, Audio- und Expertenanalyse und erstellt per Klick einen Arbeitsauftrag.
+Die Anlagenübersicht gruppiert die Flotte nach Schwingungswert von Stufe 1 (sofort abschalten) bis Stufe 4, nennt die wahrscheinlichsten Fehler aus einer Abstimmung von KI-, Audio- und Expertenanalyse und erstellt per Klick einen Arbeitsauftrag.
 
 ![Anlagenübersicht](../../assets/images/ui/de/dash-devices.jpg)
 
@@ -257,7 +257,7 @@ Zu jeder Anomalie öffnet sich die Experten-Wissensdatenbank: Erkennung, möglic
 
 #### **KI-Vorhersage**
 
-Ein Linear- und Residuenmodell schätzt Gesundheitswert, Trendsteigung und Restlebensdauer (RUL); die Fusion aus Schwingung, Audio und Regeln liefert Wahrscheinlichkeiten für 16 Fehlerarten und eine 6-Monats-Ausfallmatrix.
+Ein Linear- und Residuenmodell schätzt Schwingungstrendwert, Trendsteigung und Restlebensdauer (RUL); die Fusion aus Schwingung, Audio und Regeln liefert Wahrscheinlichkeiten für 16 Fehlerarten und eine 6-Monats-Ausfallmatrix.
 
 ![KI-Vorhersage](../../assets/images/ui/de/ai-prediction.jpg)
 
@@ -269,7 +269,7 @@ Die Ventilatorakte stammt direkt aus dem ERP des Herstellers: OC-Code, Typ, Moto
 
 #### **Lückenlose Wartungshistorie**
 
-Arbeitsaufträge werden nach Priorität verwaltet (Level 1 dringend, Level 2 terminiert, Level 3 geplant) und nach Abschluss in die Wartungsprotokolle verschoben; weitere Reiter gibt es für Service-Teams und Terminplanung.
+Arbeitsaufträge werden nach Priorität verwaltet (Stufe 1 dringend, Stufe 2 geplant, Stufe 3 planmäßig) und nach Abschluss in die Wartungsprotokolle verschoben; weitere Reiter gibt es für Service-Teams und Terminplanung.
 
 ![Wartung](../../assets/images/ui/de/maintenance-workorders.jpg)
 
@@ -285,10 +285,10 @@ Je schwerer die Warnung, desto häufiger werden Daten übertragen und desto höh
 
 | **Stufe** | **Schwingung RMS** | **oder Lagertemp.** | **Übertragung** | **Benachrichtigt** | **Empfohlene Maßnahme** |
 |---|---|---|---|---|---|
-| Level 1 Notfall | ≥ 8,9 mm/s | ≥ 95 °C | Alle 10 min | + Bereichsleitung | Sofort abschalten; Herstellertechniker repariert vor Ort nach Standardarbeitsanweisung |
-| Level 2 Gefahr | ≥ 7,1 mm/s | ≥ 85 °C | Alle 20 min | + Abteilungsleitung | Ersatzteile bereit, Stillstand planen, Lager nach Standardarbeitsanweisung tauschen |
-| Level 3 Warnung | ≥ 4,5 mm/s | ≥ 75 °C | Alle 30 min | + Gruppenleitung | Prüfung vor Ort, nachschmieren, Instandsetzung planen |
-| Level 4 Beobachtung | ≥ 2,3 mm/s | ≥ 65 °C | Alle 40 min | LINE-Push + diensthabender Anlageningenieur | Trend verfolgen; Schmierung beim Rundgang prüfen |
+| Stufe 1 Notfall | ≥ 8,9 mm/s | ≥ 95 °C | Alle 10 min | + Bereichsleitung | Sofort abschalten; Herstellertechniker repariert vor Ort nach Standardarbeitsanweisung |
+| Stufe 2 Gefahr | ≥ 7,1 mm/s | ≥ 85 °C | Alle 20 min | + Abteilungsleitung | Ersatzteile bereit, Stillstand planen, Lager nach Standardarbeitsanweisung tauschen |
+| Stufe 3 Warnung | ≥ 4,5 mm/s | ≥ 75 °C | Alle 30 min | + Gruppenleitung | Prüfung vor Ort, nachschmieren, Instandsetzung planen |
+| Stufe 4 Beobachtung | ≥ 2,3 mm/s | ≥ 65 °C | Alle 40 min | LINE-Push + diensthabender Anlageningenieur | Trend verfolgen; Schmierung beim Rundgang prüfen |
 | Normal | < 2,3 mm/s | < 65 °C | Alle 60 min | Systemprotokoll, Trendverfolgung | Weiter überwachen |
 
 ![Drei Diagnoseebenen](../../assets/images/ui/flow-diagnosis-layers-de.svg)

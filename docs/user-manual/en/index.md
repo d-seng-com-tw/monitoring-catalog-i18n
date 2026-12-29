@@ -327,15 +327,15 @@ The 3D model highlights the relevant component at the same time.
 
 ![AI prediction](../../assets/images/ui/en/ai-prediction.jpg)
 
-- **Health score**: 0–100, higher is healthier (≥ 85 healthy, 50–85 watch, < 50 danger).
+- **Vibration trend score**: 0–100, higher is healthier (≥ 85 healthy, 50–85 watch, < 50 danger).
 - **Trend slope**: Linear regression over the last 13 weeks.
-- **Remaining useful life (RUL)**: Time until the health score is extrapolated to reach ≤ 50; the shaded band is the 80% confidence interval.
+- **Remaining useful life (RUL)**: Time until the vibration trend score is extrapolated to reach ≤ 50; the shaded band is the 80% confidence interval.
 
 ![Fault probability analysis](../../assets/images/ui/en/ai-fault-probability.jpg)
 
 - **Fault probability analysis**: Vibration, audio and rule fusion give probabilities for 16 faults (≥ 60% high risk, 30–60% attention, < 30% normal).
 - **AI model confidence over time**: A CNN + residual network estimates daily confidence for 22 anomaly classes; the top 6 are shown.
-- **6-month failure probability matrix**: Probability that each fan's health score drops below 50 within the next 6 months.
+- **6-month failure probability matrix**: Probability that each fan's vibration trend score drops below 50 within the next 6 months.
 
 The "AI prediction" tab of the monitoring panel shows fault probabilities for a single fan:
 
